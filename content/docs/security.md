@@ -1065,7 +1065,21 @@ message's: from who really sent it, never from what it says.
   the running turn, or run as the next turn from its queue): the
   owner's fast path looks at the end of the transcript before every
   tool call, and the turn end and the daemon mark the session for a
-  check when they see such a message queued.
+  check when they see such a message queued. It holds as well for a
+  turn Claude Code goes on with after it ended (a session's `/goal`
+  not met yet, or any other Stop hook that keeps it going): that turn
+  counts as running from its first tool call, so a message absorbed into
+  it, from another session or from Telegram, joins it instead of
+  replacing its rights. A turn typed in the terminal that such a message
+  joins runs with the message's rights (an owner's message keeps it
+  unrestricted).
+- **A receipt is used by the turn that takes the message in.** While a
+  message still waits in Claude Code's queue, its rights already narrow
+  the running turn, but its receipt stays where it is: if Claude Code
+  then runs the message as a turn of its own, that turn is still
+  verified by its sender. A receipt already used by a join still
+  verifies the message's own turn, by the sending process the join
+  recorded, never for a message from any other process.
 - **Roles stay in their chat.** A receipt from a session of another chat
   counts only when its turn had the owner's rights or was typed in its
   terminal; anything else runs restricted.
@@ -1082,6 +1096,13 @@ message's: from who really sent it, never from what it says.
   never silently disappears: the sending session's chat when both
   sessions are in the same chat; otherwise only the owner, in private,
   and only when the owner (or the terminal) drove the sending turn.
+- **A held message waits for you.** When Claude Code holds a message from
+  a session in another permission mode, aipager shows it with Deliver and
+  Decline and never answers it by itself. A delivered message gets its
+  rights as above (a receipt lasts an hour, so one delivered later runs
+  restricted). The card names the sender as Claude Code reports it, plus
+  aipager's name for that session only when the kernel-verified process
+  matches one aipager runs.
 
 Known limits:
 
@@ -1145,8 +1166,8 @@ Known limits:
 - Claude Code can hold a message for approval in the receiving terminal
   (its `crossSessionInbound` setting, or when the two sessions run in
   different permission classes, e.g. Full access and Auto). aipager
-  cannot release such a message from Telegram; the receipt waits up to
-  an hour.
+  shows it with Deliver and Decline (above); the receipt waits up to an
+  hour, so a message delivered later than that runs restricted.
 
 ## Threat model summary
 
