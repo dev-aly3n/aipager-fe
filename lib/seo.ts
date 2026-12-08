@@ -196,12 +196,15 @@ export function softwareApplication(locale: Locale, description: string): JsonOb
   };
 }
 
-/** The home page's questions, word for word as the page shows them. */
-export function faqPage(locale: Locale, items: readonly { q: string; a: string }[]): JsonObject {
+/**
+ * A page's questions, word for word as the page shows them. `url` is the page
+ * they sit on (the home page when left out), so each page's FAQ has its own @id.
+ */
+export function faqPage(locale: Locale, items: readonly { q: string; a: string }[], url = `${SITE}/${locale}`): JsonObject {
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": `${SITE}/${locale}#faq`,
+    "@id": `${url}#faq`,
     inLanguage: locale,
     mainEntity: items.map((item) => ({
       "@type": "Question",

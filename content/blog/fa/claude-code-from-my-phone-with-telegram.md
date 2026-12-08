@@ -109,6 +109,6 @@ aipager session api                           # Claude Code in this folder, and 
 
 خلاصه اینکه Claude Code همون‌جایی می‌مونه که کدم هست، و تصمیم‌ها میان توی اپی که در هر حال مدام بهش سر می‌زنم. اگه شما هم زیاد با Claude Code کار می‌کنید، امتحانش کنید؛ راه‌اندازیش همون چهار تا دستوره.
 
-اگه با پلن claude.ai لاگین می‌کنید، شاید Remote Control خود Anthropic براتون کافی باشه. این دو تا رو توی [aipager یا Remote Control؛ کدوم به کارتون میاد؟](/fa/blog/aipager-vs-claude-code-remote-control) مقایسه کردم.
+فرقش با Remote Control خود Anthropic چیه؟ برای یه تیم کامل کار می‌کنه، با API key یا گیت‌وی هم کار می‌کنه، و بعد از بستن ترمینال هم روشن می‌مونه. مقایسهٔ کامل رو توی [aipager یا Remote Control](/fa/vs/claude-code-remote-control) ببینید.
 
 *این پست بر اساس aipager نسخهٔ `1.8.2` نوشته شده.*

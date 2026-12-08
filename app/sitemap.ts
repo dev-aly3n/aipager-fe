@@ -3,6 +3,7 @@ import { BLOG_LOCALES, blogUpdated, postParams, getPost } from "@/lib/blog";
 import { listSlugs } from "@/lib/docs";
 import { LOCALES } from "@/lib/i18n/locales";
 import { languagesFor, SITE, SITE_UPDATED, siteLastModified } from "@/lib/seo";
+import { CHECKED, VS_LOCALES, VS_PATH } from "@/lib/vs-remote-control";
 
 /**
  * Every page in every language, each one pointing at its own translations
@@ -49,5 +50,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       },
     ];
   });
-  return [...site, ...indexes, ...posts];
+  // the comparison page, in every language, dated the day it was checked
+  const vs: MetadataRoute.Sitemap = VS_LOCALES.map((locale) => ({
+    url: `${SITE}/${locale}${VS_PATH}`,
+    lastModified: CHECKED,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+    alternates: { languages: languagesFor(VS_PATH, VS_LOCALES) },
+  }));
+  return [...site, ...indexes, ...posts, ...vs];
 }

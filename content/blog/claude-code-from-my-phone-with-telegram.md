@@ -105,6 +105,6 @@ Nothing stops. Claude runs inside `dtach`, so it keeps working after you close t
 
 That is the whole setup. Claude Code stays where my code is, and the decisions come to the app I check anyway.
 
-If you sign in with a claude.ai plan, Anthropic's own Remote Control may be all you need. I compared the two in [aipager vs Claude Code Remote Control](/en/blog/aipager-vs-claude-code-remote-control).
+How is this different from Anthropic's own Remote Control? It works for a whole team, with an API key or a gateway, and after you close the terminal. The full side by side is in [aipager vs Claude Code Remote Control](/en/vs/claude-code-remote-control).
 
 *Written against aipager 1.8.2.*

@@ -84,6 +84,16 @@ for (const f of fs.readdirSync(path.join(ROOT, "lib", "i18n", "dict"))) {
   }
 }
 
+// The comparison page's words, one file per language, the same way.
+for (const f of fs.readdirSync(path.join(ROOT, "lib", "vs"))) {
+  if (!f.endsWith(".ts")) continue;
+  const src = fs.readFileSync(path.join(ROOT, "lib", "vs", f), "utf-8");
+  if (CONTROLS.test(src)) {
+    bad += 1;
+    console.log(`✗ lib/vs/${f}  holds a direction control character`);
+  }
+}
+
 // Code blocks are copied, so they may not hold one either.
 const docs = path.join(ROOT, "content", "docs");
 for (const loc of fs.readdirSync(docs)) {
