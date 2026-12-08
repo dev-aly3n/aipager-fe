@@ -197,7 +197,7 @@ export const zhHans: VsCopy = {
       },
       {
         q: "aipager 做不到什么？",
-        a: "它只能在 Linux 和 macOS 上运行，需要一个你自己的 Telegram 机器人，电脑重启会结束正在运行的会话（对话可以恢复），而且它还标着 beta。",
+        a: "它只能在 Linux 和 macOS 上运行，需要一个你自己的 Telegram 机器人，电脑重启会结束正在运行的会话（对话可以恢复）。",
       },
     ],
   },

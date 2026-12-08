@@ -197,7 +197,7 @@ export const de: VsCopy = {
       },
       {
         q: "Was kann aipager nicht?",
-        a: "Es läuft nur unter Linux und macOS, es braucht einen eigenen Telegram-Bot, ein Neustart des Computers beendet laufende Sitzungen (die Unterhaltung lässt sich fortsetzen), und es ist als Beta markiert.",
+        a: "Es läuft nur unter Linux und macOS, es braucht einen eigenen Telegram-Bot, und ein Neustart des Computers beendet laufende Sitzungen (die Unterhaltung lässt sich fortsetzen).",
       },
     ],
   },

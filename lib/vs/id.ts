@@ -197,7 +197,7 @@ export const id: VsCopy = {
       },
       {
         q: "Apa yang tidak bisa dilakukan aipager?",
-        a: "aipager hanya jalan di Linux dan macOS, butuh bot Telegram milikmu sendiri, reboot mengakhiri sesi yang sedang berjalan (percakapannya bisa dilanjutkan), dan masih berstatus beta.",
+        a: "aipager hanya jalan di Linux dan macOS, butuh bot Telegram milikmu sendiri, dan reboot mengakhiri sesi yang sedang berjalan (percakapannya bisa dilanjutkan).",
       },
     ],
   },

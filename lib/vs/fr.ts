@@ -197,7 +197,7 @@ export const fr: VsCopy = {
       },
       {
         q: "Qu'est-ce qu'aipager ne sait pas faire ?",
-        a: "Il ne tourne que sous Linux et macOS, il lui faut votre propre bot Telegram, un redémarrage de l'ordinateur termine les sessions en cours (la conversation peut être reprise), et il est marqué bêta.",
+        a: "Il ne tourne que sous Linux et macOS, il lui faut votre propre bot Telegram, et un redémarrage de l'ordinateur termine les sessions en cours (la conversation peut être reprise).",
       },
     ],
   },

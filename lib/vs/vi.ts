@@ -197,7 +197,7 @@ export const vi: VsCopy = {
       },
       {
         q: "aipager không làm được gì?",
-        a: "Nó chỉ chạy trên Linux và macOS, cần một bot Telegram của riêng bạn, khởi động lại máy sẽ kết thúc các phiên đang chạy (có thể tiếp tục cuộc trò chuyện), và nó đang ở bản beta.",
+        a: "Nó chỉ chạy trên Linux và macOS, cần một bot Telegram của riêng bạn, và khởi động lại máy sẽ kết thúc các phiên đang chạy (có thể tiếp tục cuộc trò chuyện).",
       },
     ],
   },

@@ -197,7 +197,7 @@ export const it: VsCopy = {
       },
       {
         q: "Cosa non sa fare aipager?",
-        a: "Gira solo su Linux e macOS, ha bisogno di un bot Telegram tuo, un riavvio del computer termina le sessioni in esecuzione (la conversazione si può riprendere), ed è segnato come beta.",
+        a: "Gira solo su Linux e macOS, ha bisogno di un bot Telegram tuo, e un riavvio del computer termina le sessioni in esecuzione (la conversazione si può riprendere).",
       },
     ],
   },

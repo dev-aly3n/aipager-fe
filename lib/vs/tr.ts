@@ -197,7 +197,7 @@ export const tr: VsCopy = {
       },
       {
         q: "aipager neyi yapamaz?",
-        a: "Yalnızca Linux ve macOS'ta çalışır, sana ait bir Telegram botu gerektirir, bilgisayar yeniden başlayınca çalışan oturumlar sona erer (konuşmaya kaldığı yerden devam edilebilir) ve beta olarak işaretli.",
+        a: "Yalnızca Linux ve macOS'ta çalışır, sana ait bir Telegram botu gerektirir, bilgisayar yeniden başlayınca da çalışan oturumlar sona erer (konuşmaya kaldığı yerden devam edilebilir).",
       },
     ],
   },

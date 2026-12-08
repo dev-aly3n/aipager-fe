@@ -197,7 +197,7 @@ export const ptBR: VsCopy = {
       },
       {
         q: "O que o aipager não faz?",
-        a: "Ele só roda em Linux e macOS, precisa de um bot do Telegram seu, um reinício do computador encerra as sessões em andamento (dá para retomar a conversa), e está marcado como beta.",
+        a: "Ele só roda em Linux e macOS, precisa de um bot do Telegram seu, e um reinício do computador encerra as sessões em andamento (dá para retomar a conversa).",
       },
     ],
   },
