@@ -2,6 +2,7 @@
 title: How I control Claude Code from my phone with Telegram
 description: I run Claude Code on my own computer and answer it from my phone. How aipager puts each session in Telegram, how to set it up, and what I use it for.
 date: 2026-12-08
+updated: 2026-12-09
 slug: claude-code-from-my-phone-with-telegram
 cover: /blog/covers/claude-code-from-my-phone-with-telegram.en.png
 coverTitle: How I control Claude Code from my phone with Telegram
@@ -103,5 +104,7 @@ In a group, each member gets a role (`owner`, `admin`, `user` or `read_only`), a
 Nothing stops. Claude runs inside `dtach`, so it keeps working after you close the terminal, lose SSH or restart the daemon. Back at the computer, `aipager session api` attaches to the running session again: the same one I was answering from my phone.
 
 That is the whole setup. Claude Code stays where my code is, and the decisions come to the app I check anyway.
+
+If you sign in with a claude.ai plan, Anthropic's own Remote Control may be all you need. I compared the two in [aipager vs Claude Code Remote Control](/en/blog/aipager-vs-claude-code-remote-control).
 
 *Written against aipager 1.8.2.*

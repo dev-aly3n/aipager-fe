@@ -2,6 +2,7 @@
 title: کنترل Claude Code از گوشی با تلگرام؛ تجربهٔ من با aipager
 description: Claude Code روی کامپیوتر خودم اجرا می‌شه و از گوشی، توی تلگرام، جوابش رو می‌دم. aipager چیه، چطور راهش بندازید و خودم باهاش چی‌کار می‌کنم.
 date: 2026-12-08
+updated: 2026-12-09
 slug: claude-code-from-my-phone-with-telegram
 cover: /blog/covers/claude-code-from-my-phone-with-telegram.fa.png
 coverTitle: کنترل Claude Code از گوشی با تلگرام
@@ -107,5 +108,7 @@ aipager session api                           # Claude Code in this folder, and 
 ## جمع‌بندی
 
 خلاصه اینکه Claude Code همون‌جایی می‌مونه که کدم هست، و تصمیم‌ها میان توی اپی که در هر حال مدام بهش سر می‌زنم. اگه شما هم زیاد با Claude Code کار می‌کنید، امتحانش کنید؛ راه‌اندازیش همون چهار تا دستوره.
+
+اگه با پلن claude.ai لاگین می‌کنید، شاید Remote Control خود Anthropic براتون کافی باشه. این دو تا رو توی [aipager یا Remote Control؛ کدوم به کارتون میاد؟](/fa/blog/aipager-vs-claude-code-remote-control) مقایسه کردم.
 
 *این پست بر اساس aipager نسخهٔ `1.8.2` نوشته شده.*

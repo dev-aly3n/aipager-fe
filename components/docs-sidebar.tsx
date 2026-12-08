@@ -6,6 +6,13 @@ import { GROUPS, navTitle, type DocSummary } from "@/lib/docs-nav";
 import type { Dict } from "@/lib/i18n";
 import { outArrow, type Locale } from "@/lib/i18n/locales";
 
+/** The blog post that compares aipager with Claude Code's own Remote Control. */
+const COMPARE = {
+  slug: "aipager-vs-claude-code-remote-control",
+  en: "aipager vs Remote Control",
+  fa: "aipager یا Remote Control؟",
+} as const;
+
 /** The pages, grouped, with the one you are on marked. */
 export function DocsSidebar({ docs, version, locale, t }: { docs: DocSummary[]; version: string; locale: Locale; t: Dict }) {
   const pathname = usePathname();
@@ -42,6 +49,14 @@ export function DocsSidebar({ docs, version, locale, t }: { docs: DocSummary[]; 
         </div>
       ))}
       <div className="mt-8 space-y-2 border-t border-white/[0.07] px-3 pt-5 text-[13px] text-fg-3">
+        {/* the comparison lives on the blog, which is English and Persian only */}
+        <Link
+          href={`/${locale === "fa" ? "fa" : "en"}/blog/${COMPARE.slug}`}
+          hrefLang={locale === "fa" || locale === "en" ? undefined : "en"}
+          className="block transition-colors hover:text-foreground"
+        >
+          {locale === "fa" ? COMPARE.fa : COMPARE.en}
+        </Link>
         <a href="https://github.com/dev-aly3n/aipager/tree/main/docs" className="block transition-colors hover:text-foreground">
           {t.docs.onGitHub} {out}
         </a>
