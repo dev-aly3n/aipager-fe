@@ -48,6 +48,7 @@ SOURCES = (
     "components/**/*.ts",
     "app/**/*.tsx",
     "content/docs/**/*.md",
+    "content/blog/**/*.md",
 )
 
 # Characters that have an emoji form but are text here.

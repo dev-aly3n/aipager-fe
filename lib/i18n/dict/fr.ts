@@ -10,7 +10,7 @@ export const fr: Dict = {
   meta: {
     title: "aipager : Claude Code vous fait signe",
     description:
-      "aipager fait tourner vos sessions Claude Code dans un terminal détaché et les affiche dans Telegram : regardez-les travailler, autorisez ce qu'elles demandent, envoyez le message suivant. Tout tourne sur votre ordinateur.",
+      "aipager met vos sessions Claude Code dans Telegram : suivez-les, autorisez leurs demandes, envoyez le message suivant depuis votre mobile. Il tourne chez vous.",
   },
 
   nav: {
@@ -337,7 +337,7 @@ export const fr: Dict = {
       { note: "Claude Code dans dtach. Votre discussion prend le relais." },
     ],
     copied: "Copié",
-    pm: "Vous préférez votre gestionnaire de paquets ? uv, pipx, Homebrew, Docker, Nix, l'AUR et Snap.",
+    pm: "Vous préférez votre gestionnaire de paquets ? uv, pipx, Homebrew, Docker, Nix et Snap.",
     pmLink: "toutes les façons d'installer",
   },
 
@@ -345,6 +345,7 @@ export const fr: Dict = {
     eyebrow: "FAQ",
     title: "Posez vos questions.",
     readBack: "faites glisser pour relire",
+    all: "Toutes les réponses",
     items: [
       {
         q: "En quoi est-ce différent des apps mobiles de Claude ?",
@@ -388,7 +389,7 @@ export const fr: Dict = {
       },
       {
         q: "Est-ce que ça continue de tourner quand je me déconnecte ?",
-        a: "aipager service install garde aipager en marche sous systemd ou launchd, et les sessions elles-mêmes vivent dans dtach : elles survivent au terminal qui les a lancées. Il y a aussi des versions Docker, Nix, AUR et Snap.",
+        a: "aipager service install garde aipager en marche sous systemd ou launchd, et les sessions elles-mêmes vivent dans dtach : elles survivent au terminal qui les a lancées. Il y a aussi des versions Docker, Nix et Snap.",
       },
       {
         q: "Comment le mettre à jour ?",
@@ -420,6 +421,7 @@ export const fr: Dict = {
     sourceNote: "Le markdown du dépôt est exactement le texte que vous lisez.",
     prev: "Précédent",
     next: "Suivant",
+    updated: "Mis à jour le {date}",
     groups: ["Commencer ici", "Référence", "Le faire tourner"],
   },
 

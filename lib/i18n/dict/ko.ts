@@ -9,7 +9,7 @@ export const ko: Dict = {
   meta: {
     title: "aipager: Claude Code가 호출해요",
     description:
-      "aipager는 Claude Code 세션을 창 없이 돌아가는 터미널에서 실행하고 Telegram에 그대로 보여줘요. 작업하는 걸 지켜보고, 요청이 오면 허용하고, 다음 메시지를 보내세요. 내 컴퓨터에서 실행돼요.",
+      "aipager는 Claude Code 세션을 Telegram으로 가져와요. 휴대폰으로 작업을 보고, 허용하고, 다음 메시지를 보내세요. 내 컴퓨터에서 실행돼요.",
   },
 
   nav: {
@@ -336,7 +336,7 @@ export const ko: Dict = {
       { note: "dtach 안의 Claude Code. 여기서부터는 채팅이 이어받아요." },
     ],
     copied: "복사했어요",
-    pm: "패키지 관리자를 쓰고 싶다면 uv, pipx, Homebrew, Docker, Nix, AUR, Snap도 있어요.",
+    pm: "패키지 관리자를 쓰고 싶다면 uv, pipx, Homebrew, Docker, Nix, Snap도 있어요.",
     pmLink: "설치 방법 전부 보기",
   },
 
@@ -344,6 +344,7 @@ export const ko: Dict = {
     eyebrow: "자주 묻는 질문",
     title: "물어보세요.",
     readBack: "끌어서 지난 내용 보기",
+    all: "모든 답변",
     items: [
       {
         q: "Claude 모바일 앱과 뭐가 다른가요?",
@@ -387,7 +388,7 @@ export const ko: Dict = {
       },
       {
         q: "로그아웃해도 계속 돌아가나요?",
-        a: "aipager service install을 하면 systemd나 launchd가 aipager를 계속 띄워 둬요. 세션 자체는 dtach 안에 있어서 띄운 터미널보다 오래 살아요. Docker, Nix, AUR, Snap 빌드도 있어요.",
+        a: "aipager service install을 하면 systemd나 launchd가 aipager를 계속 띄워 둬요. 세션 자체는 dtach 안에 있어서 띄운 터미널보다 오래 살아요. Docker, Nix, Snap 빌드도 있어요.",
       },
       {
         q: "어떻게 업데이트하나요?",
@@ -419,6 +420,7 @@ export const ko: Dict = {
     sourceNote: "저장소의 마크다운이 지금 읽고 있는 바로 그 글이에요.",
     prev: "이전",
     next: "다음",
+    updated: "{date} 업데이트",
     groups: ["시작하기", "레퍼런스", "운영하기"],
   },
 

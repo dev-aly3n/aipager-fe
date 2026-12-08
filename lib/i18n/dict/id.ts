@@ -10,7 +10,7 @@ export const id: Dict = {
   meta: {
     title: "aipager: Claude Code memanggilmu",
     description:
-      "aipager menjalankan sesi Claude Code-mu di terminal terpisah dan menampilkannya di Telegram: lihat sesimu bekerja, izinkan apa yang diminta, kirim pesan berikutnya. Semuanya jalan di komputermu.",
+      "aipager membawa sesi Claude Code-mu ke Telegram: lihat sesimu bekerja, izinkan permintaannya, kirim pesan berikutnya dari ponsel. Semua jalan di komputermu.",
   },
 
   nav: {
@@ -337,7 +337,7 @@ export const id: Dict = {
       { note: "Claude Code di dalam dtach. Selanjutnya chatmu yang mengambil alih." },
     ],
     copied: "Disalin",
-    pm: "Lebih suka package manager-mu sendiri? uv, pipx, Homebrew, Docker, Nix, AUR dan Snap.",
+    pm: "Lebih suka package manager-mu sendiri? uv, pipx, Homebrew, Docker, Nix dan Snap.",
     pmLink: "semua cara memasangnya",
   },
 
@@ -345,6 +345,7 @@ export const id: Dict = {
     eyebrow: "FAQ",
     title: "Tanya saja.",
     readBack: "geser untuk membaca yang tadi",
+    all: "Semua jawaban",
     items: [
       {
         q: "Apa bedanya dengan aplikasi Claude di ponsel?",
@@ -388,7 +389,7 @@ export const id: Dict = {
       },
       {
         q: "Apakah aipager tetap jalan kalau aku logout?",
-        a: "aipager service install menjaga aipager tetap jalan di bawah systemd atau launchd, dan sesinya sendiri hidup di dalam dtach, jadi sesi tetap jalan walaupun terminal yang memulainya sudah ditutup. Ada juga versi Docker, Nix, AUR dan Snap.",
+        a: "aipager service install menjaga aipager tetap jalan di bawah systemd atau launchd, dan sesinya sendiri hidup di dalam dtach, jadi sesi tetap jalan walaupun terminal yang memulainya sudah ditutup. Ada juga versi Docker, Nix dan Snap.",
       },
       {
         q: "Bagaimana cara memperbaruinya?",
@@ -420,6 +421,7 @@ export const id: Dict = {
     sourceNote: "Markdown di repo itu teks yang sama dengan yang sedang kamu baca.",
     prev: "Sebelumnya",
     next: "Berikutnya",
+    updated: "Diperbarui {date}",
     groups: ["Mulai dari sini", "Rujukan", "Menjalankannya"],
   },
 

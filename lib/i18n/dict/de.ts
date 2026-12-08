@@ -10,7 +10,7 @@ export const de: Dict = {
   meta: {
     title: "aipager: Claude Code meldet sich",
     description:
-      "aipager startet deine Sitzungen von Claude Code in einem abgekoppelten Terminal und spiegelt sie in Telegram: Du siehst ihnen beim Arbeiten zu, erlaubst, worum sie bitten, und schickst die nächste Nachricht. Es läuft auf deinem Computer.",
+      "aipager bringt deine Claude-Code-Sitzungen in Telegram: zuschauen, erlauben und die nächste Nachricht vom Handy schicken. Läuft auf deinem Computer.",
   },
 
   nav: {
@@ -337,7 +337,7 @@ export const de: Dict = {
       { note: "Claude Code in dtach. Ab hier übernimmt dein Chat." },
     ],
     copied: "Kopiert",
-    pm: "Lieber dein Paketmanager? uv, pipx, Homebrew, Docker, Nix, das AUR und Snap.",
+    pm: "Lieber dein Paketmanager? uv, pipx, Homebrew, Docker, Nix und Snap.",
     pmLink: "alle Wege zur Installation",
   },
 
@@ -345,6 +345,7 @@ export const de: Dict = {
     eyebrow: "FAQ",
     title: "Frag einfach.",
     readBack: "zieh, um nachzulesen",
+    all: "Alle Antworten",
     items: [
       {
         q: "Was ist der Unterschied zu den Claude-Apps fürs Handy?",
@@ -388,7 +389,7 @@ export const de: Dict = {
       },
       {
         q: "Läuft es weiter, wenn ich mich abmelde?",
-        a: "aipager service install hält aipager unter systemd oder launchd am Laufen, und die Sitzungen selbst laufen in dtach, also überleben sie das Terminal, das sie gestartet hat. Es gibt auch Pakete für Docker, Nix, das AUR und Snap.",
+        a: "aipager service install hält aipager unter systemd oder launchd am Laufen, und die Sitzungen selbst laufen in dtach, also überleben sie das Terminal, das sie gestartet hat. Es gibt auch Pakete für Docker, Nix und Snap.",
       },
       {
         q: "Wie aktualisiere ich es?",
@@ -420,6 +421,7 @@ export const de: Dict = {
     sourceNote: "Das Markdown im Repo ist derselbe Text, den du hier liest.",
     prev: "Zurück",
     next: "Weiter",
+    updated: "Aktualisiert am {date}",
     groups: ["Hier anfangen", "Nachschlagen", "Im Betrieb"],
   },
 

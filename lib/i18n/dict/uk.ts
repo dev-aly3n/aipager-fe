@@ -10,7 +10,7 @@ export const uk: Dict = {
   meta: {
     title: "aipager: Claude Code пише тобі",
     description:
-      "aipager запускає твої сесії Claude Code у від'єднаному терміналі й показує їх у Telegram: дивись, як вони працюють, схвалюй те, про що вони просять, надсилай наступне повідомлення. Усе працює на твоєму комп'ютері.",
+      "aipager переносить твої сесії Claude Code у Telegram: стеж за роботою, схвалюй запити й пиши наступне повідомлення з телефона. Усе на твоєму комп'ютері.",
   },
 
   nav: {
@@ -337,7 +337,7 @@ export const uk: Dict = {
       { note: "Claude Code у dtach. Далі все відбувається в чаті." },
     ],
     copied: "Скопійовано",
-    pm: "Краще через свій пакетний менеджер? uv, pipx, Homebrew, Docker, Nix, AUR і Snap.",
+    pm: "Краще через свій пакетний менеджер? uv, pipx, Homebrew, Docker, Nix і Snap.",
     pmLink: "усі способи встановлення",
   },
 
@@ -345,6 +345,7 @@ export const uk: Dict = {
     eyebrow: "FAQ",
     title: "Запитай.",
     readBack: "тягни, щоб перечитати",
+    all: "Усі відповіді",
     items: [
       {
         q: "Чим це відрізняється від мобільних застосунків Claude?",
@@ -388,7 +389,7 @@ export const uk: Dict = {
       },
       {
         q: "Чи працює він далі, коли я виходжу із системи?",
-        a: "aipager service install тримає його запущеним під systemd або launchd, а самі сесії живуть у dtach, тож вони переживають термінал, який їх запустив. Є також збірки для Docker, Nix, AUR і Snap.",
+        a: "aipager service install тримає його запущеним під systemd або launchd, а самі сесії живуть у dtach, тож вони переживають термінал, який їх запустив. Є також збірки для Docker, Nix і Snap.",
       },
       {
         q: "Як його оновити?",
@@ -420,6 +421,7 @@ export const uk: Dict = {
     sourceNote: "Markdown у репозиторії - це той самий текст, який ти читаєш.",
     prev: "Назад",
     next: "Далі",
+    updated: "Оновлено {date}",
     groups: ["Почни звідси", "Довідник", "Експлуатація"],
   },
 

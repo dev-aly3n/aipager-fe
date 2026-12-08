@@ -8,7 +8,8 @@ import type { Locale } from "@/lib/i18n/locales";
 // the bar keeps just brand + Docs + GitHub. Shared by the landing page and
 // the docs layout. The six section links only appear at lg: at md even the
 // English labels need three lines, and a longer language needs more.
-export function Nav({ locale }: { locale: Locale }) {
+// `languages` limits the language menu to the ones a page exists in.
+export function Nav({ locale, languages }: { locale: Locale; languages?: readonly Locale[] }) {
   const t = dictOf(locale).nav;
   const links: { href: string; label: string; homeOnly?: boolean }[] = [
     { href: `/${locale}#modes`, label: t.modes, homeOnly: true },
@@ -41,7 +42,7 @@ export function Nav({ locale }: { locale: Locale }) {
               {link.label}
             </a>
           ))}
-          <LangSwitcher locale={locale} label={t.language} />
+          <LangSwitcher locale={locale} label={t.language} only={languages} />
           {/* under 400px a long language's word for Docs needs its room; the
               hero and the footer both link GitHub */}
           <a

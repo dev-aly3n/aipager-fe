@@ -10,7 +10,7 @@ export const tr: Dict = {
   meta: {
     title: "aipager: Claude Code seni çağırıyor",
     description:
-      "aipager, Claude Code oturumlarını pencere açık tutmaya gerek kalmadan bir terminalde çalıştırır ve Telegram'a yansıtır: çalışmalarını izle, istediklerine izin ver, sıradaki mesajı gönder. Senin bilgisayarında çalışır.",
+      "aipager, Claude Code oturumlarını Telegram'a taşır: çalışmalarını izle, istediklerine izin ver, sıradaki mesajı telefondan gönder. Senin bilgisayarında çalışır.",
   },
 
   nav: {
@@ -337,7 +337,7 @@ export const tr: Dict = {
       { note: "dtach içinde Claude Code. Gerisini sohbetin devralır." },
     ],
     copied: "Kopyalandı",
-    pm: "Paket yöneticini mi tercih edersin? uv, pipx, Homebrew, Docker, Nix, AUR ve Snap.",
+    pm: "Paket yöneticini mi tercih edersin? uv, pipx, Homebrew, Docker, Nix ve Snap.",
     pmLink: "kurmanın bütün yolları",
   },
 
@@ -345,6 +345,7 @@ export const tr: Dict = {
     eyebrow: "SSS",
     title: "Sor bakalım.",
     readBack: "geri okumak için sürükle",
+    all: "Tüm yanıtlar",
     items: [
       {
         q: "Bunun Claude'un mobil uygulamalarından farkı ne?",
@@ -388,7 +389,7 @@ export const tr: Dict = {
       },
       {
         q: "Bilgisayardan çıkış yapınca çalışmaya devam eder mi?",
-        a: "aipager service install, aipager'ı systemd ya da launchd altında ayakta tutar; oturumların kendisi de dtach içinde yaşar, yani onları başlatan terminal kapansa da sürerler. Docker, Nix, AUR ve Snap paketleri de var.",
+        a: "aipager service install, aipager'ı systemd ya da launchd altında ayakta tutar; oturumların kendisi de dtach içinde yaşar, yani onları başlatan terminal kapansa da sürerler. Docker, Nix ve Snap paketleri de var.",
       },
       {
         q: "Nasıl güncellerim?",
@@ -420,6 +421,7 @@ export const tr: Dict = {
     sourceNote: "Repodaki markdown, okumakta olduğun metnin aynısı.",
     prev: "Önceki",
     next: "Sonraki",
+    updated: "Güncelleme: {date}",
     groups: ["Buradan başla", "Referans", "Çalıştırma"],
   },
 

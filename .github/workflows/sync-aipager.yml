@@ -13,6 +13,13 @@ name: sync aipager
 #
 # check-locales.mjs is not run here: it needs a browser that only exists on
 # Aly's Mac. Run it locally after a sync that changes much.
+#
+# Diagram sizes are the other Mac step. When a release changes a mermaid
+# diagram in any language, the "Check diagram sizes" step warns (it never
+# fails the run). Then, on the Mac, against the built site:
+#   node scripts/diagram-sizes.mjs   (needs npm run start -- -p 3212)
+# rebuild, and commit lib/diagram-sizes.json. Until then that page shifts
+# a little when its diagram loads; nothing else breaks.
 
 on:
   schedule:
@@ -44,7 +51,8 @@ jobs:
     # forks have nowhere to push and no site to deploy
     if: github.repository == 'dev-aly3n/aipager-fe'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # the PyPI wait, the build and the IndexNow wait (capped below) together
+    timeout-minutes: 40
     env:
       # Untrusted input reaches the shell only through here, never written
       # into a script, and decide checks its shape before anything uses it.
@@ -157,6 +165,17 @@ jobs:
         if: steps.decide.outputs.go == 'true'
         run: node scripts/check-dict.mjs
 
+      # the blog's posts and covers, and the home cards against the titles;
+      # pictures are drawn on a Mac, so CI only checks they are current
+      - name: Check blog
+        if: steps.decide.outputs.go == 'true'
+        run: node scripts/check-blog.mjs
+
+      # warns only: a changed diagram needs a Mac re-measure (see the top)
+      - name: Check diagram sizes
+        if: steps.decide.outputs.go == 'true'
+        run: node scripts/check-diagrams.mjs
+
       - name: Build
         if: steps.decide.outputs.go == 'true'
         run: npm run build
@@ -171,6 +190,7 @@ jobs:
         run: node_modules/.bin/tsc --noEmit
 
       - name: Commit and push
+        id: push
         if: steps.decide.outputs.go == 'true'
         env:
           V: ${{ steps.decide.outputs.version }}
@@ -192,3 +212,32 @@ jobs:
           git config user.email "dev.aly3n@gmail.com"
           git commit -q -m "sync docs and version for aipager ${V}"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" HEAD:main
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+
+      # Every page shows the version, so a release changes all of them. Once
+      # Vercel serves the new build, tell the IndexNow engines (Bing and
+      # those built on it) to fetch them again. A failure here only warns:
+      # the site is already deployed.
+      #
+      # The marker is the SoftwareApplication JSON-LD's "softwareVersion",
+      # which the page writes exactly once as plain JSON; the visible "v1.8.2"
+      # is split by React into v<!-- -->1.8.2 and never matches. The page is
+      # fetched into a variable first: curl piped into grep -q would fail
+      # under pipefail whenever grep stops reading early.
+      - name: Tell search engines
+        if: steps.push.outputs.pushed == 'true'
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          V: ${{ steps.decide.outputs.version }}
+        run: |
+          for try in $(seq 1 24); do
+            page=$(curl -fsS --max-time 10 https://aipager.run/en || true)
+            if grep -qF "\"softwareVersion\":\"${V}\"" <<< "$page"; then
+              node scripts/indexnow.mjs
+              exit $?
+            fi
+            # no wait after the last try
+            if [[ "$try" -lt 24 ]]; then sleep 15; fi
+          done
+          echo "::warning::aipager.run did not show ${V} after 24 tries, 15 seconds apart, so IndexNow was not told; run node scripts/indexnow.mjs by hand"

@@ -16,7 +16,7 @@ export function DocsSidebar({ docs, version, locale, t }: { docs: DocSummary[]; 
     <nav className="text-[14px]">
       {GROUPS.map((group, g) => (
         <div key={group.label} className="mb-7">
-          <div className="mb-2 px-3 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-4">{t.docs.groups[g]}</div>
+          <div className="mb-2 px-3 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-3">{t.docs.groups[g]}</div>
           <ul className="space-y-px">
             {group.slugs.map((slug) => {
               const doc = bySlug.get(slug);
@@ -41,7 +41,7 @@ export function DocsSidebar({ docs, version, locale, t }: { docs: DocSummary[]; 
           </ul>
         </div>
       ))}
-      <div className="mt-8 space-y-2 border-t border-white/[0.07] px-3 pt-5 text-[13px] text-fg-4">
+      <div className="mt-8 space-y-2 border-t border-white/[0.07] px-3 pt-5 text-[13px] text-fg-3">
         <a href="https://github.com/dev-aly3n/aipager/tree/main/docs" className="block transition-colors hover:text-foreground">
           {t.docs.onGitHub} {out}
         </a>

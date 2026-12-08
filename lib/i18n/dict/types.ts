@@ -174,6 +174,8 @@ export interface Dict {
     title: string;
     /** the hint in the chat's header once there is more than fits */
     readBack: string;
+    /** the label of the list that holds every question with its answer, under the chat */
+    all: string;
     items: Thirteen<Qa>;
   };
 
@@ -193,6 +195,8 @@ export interface Dict {
     onGitHub: string;
     prev: string;
     next: string;
+    /** the date a docs page last changed; {date} is replaced, already written in the language */
+    updated: string;
     groups: Three<string>;
   };
 

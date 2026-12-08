@@ -10,7 +10,7 @@ export const es: Dict = {
   meta: {
     title: "aipager: Claude Code te avisa",
     description:
-      "aipager ejecuta tus sesiones de Claude Code en una terminal en segundo plano y las muestra en Telegram: mira cómo trabajan, aprueba lo que te piden, manda el siguiente mensaje. Funciona en tu computadora.",
+      "aipager lleva tus sesiones de Claude Code a Telegram: míralas trabajar, aprueba sus pedidos y manda el próximo mensaje desde el móvil. Corre en tu computadora.",
   },
 
   nav: {
@@ -337,7 +337,7 @@ export const es: Dict = {
       { note: "Claude Code dentro de dtach. A partir de aquí, todo sigue en tu chat." },
     ],
     copied: "Copiado",
-    pm: "¿Prefieres tu gestor de paquetes? uv, pipx, Homebrew, Docker, Nix, el AUR y Snap.",
+    pm: "¿Prefieres tu gestor de paquetes? uv, pipx, Homebrew, Docker, Nix y Snap.",
     pmLink: "todas las formas de instalar",
   },
 
@@ -345,6 +345,7 @@ export const es: Dict = {
     eyebrow: "FAQ",
     title: "Pregunta lo que quieras.",
     readBack: "arrastra para ver lo anterior",
+    all: "Todas las respuestas",
     items: [
       {
         q: "¿En qué se diferencia de las apps móviles de Claude?",
@@ -388,7 +389,7 @@ export const es: Dict = {
       },
       {
         q: "¿Sigue funcionando si salgo de mi cuenta?",
-        a: "aipager service install mantiene aipager en marcha con systemd o launchd, y las sesiones viven dentro de dtach, así que sobreviven a la terminal que las arrancó. También hay versiones para Docker, Nix, AUR y Snap.",
+        a: "aipager service install mantiene aipager en marcha con systemd o launchd, y las sesiones viven dentro de dtach, así que sobreviven a la terminal que las arrancó. También hay versiones para Docker, Nix y Snap.",
       },
       {
         q: "¿Cómo lo actualizo?",
@@ -420,6 +421,7 @@ export const es: Dict = {
     sourceNote: "El markdown del repo es el mismo texto que estás leyendo.",
     prev: "Anterior",
     next: "Siguiente",
+    updated: "Actualizado el {date}",
     groups: ["Empieza aquí", "Referencia", "Ponerlo en marcha"],
   },
 

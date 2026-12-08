@@ -1,5 +1,6 @@
 import { Mark } from "@/components/brand";
 import { AIPAGER_VERSION } from "@/lib/version";
+import { BLOG_NAME } from "@/lib/blog-locales.mjs";
 import { dictOf } from "@/lib/i18n";
 import type { Locale } from "@/lib/i18n/locales";
 
@@ -8,6 +9,8 @@ export function Footer({ locale }: { locale: Locale }) {
   const links: { href: string; label: string }[] = [
     { href: "https://github.com/dev-aly3n/aipager", label: "GitHub" },
     { href: `/${locale}/docs`, label: t.nav.docs },
+    // the blog is written in English and Persian only, so only they link it
+    ...(locale === "en" || locale === "fa" ? [{ href: `/${locale}/blog`, label: BLOG_NAME[locale] }] : []),
     { href: "https://pypi.org/project/aipager/", label: "PyPI" },
     { href: "https://github.com/dev-aly3n/aipager/blob/main/CHANGELOG.md", label: t.footer.changelog },
     { href: "https://github.com/dev-aly3n/aipager/issues", label: t.footer.issues },

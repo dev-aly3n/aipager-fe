@@ -10,7 +10,7 @@ export const it: Dict = {
   meta: {
     title: "aipager: Claude Code ti avvisa",
     description:
-      "aipager fa girare le tue sessioni di Claude Code in un terminale in background e le porta su Telegram: guardale lavorare, approva quello che chiedono, manda il prossimo messaggio. Gira sul tuo computer.",
+      "aipager porta le tue sessioni di Claude Code su Telegram: seguile, approva le richieste e manda il prossimo messaggio dal telefono. Gira sul tuo computer.",
   },
 
   nav: {
@@ -337,7 +337,7 @@ export const it: Dict = {
       { note: "Claude Code dentro dtach. Da qui in poi va avanti la chat." },
     ],
     copied: "Copiato",
-    pm: "Preferisci il tuo package manager? uv, pipx, Homebrew, Docker, Nix, l'AUR e Snap.",
+    pm: "Preferisci il tuo package manager? uv, pipx, Homebrew, Docker, Nix e Snap.",
     pmLink: "tutti i modi per installarlo",
   },
 
@@ -345,6 +345,7 @@ export const it: Dict = {
     eyebrow: "FAQ",
     title: "Chiedi pure.",
     readBack: "trascina per rileggere",
+    all: "Tutte le risposte",
     items: [
       {
         q: "In cosa è diverso dalle app di Claude per il telefono?",
@@ -388,7 +389,7 @@ export const it: Dict = {
       },
       {
         q: "Continua a funzionare dopo il logout?",
-        a: "aipager service install tiene su aipager con systemd o launchd, e le sessioni vivono dentro dtach, quindi sopravvivono al terminale che le ha avviate. Ci sono anche le versioni Docker, Nix, AUR e Snap.",
+        a: "aipager service install tiene su aipager con systemd o launchd, e le sessioni vivono dentro dtach, quindi sopravvivono al terminale che le ha avviate. Ci sono anche le versioni Docker, Nix e Snap.",
       },
       {
         q: "Come lo aggiorno?",
@@ -420,6 +421,7 @@ export const it: Dict = {
     sourceNote: "Il markdown nel repo è lo stesso testo che stai leggendo.",
     prev: "Precedente",
     next: "Successiva",
+    updated: "Aggiornato il {date}",
     groups: ["Si parte da qui", "Riferimento", "Tenerlo in piedi"],
   },
 

@@ -98,7 +98,7 @@ export function Places({ t, locale }: { t: Dict; locale: Locale }) {
             <table className="w-full min-w-[620px] border-collapse text-start">
             <thead>
               <tr className="border-b border-white/10">
-                <th className="py-3 pe-4 text-[13px] font-normal text-fg-4">{roles.can}</th>
+                <th className="py-3 pe-4 text-[13px] font-normal text-fg-3">{roles.can}</th>
                 {ROLES.map((r) => (
                   <th key={r} className="w-[15%] py-3 pe-3 font-mono text-[13px] font-normal text-fg-2">
                     {r}
@@ -281,7 +281,7 @@ export function Trust({ t, locale }: { t: Dict; locale: Locale }) {
         <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:mt-14 lg:grid-cols-4">
           {t.trust.cards.map((card, i) => (
             <div key={card.t} className="border-t border-white/10 pt-6">
-              <div className="font-mono text-[12px] text-fg-4">{digits(`0${i + 1}`, locale)}</div>
+              <div className="font-mono text-[12px] text-fg-3">{digits(`0${i + 1}`, locale)}</div>
               <div className="mt-3 text-[18px] font-semibold tracking-[-0.02em] text-white">{card.t}</div>
               <p className="mt-2 text-[14.5px] leading-relaxed text-fg-2"><Bidi text={card.b} /></p>
             </div>
@@ -332,7 +332,7 @@ export function Saved({ t, locale }: { t: Dict; locale: Locale }) {
           </div>
           <p className="mt-6 text-[14px] text-fg-3">
             {t.install.pm}{" "}
-            <a href="https://github.com/dev-aly3n/aipager#install" className="text-accent hover:underline">
+            <a href="https://github.com/dev-aly3n/aipager#install" className="text-accent underline underline-offset-2">
               {t.install.pmLink} {arrow(locale)}
             </a>
           </p>
@@ -385,7 +385,12 @@ export function Saved({ t, locale }: { t: Dict; locale: Locale }) {
 
 /* ---------------- questions, asked in the chat ---------------- */
 
-export function Ask({ t }: { t: Dict }) {
+/**
+ * The FAQ as a chat. `children` is the server-rendered list of every answer
+ * (components/faq-list.tsx), passed in by the page so it stays out of this
+ * client module's bundle.
+ */
+export function Ask({ t, children }: { t: Dict; children?: React.ReactNode }) {
   const faqs = t.faq.items;
   /** every question asked, in order, each with its own id so one can be asked twice */
   const [asked, setAsked] = useState<{ q: number; id: number }[]>([{ q: 0, id: 0 }]);
@@ -556,6 +561,7 @@ export function Ask({ t }: { t: Dict }) {
           </div>
         </div>
       </div>
+      <div className="wrap !max-w-[76rem]">{children}</div>
     </section>
   );
 }

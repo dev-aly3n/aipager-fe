@@ -101,5 +101,19 @@ for (const loc of fs.readdirSync(docs)) {
   }
 }
 
+// A post is copied from as much as a code block is (its commands, its
+// sentences quoted elsewhere), and the page sets the direction itself, so a
+// post holds no direction control anywhere.
+const blog = path.join(ROOT, "content", "blog");
+if (fs.existsSync(blog)) {
+  for (const f of fs.readdirSync(blog, { recursive: true })) {
+    if (typeof f !== "string" || !f.endsWith(".md")) continue;
+    if (CONTROLS.test(fs.readFileSync(path.join(blog, f), "utf-8"))) {
+      bad += 1;
+      console.log(`✗ content/blog/${f}  holds a direction control character`);
+    }
+  }
+}
+
 console.log(bad ? `\n${bad} place(s) to fix` : "✓ directions are logical, and no control characters where text is copied");
 process.exit(bad ? 1 : 0);

@@ -2,8 +2,10 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Instrument_Serif, Noto_Sans_KR, Noto_Sans_SC } from "next/font/google";
 import { notFound } from "next/navigation";
 import { dirOf, isLocale, LOCALES } from "@/lib/i18n/locales";
+import { JsonLd } from "@/components/json-ld";
+import { dictOf } from "@/lib/i18n";
 import { LAYOUT_SCRIPT } from "@/lib/layout";
-import { OG_IMAGES, TWITTER_IMAGES } from "@/lib/share";
+import { organization, softwareApplication } from "@/lib/seo";
 import "../globals.css";
 
 const geistSans = Geist({
@@ -54,26 +56,16 @@ const PRELOAD: Partial<Record<string, string[]>> = {
   ],
 };
 
+/**
+ * Only what no page sets for itself: the base every relative URL in the head
+ * is resolved against, and an English title and description for anything
+ * that renders without its own. Each page sets its whole head (lib/seo.ts
+ * pageMeta), so nothing here can leak a wrong URL or title into a share.
+ */
 export const metadata: Metadata = {
   title: "aipager: Claude Code, paging you",
   description:
-    "aipager runs your Claude Code sessions in a detached terminal and mirrors them to Telegram: watch them work, approve what they ask, send the next prompt. It runs on your machine.",
-  openGraph: {
-    title: "aipager: Claude Code, paging you",
-    description:
-      "aipager runs your Claude Code sessions in a detached terminal and mirrors them to Telegram: watch them work, approve what they ask, send the next prompt. It runs on your machine.",
-    url: "https://aipager.run",
-    siteName: "aipager",
-    type: "website",
-    images: OG_IMAGES,
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: TWITTER_IMAGES,
-    title: "aipager: Claude Code, paging you",
-    description:
-      "aipager runs your Claude Code sessions in a detached terminal and mirrors them to Telegram: watch them work, approve what they ask, send the next prompt. It runs on your machine.",
-  },
+    "aipager puts your Claude Code sessions in Telegram: watch them work, approve what they ask and send the next prompt from your phone. It runs on your computer.",
   metadataBase: new URL("https://aipager.run"),
 };
 
@@ -83,12 +75,20 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   colorScheme: "dark",
+  // the page's own background (--bg), so a phone's browser bar matches it
+  themeColor: "#0a0c0f",
 };
 
 /** One static page per language, at build time. */
 export function generateStaticParams() {
   return LOCALES.map((locale) => ({ locale }));
 }
+
+/**
+ * Any other first segment is not a language, so it is a 404 at routing
+ * level (app/global-not-found.tsx) rather than a page rendered on request.
+ */
+export const dynamicParams = false;
 
 export default async function RootLayout({
   children,
@@ -118,6 +118,9 @@ export default async function RootLayout({
         ))}
       </head>
       <body className="min-h-dvh bg-background text-foreground font-sans antialiased">
+        {/* who makes aipager and what it is, on every page, in the page's language */}
+        <JsonLd data={organization()} />
+        <JsonLd data={softwareApplication(locale, dictOf(locale).meta.description)} />
         {children}
       </body>
     </html>

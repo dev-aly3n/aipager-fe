@@ -9,7 +9,9 @@
  * at phone width, and checks: the document says which language it is and
  * which way it reads, nothing overflows sideways, the console is quiet, no
  * long dash slipped in, no bot markup is showing as text, and no English
- * sentence from en.ts is still on the page.
+ * sentence from en.ts is still on the page. English and Persian also load
+ * the blog's index and every post the same way; every other language's
+ * /blog addresses must redirect to the English blog.
  */
 
 import fs from "node:fs";
@@ -24,6 +26,12 @@ const ASKED = process.argv.slice(process.argv[2]?.startsWith("http") ? 3 : 2);
 const LOCALES = ["en", "es", "ru", "pt-BR", "zh-Hans", "fr", "de", "ko", "ar", "id", "uk", "it", "tr", "fa", "vi"];
 const RTL = new Set(["ar", "fa"]);
 const codes = ASKED.length ? ASKED : LOCALES;
+const BLOG = new Set(["en", "fa"]);
+/** every post, by its English file name (both languages share the slug) */
+const SLUGS = (() => {
+  const dir = path.join(process.cwd(), "content", "blog");
+  return fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(".md")).map((f) => f.slice(0, -3)) : [];
+})();
 
 /** Sentences the English page says, long enough to be unmistakable. */
 const EN = (() => {
@@ -46,12 +54,24 @@ let bad = 0;
 try {
 for (const code of codes) {
   const problems = [];
-  for (const [what, url, width] of [
+  const pages = [
     ["home", `${BASE}/${code}`, 1440],
     ["home@390", `${BASE}/${code}`, 390],
     ["docs", `${BASE}/${code}/docs/commands`, 1440],
     ["docs@390", `${BASE}/${code}/docs/commands`, 390],
-  ]) {
+  ];
+  if (BLOG.has(code)) {
+    pages.push(["blog", `${BASE}/${code}/blog`, 1440], ["blog@390", `${BASE}/${code}/blog`, 390]);
+    for (const slug of SLUGS) pages.push([`post ${slug}`, `${BASE}/${code}/blog/${slug}`, 1440], [`post ${slug}@390`, `${BASE}/${code}/blog/${slug}`, 390]);
+  } else {
+    // no blog in this language: each address goes to the English one
+    for (const rest of ["/blog", ...SLUGS.map((s) => `/blog/${s}`), "/blog/rss.xml"]) {
+      const res = await fetch(`${BASE}/${code}${rest}`, { redirect: "manual" });
+      const to = res.headers.get("location") ?? "";
+      if (res.status !== 308 || !to.endsWith(`/en${rest}`)) problems.push(`${code}${rest}: ${res.status} ${to || "(no Location)"}, not 308 to /en${rest}`);
+    }
+  }
+  for (const [what, url, width] of pages) {
     const p = await b.newPage();
     const errors = [];
     p.on("pageerror", (e) => errors.push(e.message));

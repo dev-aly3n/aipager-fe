@@ -3,7 +3,20 @@
 import { useState, type ReactNode } from "react";
 
 /** A code block with its language and a copy button, like a real console. */
-export function DocsCode({ text, lang, children }: { text: string; lang: string; children: ReactNode }) {
+export function DocsCode({
+  text,
+  lang,
+  children,
+  label = "Copy",
+  done = "Copied",
+}: {
+  text: string;
+  lang: string;
+  children: ReactNode;
+  /** the button's two words, in the page's language */
+  label?: string;
+  done?: string;
+}) {
   const [copied, setCopied] = useState(false);
   // Code reads left to right in every language, but a fence is also how
   // the docs show a Telegram transcript, and those are in the language.
@@ -21,9 +34,9 @@ export function DocsCode({ text, lang, children }: { text: string; lang: string;
               window.setTimeout(() => setCopied(false), 1600);
             });
           }}
-          className="rounded-md border border-white/10 px-2 py-[3px] font-mono text-[11px] text-fg-4 transition-colors hover:border-accent hover:text-foreground"
+          className="rounded-md border border-white/10 px-2 py-[3px] font-mono text-[11px] text-fg-3 transition-colors hover:border-accent hover:text-foreground"
         >
-          {copied ? "Copied" : "Copy"}
+          {copied ? done : label}
         </button>
       </div>
       <pre>{children}</pre>

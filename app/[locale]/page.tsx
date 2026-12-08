@@ -10,7 +10,10 @@ import { App, Ask, Day, Languages, Modes, Places, Saved, Trust, Under } from "@/
 import { dictOf } from "@/lib/i18n";
 import { isLocale, LOCALES, type Locale } from "@/lib/i18n/locales";
 import { AIPAGER_VERSION } from "@/lib/version";
-import { OG_IMAGES, TWITTER_IMAGES } from "@/lib/share";
+import { cardFor } from "@/lib/share";
+import { faqPage, pageMeta } from "@/lib/seo";
+import { JsonLd } from "@/components/json-ld";
+import { FaqList } from "@/components/faq-list";
 
 const INSTALL = "curl -fsSL aipager.run/install | sh";
 
@@ -39,14 +42,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const t = dictOf(locale).meta;
-  const languages = Object.fromEntries(LOCALES.map((l) => [l, `/${l}`]));
-  return {
-    title: t.title,
-    description: t.description,
-    alternates: { canonical: `/${locale}`, languages },
-    openGraph: { title: t.title, description: t.description, url: `https://aipager.run/${locale}`, siteName: "aipager", type: "website", locale, images: OG_IMAGES },
-    twitter: { card: "summary_large_image", title: t.title, description: t.description, images: TWITTER_IMAGES },
-  };
+  return pageMeta({ locale, path: "", title: t.title, description: t.description, set: LOCALES, images: cardFor(locale) });
 }
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
@@ -57,6 +53,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <>
+      {/* the same questions and answers the FAQ section shows, word for word */}
+      <JsonLd data={faqPage(locale, t.faq.items)} />
       <Nav locale={locale} />
       <main>
         {/* clipped sideways only: a clip that also ran up and down would stop
@@ -98,7 +96,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 </a>
               </div>
               {/* written as each name is spelled: uppercase would make macOS "MACOS" */}
-              <p className="mt-5 font-mono text-[12px] tracking-[0.02em] text-fg-4"><Bidi text={t.hero.meta} /></p>
+              <p className="mt-5 font-mono text-[12px] tracking-[0.02em] text-fg-3"><Bidi text={t.hero.meta} /></p>
             </div>
           </div>
         </section>
@@ -110,7 +108,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <Under t={t} />
         <Trust t={t} locale={locale} />
         <Saved t={t} locale={locale} />
-        <Ask t={t} />
+        <Ask t={t}>
+          <FaqList t={t} />
+        </Ask>
         <section className="relative overflow-hidden border-t border-white/[0.06] py-24 sm:py-32 lg:py-36">
           <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgb(42_171_238/0.14),transparent_55%)]" />
           <div className="wrap relative text-center">

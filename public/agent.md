@@ -33,7 +33,7 @@ Ask the person to do these. You cannot do them for them.
    ```
 
    aipager hands that token to every session it starts (see
-   [security](https://aipager.run/docs/security#the-claude-credential-what-actually-protects-it)). You never read it.
+   [security](https://aipager.run/en/docs/security#the-claude-credential-what-actually-protects-it)). You never read it.
 
 ## 2. How the person gives you the token
 
@@ -166,7 +166,7 @@ change, or setup could not tell whether it is running (the warning
 service install`). Tell the person, and restart (`aipager service
 stop`, then `aipager service start`) only if they say so, and never
 from inside a session the person drives through aipager (see 4). The
-full list of errors, warnings and JSON keys is in [the setup command reference](https://aipager.run/docs/commands#command-line-aipager-setup-for-coding-agents).
+full list of errors, warnings and JSON keys is in [the setup command reference](https://aipager.run/en/docs/commands#command-line-aipager-setup-for-coding-agents).
 
 ### 3.5 Check the install
 
@@ -223,8 +223,8 @@ setup group` adds a Telegram group, its members and their roles to an
 install that is already set up, with no questions (`aipager config`
 does the same with questions). It reads the bot token from the
 install, never restarts the daemon and sends nothing to the group. See
-[Team / group mode](https://aipager.run/docs/groups) and
-[the command's reference](https://aipager.run/docs/commands#aipager-setup-group).
+[Team / group mode](https://aipager.run/en/docs/groups) and
+[the command's reference](https://aipager.run/en/docs/commands#aipager-setup-group).
 
 ### 5.1 What only the person can do
 
@@ -303,7 +303,7 @@ command. Ask the person to update aipager (`aipager update`), or, if
 they want the group now, add it by hand:
 
 1. Add a group scope to `~/.config/aipager/aipager.yaml`, following
-   [the schema](https://aipager.run/docs/groups#aipageryaml-schema-team-parts). The file
+   [the schema](https://aipager.run/en/docs/groups#aipageryaml-schema-team-parts). The file
    holds the bot token: never print it or `cat` it, and keep it mode
    0600 (`chmod 600 ~/.config/aipager/aipager.yaml`).
 2. Check it with `aipager policy validate`, then check that the
@@ -330,6 +330,6 @@ aipager session: your turn would be cut off.
 
 ## See also
 
-- [Bot commands and the setup command](https://aipager.run/docs/commands)
-- [Troubleshooting](https://aipager.run/docs/troubleshooting)
-- [Security model](https://aipager.run/docs/security)
+- [Bot commands and the setup command](https://aipager.run/en/docs/commands)
+- [Troubleshooting](https://aipager.run/en/docs/troubleshooting)
+- [Security model](https://aipager.run/en/docs/security)

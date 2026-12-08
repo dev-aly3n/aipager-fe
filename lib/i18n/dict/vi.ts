@@ -9,7 +9,7 @@ export const vi: Dict = {
   meta: {
     title: "aipager: Claude Code, nhắn cho bạn",
     description:
-      "aipager chạy các phiên Claude Code của bạn trong một terminal tách rời và cho bạn xem chúng ngay trong Telegram: theo dõi chúng làm việc, cấp quyền khi chúng xin, gửi tin nhắn tiếp theo. Nó chạy trên máy tính của bạn.",
+      "aipager đưa các phiên Claude Code vào Telegram: xem chúng làm việc, cấp quyền khi chúng xin và gửi tin nhắn tiếp theo từ điện thoại. Chạy trên máy tính của bạn.",
   },
 
   nav: {
@@ -336,7 +336,7 @@ export const vi: Dict = {
       { note: "Claude Code trong dtach. Từ đây là việc của chat." },
     ],
     copied: "Đã sao chép",
-    pm: "Thích package manager của bạn hơn? uv, pipx, Homebrew, Docker, Nix, AUR và Snap.",
+    pm: "Thích package manager của bạn hơn? uv, pipx, Homebrew, Docker, Nix và Snap.",
     pmLink: "mọi cách cài đặt",
   },
 
@@ -344,6 +344,7 @@ export const vi: Dict = {
     eyebrow: "Hỏi đáp",
     title: "Cứ hỏi.",
     readBack: "kéo để đọc lại",
+    all: "Tất cả câu trả lời",
     items: [
       {
         q: "Cái này khác gì các app Claude trên điện thoại?",
@@ -387,7 +388,7 @@ export const vi: Dict = {
       },
       {
         q: "Tôi đăng xuất thì nó còn chạy không?",
-        a: "aipager service install giữ aipager chạy dưới systemd hoặc launchd, còn bản thân các phiên chạy trong dtach, nên chúng vẫn chạy khi terminal đã mở chúng đóng lại. Còn có cả bản Docker, Nix, AUR và Snap.",
+        a: "aipager service install giữ aipager chạy dưới systemd hoặc launchd, còn bản thân các phiên chạy trong dtach, nên chúng vẫn chạy khi terminal đã mở chúng đóng lại. Còn có cả bản Docker, Nix và Snap.",
       },
       {
         q: "Cập nhật nó thế nào?",
@@ -419,6 +420,7 @@ export const vi: Dict = {
     sourceNote: "Bản markdown trong repo chính là chữ bạn đang đọc.",
     prev: "Trước",
     next: "Tiếp",
+    updated: "Cập nhật {date}",
     groups: ["Bắt đầu ở đây", "Tra cứu", "Vận hành"],
   },
 

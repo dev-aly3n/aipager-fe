@@ -9,7 +9,7 @@ export const fa: Dict = {
   meta: {
     title: "aipager: Claude Code که خبرتان می‌کند",
     description:
-      "aipager سشن‌های Claude Code شما را در یک ترمینال جدا اجرا می‌کند و در Telegram نشانتان می‌دهد: کارشان را ببینید، اجازه‌ای که می‌خواهند بدهید، پیام بعدی را بفرستید. روی کامپیوتر خودتان اجرا می‌شود.",
+      "aipager سشن‌های Claude Code را به Telegram می‌آورد: از گوشی کارشان را ببینید، درخواست اجازه را جواب بدهید و پیام بعدی را بفرستید. روی کامپیوتر شما اجرا می‌شود.",
   },
 
   nav: {
@@ -336,7 +336,7 @@ export const fa: Dict = {
       { note: "Claude Code داخل dtach. از اینجا به بعد با چت‌تان است." },
     ],
     copied: "کپی شد",
-    pm: "پکیج‌منیجر خودتان را ترجیح می‌دهید؟ uv، pipx، Homebrew، Docker، Nix، AUR و Snap.",
+    pm: "پکیج‌منیجر خودتان را ترجیح می‌دهید؟ uv، pipx، Homebrew، Docker، Nix و Snap.",
     pmLink: "همهٔ راه‌های نصب",
   },
 
@@ -344,6 +344,7 @@ export const fa: Dict = {
     eyebrow: "سؤالات متداول",
     title: "بپرسید.",
     readBack: "برای خواندن قبلی‌ها بکشید",
+    all: "همهٔ جواب‌ها",
     items: [
       {
         q: "با اپ‌های موبایل Claude چه فرقی دارد؟",
@@ -387,7 +388,7 @@ export const fa: Dict = {
       },
       {
         q: "وقتی از حساب خارج می‌شوم باز هم اجرا می‌ماند؟",
-        a: "aipager service install کاری می‌کند که aipager زیر systemd یا launchd بالا بماند، و خود سشن‌ها داخل dtach می‌مانند، پس از ترمینالی که شروعشان کرده بیشتر دوام می‌آورند. نسخه‌های Docker، Nix، AUR و Snap هم هست.",
+        a: "aipager service install کاری می‌کند که aipager زیر systemd یا launchd بالا بماند، و خود سشن‌ها داخل dtach می‌مانند، پس از ترمینالی که شروعشان کرده بیشتر دوام می‌آورند. نسخه‌های Docker، Nix و Snap هم هست.",
       },
       {
         q: "چطور آپدیتش کنم؟",
@@ -419,6 +420,7 @@ export const fa: Dict = {
     sourceNote: "همین متنی که می‌خوانید، به‌شکل markdown در ریپو هم هست.",
     prev: "قبلی",
     next: "بعدی",
+    updated: "آخرین آپدیت: {date}",
     groups: ["از اینجا شروع کنید", "مرجع", "اجرا و نگهداری"],
   },
 

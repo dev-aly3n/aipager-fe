@@ -11,7 +11,7 @@ export const zhHans: Dict = {
   meta: {
     title: "aipager：Claude Code 随时呼你",
     description:
-      "aipager 在一个后台终端里运行你的 Claude Code 会话，并把它们同步到 Telegram：看它们工作，允许它们的请求，发下一条消息。它运行在你自己的电脑上。",
+      "aipager 把你的 Claude Code 会话带进 Telegram：在手机上看它们工作、允许它们的请求、发下一条消息。它运行在你自己的电脑上。",
   },
 
   nav: {
@@ -338,7 +338,7 @@ export const zhHans: Dict = {
       { note: "Claude Code 跑在 dtach 里。接下来交给你的聊天。" },
     ],
     copied: "已复制",
-    pm: "更想用自己的包管理器？uv、pipx、Homebrew、Docker、Nix、AUR 和 Snap 都行。",
+    pm: "更想用自己的包管理器？uv、pipx、Homebrew、Docker、Nix 和 Snap 都行。",
     pmLink: "所有安装方式",
   },
 
@@ -346,6 +346,7 @@ export const zhHans: Dict = {
     eyebrow: "常见问题",
     title: "问吧。",
     readBack: "拖动可以往回看",
+    all: "全部答案",
     items: [
       {
         q: "这和 Claude 的手机 app 有什么不一样？",
@@ -389,7 +390,7 @@ export const zhHans: Dict = {
       },
       {
         q: "我退出登录之后它还会继续跑吗？",
-        a: "aipager service install 会让 aipager 在 systemd 或 launchd 下一直运行，会话本身跑在 dtach 里，所以它们比启动它们的终端活得久。另外还有 Docker、Nix、AUR 和 Snap 的版本。",
+        a: "aipager service install 会让 aipager 在 systemd 或 launchd 下一直运行，会话本身跑在 dtach 里，所以它们比启动它们的终端活得久。另外还有 Docker、Nix 和 Snap 的版本。",
       },
       {
         q: "怎么更新？",
@@ -421,6 +422,7 @@ export const zhHans: Dict = {
     sourceNote: "仓库里的 markdown 就是你正在读的这些文字。",
     prev: "上一页",
     next: "下一页",
+    updated: "更新于 {date}",
     groups: ["从这里开始", "参考", "把它跑起来"],
   },
 

@@ -33,7 +33,7 @@ export function DocsToc({ heads, label }: { heads: Head[]; label: string }) {
   if (heads.length < 2) return null;
   return (
     <div className="text-[13.5px]">
-      <div className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-4">{label}</div>
+      <div className="mb-3 font-mono text-[11px] uppercase tracking-[0.14em] text-fg-3">{label}</div>
       <ul className="space-y-[3px] border-s border-white/[0.08]">
         {heads.map((h) => {
           const on = h.id === here;
@@ -42,7 +42,7 @@ export function DocsToc({ heads, label }: { heads: Head[]; label: string }) {
               <a
                 href={`#${h.id}`}
                 className={`-ms-px block border-s py-[3px] transition-colors ${h.level === 3 ? "ps-6" : "ps-3"} ${
-                  on ? "border-accent text-foreground" : "border-transparent text-fg-4 hover:text-fg-2"
+                  on ? "border-accent text-foreground" : "border-transparent text-fg-3 hover:text-fg-2"
                 }`}
               >
                 {h.text}

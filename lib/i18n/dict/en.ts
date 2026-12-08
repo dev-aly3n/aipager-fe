@@ -9,7 +9,7 @@ export const en: Dict = {
   meta: {
     title: "aipager: Claude Code, paging you",
     description:
-      "aipager runs your Claude Code sessions in a detached terminal and mirrors them to Telegram: watch them work, approve what they ask, send the next prompt. It runs on your computer.",
+      "aipager puts your Claude Code sessions in Telegram: watch them work, approve what they ask and send the next prompt from your phone. It runs on your computer.",
   },
 
   nav: {
@@ -336,7 +336,7 @@ export const en: Dict = {
       { note: "Claude Code in dtach. Your chat takes it from here." },
     ],
     copied: "Copied",
-    pm: "Prefer your package manager? uv, pipx, Homebrew, Docker, Nix, the AUR and Snap.",
+    pm: "Prefer your package manager? uv, pipx, Homebrew, Docker, Nix and Snap.",
     pmLink: "every way to install",
   },
 
@@ -344,6 +344,7 @@ export const en: Dict = {
     eyebrow: "FAQ",
     title: "Ask it.",
     readBack: "drag to read back",
+    all: "All answers",
     items: [
       {
         q: "How is this different from Claude's mobile apps?",
@@ -387,7 +388,7 @@ export const en: Dict = {
       },
       {
         q: "Does it keep running when I log out?",
-        a: "aipager service install keeps aipager running under systemd or launchd, and the sessions themselves live in dtach, so they outlive the terminal that started them. There are Docker, Nix, AUR and Snap builds too.",
+        a: "aipager service install keeps aipager running under systemd or launchd, and the sessions themselves live in dtach, so they outlive the terminal that started them. There are Docker, Nix and Snap builds too.",
       },
       {
         q: "How do I update it?",
@@ -419,6 +420,7 @@ export const en: Dict = {
     sourceNote: "The markdown in the repo is the same text you are reading.",
     prev: "Previous",
     next: "Next",
+    updated: "Updated {date}",
     groups: ["Start here", "Reference", "Running it"],
   },
 

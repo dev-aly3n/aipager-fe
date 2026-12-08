@@ -49,7 +49,7 @@ ARG="${1:-$SITE/../aipager}"
 REPO=$(CDPATH='' cd -- "$ARG" && pwd -P)
 cd -- "$SITE"
 # content/docs is deleted below, so be sure this really is the site.
-[[ -f lib/docs-nav.ts && -f app/_og/card.tsx ]] || fail "✗ $SITE is not the aipager.run site"
+[[ -f lib/docs-nav.ts && -f scripts/cover.html ]] || fail "✗ $SITE is not the aipager.run site"
 
 # A plain folder of docs cannot say which release it came from.
 TOP=$(git -C "$REPO" rev-parse --show-toplevel 2>/dev/null || true)
@@ -98,9 +98,20 @@ DEST="content/docs"
 VER=$(grep -m1 '^version' "$TMP/pyproject.toml" | sed 's/.*"\(.*\)".*/\1/') || VER=""
 [[ "$VER" == "${TAG#v}" ]] || fail "✗ $TAG's pyproject.toml says version ${VER:-(none)}, not ${TAG#v}"
 
+# The day the release was tagged, in UTC: the date every docs page and the
+# sitemap give for it. The commit's own date, so it works on CI's depth-1
+# fetch of the tag alone.
+DATE=$(TZ=UTC git -C "$REPO" log -1 --date=format-local:%Y-%m-%d --format=%cd "$REF")
+[[ "$DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || fail "✗ could not read $TAG's commit date (got '${DATE}')"
+
 HAVE=""
 if [[ -f lib/aipager-version.json ]]; then
-  HAVE=$(sed 's/[^0-9.]//g' lib/aipager-version.json)
+  # only the version's value: the file also holds the release date, whose
+  # digits would otherwise run into the version
+  HAVE=$(sed -n 's/.*"version"[[:space:]]*:[[:space:]]*"\([0-9.]*\)".*/\1/p' lib/aipager-version.json)
+  # an unreadable file would silently skip the "never older" guard below
+  [[ -n "$HAVE" ]] || fail "✗ lib/aipager-version.json has no readable \"version\"" \
+    "  it should look like { \"version\": \"1.8.2\", \"date\": \"2026-12-06\" }"
 fi
 # The site never goes back to an older release than the one it shows.
 if [[ -n "$HAVE" && "$VER" != "$HAVE" ]]; then
@@ -169,16 +180,17 @@ fi
 
 # The agent install guide is also served raw at aipager.run/agent.md (the
 # README tells people to point their coding agent there). An agent reads
-# it outside the docs site, so its links to other docs become absolute.
+# it outside the docs site, so its links to other docs become absolute, and
+# point at the English pages directly rather than through /docs's redirect.
 mkdir -p public
-sed -E 's#\]\(([A-Za-z0-9_-]+)\.md(\#[^)]*)?\)#](https://aipager.run/docs/\1\2)#g' \
+sed -E 's#\]\(([A-Za-z0-9_-]+)\.md(\#[^)]*)?\)#](https://aipager.run/en/docs/\1\2)#g' \
   "$SRC/install-with-an-agent.md" > public/agent.md
 echo "✓ public/agent.md written from install-with-an-agent.md"
 
 # The version every page shows is this file, read when the site is built, so
-# it moves together with the docs it describes.
-printf '{ "version": "%s" }\n' "$VER" > lib/aipager-version.json
-echo "✓ version: $VER (from $TAG, had ${HAVE:-none})"
+# it moves together with the docs it describes; the date goes with it.
+printf '{ "version": "%s", "date": "%s" }\n' "$VER" "$DATE" > lib/aipager-version.json
+echo "✓ version: $VER, released $DATE (from $TAG, had ${HAVE:-none})"
 
 echo
 echo "✓ docs synced from $REPO at $TAG"

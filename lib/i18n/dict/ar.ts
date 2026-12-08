@@ -10,7 +10,7 @@ export const ar: Dict = {
   meta: {
     title: "aipager: Claude Code ينبّهك",
     description:
-      "يشغّل aipager جلسات Claude Code في طرفية منفصلة ويعرضها في Telegram: يمكنك متابعة عملها، ومنح الأذونات التي تطلبها، وإرسال الرسالة التالية. يعمل على كمبيوترك.",
+      "يضع aipager جلسات Claude Code في Telegram: تابِع عملها، وامنح الأذونات التي تطلبها، وأرسل الرسالة التالية من هاتفك. يعمل على كمبيوترك.",
   },
 
   nav: {
@@ -337,7 +337,7 @@ export const ar: Dict = {
       { note: "Claude Code داخل dtach. ومن هنا تتولى دردشتك الأمر." },
     ],
     copied: "تم النسخ",
-    pm: "هل مدير الحزم عندك أفضل؟ uv وpipx وHomebrew وDocker وNix وAUR وSnap.",
+    pm: "هل مدير الحزم عندك أفضل؟ uv وpipx وHomebrew وDocker وNix وSnap.",
     pmLink: "كل طرق التثبيت",
   },
 
@@ -345,6 +345,7 @@ export const ar: Dict = {
     eyebrow: "الأسئلة الشائعة",
     title: "يمكنك السؤال.",
     readBack: "السحب لقراءة ما سبق",
+    all: "كل الإجابات",
     items: [
       {
         q: "ما الفرق بينه وبين تطبيقات Claude على الهاتف؟",
@@ -388,7 +389,7 @@ export const ar: Dict = {
       },
       {
         q: "هل يستمر في العمل بعد تسجيل الخروج؟",
-        a: "aipager service install يبقي aipager يعمل تحت systemd أو launchd، والجلسات نفسها تعيش داخل dtach، فتبقى بعد الطرفية التي بدأتها. وهناك نسخ Docker وNix وAUR وSnap أيضًا.",
+        a: "aipager service install يبقي aipager يعمل تحت systemd أو launchd، والجلسات نفسها تعيش داخل dtach، فتبقى بعد الطرفية التي بدأتها. وهناك نسخ Docker وNix وSnap أيضًا.",
       },
       {
         q: "كيف أحدّثه؟",
@@ -420,6 +421,7 @@ export const ar: Dict = {
     sourceNote: "النص المعروض هنا هو نفسه ملف markdown في المستودع.",
     prev: "السابق",
     next: "التالي",
+    updated: "آخر تحديث: {date}",
     groups: ["البداية من هنا", "المرجع", "التشغيل والصيانة"],
   },
 

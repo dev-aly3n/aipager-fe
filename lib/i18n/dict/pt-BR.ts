@@ -10,7 +10,7 @@ export const ptBR: Dict = {
   meta: {
     title: "aipager: o Claude Code chamando você",
     description:
-      "O aipager roda suas sessões do Claude Code num terminal separado e espelha tudo no Telegram: acompanhe o trabalho, aprove o que elas pedem, mande a próxima mensagem. Tudo roda no seu computador.",
+      "O aipager leva suas sessões do Claude Code ao Telegram: veja o trabalho, aprove os pedidos e mande a próxima mensagem pelo celular. Roda no seu computador.",
   },
 
   nav: {
@@ -337,7 +337,7 @@ export const ptBR: Dict = {
       { note: "O Claude Code dentro do dtach. Daqui em diante, é no seu chat." },
     ],
     copied: "Copiado",
-    pm: "Prefere o seu gerenciador de pacotes? uv, pipx, Homebrew, Docker, Nix, o AUR e o Snap.",
+    pm: "Prefere o seu gerenciador de pacotes? uv, pipx, Homebrew, Docker, Nix e o Snap.",
     pmLink: "todas as formas de instalar",
   },
 
@@ -345,6 +345,7 @@ export const ptBR: Dict = {
     eyebrow: "FAQ",
     title: "Pergunte.",
     readBack: "arraste para ver o que passou",
+    all: "Todas as respostas",
     items: [
       {
         q: "Qual a diferença para os apps do Claude no celular?",
@@ -388,7 +389,7 @@ export const ptBR: Dict = {
       },
       {
         q: "Ele continua rodando depois que eu faço logout?",
-        a: "O aipager service install mantém o aipager no ar com systemd ou launchd, e as sessões moram dentro do dtach, então elas sobrevivem ao terminal que as iniciou. Também tem versões para Docker, Nix, AUR e Snap.",
+        a: "O aipager service install mantém o aipager no ar com systemd ou launchd, e as sessões moram dentro do dtach, então elas sobrevivem ao terminal que as iniciou. Também tem versões para Docker, Nix e Snap.",
       },
       {
         q: "Como eu atualizo?",
@@ -420,6 +421,7 @@ export const ptBR: Dict = {
     sourceNote: "O markdown do repo é o mesmo texto que você está lendo.",
     prev: "Anterior",
     next: "Próxima",
+    updated: "Atualizado em {date}",
     groups: ["Comece por aqui", "Referência", "Colocando para rodar"],
   },
 
