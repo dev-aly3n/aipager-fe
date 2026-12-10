@@ -19,7 +19,7 @@ Kendi bilgisayarında çalışırlar. Nerede olursan ol onları takip eder, soru
 <a href="../../../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2aabee?style=flat-square&labelColor=181c20"></a>
 </p>
 
-**[Web sitesi](https://aipager.run)** · **[Kurulum](#install)** · **[Belgeler](#documentation)** · **[Güvenlik](security.md)** · **[Değişiklik günlüğü](../../../CHANGELOG.md)**
+**[Web sitesi](https://aipager.run)** · **[Kurulum](#install)** · **[Belgeler](https://aipager.run/tr/docs)** · **[Güvenlik](https://aipager.run/tr/docs/security)** · **[Değişiklik günlüğü](../../../CHANGELOG.md)**
 
 **Başka bir dilde oku:** [English](../../../README.md) · [Español](../es/README.md) · [Русский](../ru/README.md) · [Português (Brasil)](../pt-BR/README.md) · [简体中文](../zh-Hans/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [Bahasa Indonesia](../id/README.md) · [Українська](../uk/README.md) · [Italiano](../it/README.md) · [فارسی](../fa/README.md) · [Tiếng Việt](../vi/README.md)
 
@@ -79,6 +79,24 @@ aipager sunucusu yok, hesap yok, açık port yok. Senin bot token'ın, senin bil
 </td>
 </tr>
 </table>
+
+## <a id="aipager-vs-claude-code-remote-control"></a>aipager mı, Claude Code Remote Control mü?
+
+| | Claude Code Remote Control | aipager |
+|---|---|---|
+| Bir oturumda kaç kişi | Tek hesap; diğerleri yalnızca bir bağlantıyı okuyabilir | Bir grup, herkes kendi rolüyle |
+| Başka biri onaylar | Sunulmuyor | Rolü izin veren herkes, sohbette adıyla |
+| API anahtarı ya da gateway | Kabul etmiyor | Test edildi |
+| Bedrock, Vertex ya da Foundry | Kabul etmiyor | Test edildi, bulut girişi atlandı |
+| Konuşmanın tutulduğu yer | Anthropic'in sunucuları | Senin Telegram sohbetlerin |
+| Terminali kapatınca | Çevrimdışı olur | Çalışmaya devam eder |
+| Telefondan tam erişim | Seçilemez | `/mode` |
+| Kurulum | Tek komut | Dört komut ve kendi botun |
+
+**Remote Control ne zaman yeterli?** Tek başına çalışıyorsan, bir claude.ai planıyla giriş yapıyorsan ve Anthropic'in kendi uygulamasını istiyorsan, Remote Control zaten yerleşik ve tek komutla başlar. Onu kullan. İkinci bir kişi, bir API anahtarı, bir gateway ya da bir bulut sağlayıcısı devreye girdiği gün, o iş aipager'ın.
+
+**[Tam karşılaştırma →](https://aipager.run/tr/vs/claude-code-remote-control)**<br>
+<sub>9 Aralık 2026'da, Anthropic'in Remote Control dokümanlarına ve aipager 1.8.2'ye göre kontrol edildi.</sub>
 
 ## <a id="a-quick-tour"></a>Kısa bir tur
 
@@ -221,7 +239,7 @@ docker run -d --restart=unless-stopped --name aipager \
 
 Claude'un düzenlemesini istediğin klasörleri `/workspace` altına bağla. `~/.claude` bağlaması Claude kimlik bilgilerini ve konuşma geçmişini taşır: giriş yapmak için konteynerin dışında, bilgisayarın kendisinde bir kez `claude` çalıştır ya da konteynerin içinde giriş için `docker exec -it aipager claude` kullan.
 
-Etiketler: `latest`, `1.8`, `1.8.2` (biri tam sürüm, biri küçük sürüm için).
+Etiketler: `latest`, `1.9`, `1.9.0` (biri tam sürüm, biri küçük sürüm için).
 
 ### <a id="nix"></a>Nix
 

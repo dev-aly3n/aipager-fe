@@ -19,7 +19,7 @@ Se ejecutan en tu propia computadora. Las sigues, les respondes y les das el sig
 <a href="../../../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2aabee?style=flat-square&labelColor=181c20"></a>
 </p>
 
-**[Sitio web](https://aipager.run)** · **[Instalación](#install)** · **[Documentación](#documentation)** · **[Seguridad](security.md)** · **[Cambios](../../../CHANGELOG.md)**
+**[Sitio web](https://aipager.run)** · **[Instalación](#install)** · **[Documentación](https://aipager.run/es/docs)** · **[Seguridad](https://aipager.run/es/docs/security)** · **[Cambios](../../../CHANGELOG.md)**
 
 **Leer en otro idioma:** [English](../../../README.md) · [Русский](../ru/README.md) · [Português (Brasil)](../pt-BR/README.md) · [简体中文](../zh-Hans/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [Bahasa Indonesia](../id/README.md) · [Українська](../uk/README.md) · [Italiano](../it/README.md) · [Türkçe](../tr/README.md) · [فارسی](../fa/README.md) · [Tiếng Việt](../vi/README.md)
 
@@ -79,6 +79,24 @@ Sin servidor de aipager, sin cuenta, sin puerto abierto. Tu token del bot, tu co
 </td>
 </tr>
 </table>
+
+## <a id="aipager-vs-claude-code-remote-control"></a>aipager vs Claude Code Remote Control
+
+| | Claude Code Remote Control | aipager |
+|---|---|---|
+| Personas en una sesión | Una cuenta; los demás solo pueden leer un enlace | Un grupo, cada persona con un rol |
+| Aprueba otra persona | No se ofrece | Cualquiera cuyo rol lo permita, con su nombre en el chat |
+| Clave de API o gateway | No lo acepta | Probado |
+| Bedrock, Vertex o Foundry | No lo acepta | Probado, sin el inicio de sesión de la nube |
+| Dónde se guarda la conversación | Servidores de Anthropic | Tus chats de Telegram |
+| Cerrar la terminal | Se desconecta | Sigue funcionando |
+| Acceso total desde el teléfono | No se puede seleccionar | `/mode` |
+| Instalación | Un comando | Cuatro comandos y un bot propio |
+
+**¿Cuándo basta con Remote Control?** Si trabajas por tu cuenta, inicias sesión con un plan de claude.ai y quieres la app de la propia Anthropic, Remote Control viene integrado y arranca con un comando. Úsalo. El día que aparezca una segunda persona, una clave de API, un gateway o un proveedor de nube, eso ya es trabajo de aipager.
+
+**[La comparación completa →](https://aipager.run/es/vs/claude-code-remote-control)**<br>
+<sub>Comprobado el 9 de diciembre de 2026 con la documentación de Remote Control de Anthropic y con aipager 1.8.2.</sub>
 
 ## <a id="a-quick-tour"></a>Un recorrido rápido
 
@@ -221,7 +239,7 @@ docker run -d --restart=unless-stopped --name aipager \
 
 Monta bajo `/workspace` las carpetas que quieres que Claude edite. El montaje de `~/.claude` lleva tus credenciales de Claude y el historial de conversaciones: ejecuta `claude` una vez en el host para autenticarte, o `docker exec -it aipager claude` para autenticarte dentro del contenedor.
 
-Etiquetas: `latest`, `1.8`, `1.8.2` (una por versión exacta y una por versión menor).
+Etiquetas: `latest`, `1.9`, `1.9.0` (una por versión exacta y una por versión menor).
 
 ### <a id="nix"></a>Nix
 

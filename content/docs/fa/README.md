@@ -21,7 +21,7 @@
 <a href="../../../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2aabee?style=flat-square&labelColor=181c20"></a>
 </p>
 
-**[وب‌سایت](https://aipager.run)** · **[نصب](#install)** · **[مستندات](#documentation)** · **[امنیت](security.md)** · **[تغییرات نسخه‌ها](../../../CHANGELOG.md)**
+**[وب‌سایت](https://aipager.run)** · **[نصب](#install)** · **[مستندات](https://aipager.run/fa/docs)** · **[امنیت](https://aipager.run/fa/docs/security)** · **[تغییرات نسخه‌ها](../../../CHANGELOG.md)**
 
 **به زبان‌های دیگر:** [English](../../../README.md) ·&rlm; [Español](../es/README.md) ·&rlm; [Русский](../ru/README.md) ·&rlm; [Português (Brasil)](../pt-BR/README.md) ·&rlm; [简体中文](../zh-Hans/README.md) ·&rlm; [Français](../fr/README.md) ·&rlm; [Deutsch](../de/README.md) ·&rlm; [한국어](../ko/README.md) · [العربية](../ar/README.md) · [Bahasa Indonesia](../id/README.md) ·&rlm; [Українська](../uk/README.md) ·&rlm; [Italiano](../it/README.md) ·&rlm; [Türkçe](../tr/README.md) ·&rlm; [Tiếng Việt](../vi/README.md)
 
@@ -81,6 +81,24 @@
 </td>
 </tr>
 </table>
+
+## &rlm;<a id="aipager-vs-claude-code-remote-control"></a>aipager یا Remote Control کلاد کد
+
+| | Remote Control کلاد کد | aipager |
+|---|---|---|
+| چند نفر روی یه سشن | یه اکانت؛ بقیه فقط یه لینک رو می‌خونن | یه گروه، هر کس با نقش خودش |
+| یه نفر دیگه تأیید کنه | این امکان رو نداره | هر کی نقشش اجازه بده، با اسم توی چت |
+| API key یا گیت‌وی | قبول نمی‌کنه | تست‌شده |
+| Bedrock،&rlm; Vertex یا Foundry | قبول نمی‌کنه | تست‌شده، بدون لاگین ابری |
+| گفت‌وگو کجا نگه داشته می‌شه | سرورهای Anthropic | چت‌های تلگرامتون |
+| بستن ترمینال | آفلاین می‌شه | روشن می‌مونه |
+| دسترسی کامل از گوشی | نمی‌شه انتخابش کرد | &lrm;`/mode` |
+| راه‌اندازی | یه دستور | چهار دستور و یه ربات مال خودتون |
+
+**کِی Remote Control کافیه؟** اگه تنها کار می‌کنید، با پلن claude.ai لاگین می‌کنید و اپ خود Anthropic رو می‌خواید، Remote Control داخل Claude Code هست و با یه دستور شروع می‌شه. ازش استفاده کنید. روزی که یه نفر دیگه، یه API key، یه گیت‌وی یا یه سرویس ابری وارد ماجرا شد، اون‌جا کار aipager شروع می‌شه.
+
+**[مقایسهٔ کامل ←](https://aipager.run/fa/vs/claude-code-remote-control)**<br>
+<sub>بررسی‌شده در ۱۸ آذر ۱۴۰۵، با مستندات Remote Control و aipager نسخهٔ 1.8.2.</sub>
 
 ## <a id="a-quick-tour"></a>یک گشت کوتاه
 
@@ -243,7 +261,7 @@ docker run -d --restart=unless-stopped --name aipager \
 
 پوشه‌هایی را که می‌خواهید Claude ویرایششان کند زیر &lrm;`/workspace` مونت کنید. مونت &lrm;`~/.claude` اطلاعات ورود Claude و تاریخچهٔ گفتگوهایتان را به کانتینر می‌برد؛ برای لاگین، یک بار `claude` را روی خود سیستم اجرا کنید، یا با `docker exec -it aipager claude` داخل کانتینر لاگین کنید.
 
-تگ‌ها: `latest`،&rlm; `1.8`،&rlm; `1.8.2` (یکی برای هر نسخهٔ دقیق و یکی برای هر نسخهٔ minor).
+تگ‌ها: `latest`،&rlm; `1.9`،&rlm; `1.9.0` (یکی برای هر نسخهٔ دقیق و یکی برای هر نسخهٔ minor).
 
 ### <a id="nix"></a>Nix
 

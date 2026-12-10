@@ -19,7 +19,7 @@
 <a href="../../../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2aabee?style=flat-square&labelColor=181c20"></a>
 </p>
 
-**[웹사이트](https://aipager.run)** · **[설치](#install)** · **[문서](#documentation)** · **[보안](security.md)** · **[변경 사항](../../../CHANGELOG.md)**
+**[웹사이트](https://aipager.run)** · **[설치](#install)** · **[문서](https://aipager.run/ko/docs)** · **[보안](https://aipager.run/ko/docs/security)** · **[변경 사항](../../../CHANGELOG.md)**
 
 **다른 언어로 읽기:** [English](../../../README.md) · [Español](../es/README.md) · [Русский](../ru/README.md) · [Português (Brasil)](../pt-BR/README.md) · [简体中文](../zh-Hans/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [العربية](../ar/README.md) · [Bahasa Indonesia](../id/README.md) · [Українська](../uk/README.md) · [Italiano](../it/README.md) · [Türkçe](../tr/README.md) · [فارسی](../fa/README.md) · [Tiếng Việt](../vi/README.md)
 
@@ -79,6 +79,24 @@ aipager 서버도, 계정도, 열린 포트도 없어요. 내 봇 token, 내 컴
 </td>
 </tr>
 </table>
+
+## <a id="aipager-vs-claude-code-remote-control"></a>aipager와 Claude Code Remote Control 비교
+
+| | Claude Code Remote Control | aipager |
+|---|---|---|
+| 세션 하나를 쓰는 사람 | 계정 하나, 다른 사람은 링크로 읽기만 | 그룹, 사람마다 역할 |
+| 다른 사람의 승인 | 제공 안 함 | 역할이 허락하는 누구나, 채팅에 이름이 남음 |
+| API 키나 게이트웨이 | 거부됨 | 테스트함 |
+| Bedrock, Vertex, Foundry | 거부됨 | 테스트함, 클라우드 로그인은 건너뜀 |
+| 대화가 저장되는 곳 | Anthropic 서버 | 내 Telegram 채팅 |
+| 터미널을 닫으면 | 오프라인 | 계속 실행 |
+| 휴대폰에서 전체 권한 | 선택할 수 없음 | `/mode` |
+| 설치 | 명령 하나 | 명령 네 개와 내 봇 하나 |
+
+**Remote Control로 충분할 때는?** 혼자 일하고, claude.ai 요금제로 로그인하고, Anthropic 자체 앱을 쓰고 싶다면 Remote Control이 기본으로 들어 있고 명령 하나로 시작해요. 그걸 쓰세요. 두 번째 사람, API 키, 게이트웨이, 클라우드 제공업체가 등장하는 날, 그때부터가 aipager의 일이에요.
+
+**[전체 비교 →](https://aipager.run/ko/vs/claude-code-remote-control)**<br>
+<sub>2026년 12월 9일, Anthropic의 Remote Control 문서와 aipager 1.8.2 기준으로 확인했어요.</sub>
 
 ## <a id="a-quick-tour"></a>짧게 둘러보기
 
@@ -221,7 +239,7 @@ docker run -d --restart=unless-stopped --name aipager \
 
 Claude가 고칠 폴더를 `/workspace` 아래에 마운트하세요. `~/.claude` 마운트로 Claude 로그인 정보와 저장된 대화가 함께 들어가요. 로그인하려면 호스트에서 `claude`를 한 번 실행하거나, 컨테이너 안에서 `docker exec -it aipager claude`로 로그인하세요.
 
-태그: `latest`, `1.8`, `1.8.2`(정확한 버전마다 하나, 마이너 버전마다 하나).
+태그: `latest`, `1.9`, `1.9.0`(정확한 버전마다 하나, 마이너 버전마다 하나).
 
 ### <a id="nix"></a>Nix
 

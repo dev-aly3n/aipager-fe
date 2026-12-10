@@ -21,7 +21,7 @@
 <a href="../../../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2aabee?style=flat-square&labelColor=181c20"></a>
 </p>
 
-**[الموقع](https://aipager.run)** · **[التثبيت](#install)** · **[التوثيق](#documentation)** · **[الأمان](security.md)** · **[سجل التغييرات](../../../CHANGELOG.md)**
+**[الموقع](https://aipager.run)** · **[التثبيت](#install)** · **[التوثيق](https://aipager.run/ar/docs)** · **[الأمان](https://aipager.run/ar/docs/security)** · **[سجل التغييرات](../../../CHANGELOG.md)**
 
 **اقرأ بلغة أخرى:** [English](../../../README.md) ·&rlm; [Español](../es/README.md) ·&rlm; [Русский](../ru/README.md) ·&rlm; [Português (Brasil)](../pt-BR/README.md) ·&rlm; [简体中文](../zh-Hans/README.md) ·&rlm; [Français](../fr/README.md) ·&rlm; [Deutsch](../de/README.md) ·&rlm; [한국어](../ko/README.md) ·&rlm; [Bahasa Indonesia](../id/README.md) ·&rlm; [Українська](../uk/README.md) ·&rlm; [Italiano](../it/README.md) ·&rlm; [Türkçe](../tr/README.md) · [فارسی](../fa/README.md) · [Tiếng Việt](../vi/README.md)
 
@@ -81,6 +81,24 @@
 </td>
 </tr>
 </table>
+
+## &rlm;<a id="aipager-vs-claude-code-remote-control"></a>aipager مقابل Claude Code Remote Control
+
+| | Claude Code Remote Control | aipager |
+|---|---|---|
+| عدد الأشخاص في جلسة واحدة | حساب واحد؛ والآخرون يقرؤون رابطًا فقط | مجموعة، لكل شخص دوره |
+| موافقة شخص آخر | غير متاحة | أي شخص يسمح دوره بذلك، باسمه في الدردشة |
+| مفتاح API أو بوابة | لا يقبله | مُختبَر |
+| Bedrock أو Vertex أو Foundry | لا يقبله | مُختبَر، دون تسجيل الدخول السحابي |
+| أين تُحفظ المحادثة | خوادم Anthropic | دردشات Telegram الخاصة بك |
+| إغلاق الطرفية | يصبح غير متصل | يبقى يعمل |
+| الوصول الكامل من الهاتف | لا يمكن اختياره | &lrm;`/mode` |
+| الإعداد | أمر واحد | أربعة أوامر وبوت خاص بك |
+
+**متى يكفي Remote Control؟** إن كان العمل فرديًا، وتسجيل الدخول بخطة claude.ai، والمطلوب تطبيق Anthropic نفسه، فـ Remote Control مدمج ويبدأ بأمر واحد. يمكنك استخدامه. ويوم يظهر شخص ثانٍ، أو مفتاح API، أو بوابة، أو مزوّد سحابي، يبدأ دور aipager.
+
+**[المقارنة الكاملة ←](https://aipager.run/ar/vs/claude-code-remote-control)**<br>
+<sub>رُوجعت الصفحة في ٩ ديسمبر ٢٠٢٦، على توثيق Remote Control من Anthropic وعلى aipager 1.8.2.</sub>
 
 ## <a id="a-quick-tour"></a>جولة سريعة
 
@@ -243,7 +261,7 @@ docker run -d --restart=unless-stopped --name aipager \
 
 المجلدات التي سيعدّلها Claude تُربط تحت &lrm;`/workspace`. ربط &lrm;`~/.claude` ينقل بيانات دخولك إلى Claude وسجل محادثاتك: لتسجيل الدخول يكفي تشغيل `claude` مرة واحدة على الكمبيوتر نفسه (خارج الحاوية)، أو `docker exec -it aipager claude` داخل الحاوية.
 
-الوسوم: `latest`،&rlm; `1.8`،&rlm; `1.8.2` (واحد لكل إصدار بعينه وواحد لكل إصدار فرعي).
+الوسوم: `latest`،&rlm; `1.9`،&rlm; `1.9.0` (واحد لكل إصدار بعينه وواحد لكل إصدار فرعي).
 
 ### <a id="nix"></a>Nix
 

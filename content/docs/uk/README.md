@@ -19,7 +19,7 @@
 <a href="../../../LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-2aabee?style=flat-square&labelColor=181c20"></a>
 </p>
 
-**[Сайт](https://aipager.run)** · **[Встановлення](#install)** · **[Документація](#documentation)** · **[Безпека](security.md)** · **[Зміни](../../../CHANGELOG.md)**
+**[Сайт](https://aipager.run)** · **[Встановлення](#install)** · **[Документація](https://aipager.run/uk/docs)** · **[Безпека](https://aipager.run/uk/docs/security)** · **[Зміни](../../../CHANGELOG.md)**
 
 **Читати іншою мовою:** [English](../../../README.md) · [Español](../es/README.md) · [Русский](../ru/README.md) · [Português (Brasil)](../pt-BR/README.md) · [简体中文](../zh-Hans/README.md) · [Français](../fr/README.md) · [Deutsch](../de/README.md) · [한국어](../ko/README.md) · [العربية](../ar/README.md) · [Bahasa Indonesia](../id/README.md) · [Italiano](../it/README.md) · [Türkçe](../tr/README.md) · [فارسی](../fa/README.md) · [Tiếng Việt](../vi/README.md)
 
@@ -79,6 +79,24 @@
 </td>
 </tr>
 </table>
+
+## <a id="aipager-vs-claude-code-remote-control"></a>aipager vs Claude Code Remote Control
+
+| | Claude Code Remote Control | aipager |
+|---|---|---|
+| Людей в одній сесії | Один акаунт; інші можуть лише читати за посиланням | Група, у кожного своя роль |
+| Погоджує хтось інший | Такої можливості немає | Будь-хто, чия роль це дозволяє, з іменем у чаті |
+| API-ключ або шлюз | Відмова | Протестовано |
+| Bedrock, Vertex або Foundry | Відмова | Протестовано, вхід у хмару пропущено |
+| Де зберігається розмова | Сервери Anthropic | Твої чати в Telegram |
+| Закрити термінал | Переходить в офлайн | Працює далі |
+| Повний доступ із телефона | Вибрати не можна | `/mode` |
+| Встановлення | Одна команда | Чотири команди й власний бот |
+
+**Коли досить Remote Control?** Якщо ти працюєш без команди, входиш через план claude.ai і хочеш власний застосунок Anthropic, Remote Control уже вбудований і запускається однією командою. Користуйся ним. Щойно з'являється друга людина, API-ключ, шлюз чи хмарний провайдер, це робота для aipager.
+
+**[Повне порівняння →](https://aipager.run/uk/vs/claude-code-remote-control)**<br>
+<sub>Перевірено 9 грудня 2026 року за документацією Anthropic про Remote Control і за aipager 1.8.2.</sub>
 
 ## <a id="a-quick-tour"></a>Коротка екскурсія
 
@@ -221,7 +239,7 @@ docker run -d --restart=unless-stopped --name aipager \
 
 Змонтуй у `/workspace` папки, які Claude має правити. Монтування `~/.claude` переносить твої облікові дані Claude та історію розмов: один раз запусти `claude` на хості, щоб увійти, або `docker exec -it aipager claude`, щоб увійти всередині контейнера.
 
-Теги: `latest`, `1.8`, `1.8.2` (по одному на точну версію та на мінорну).
+Теги: `latest`, `1.9`, `1.9.0` (по одному на точну версію та на мінорну).
 
 ### <a id="nix"></a>Nix
 
