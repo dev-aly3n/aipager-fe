@@ -37,7 +37,7 @@ export default async function BlogIndex({ params }: { params: Promise<{ locale: 
   const posts = listPosts(locale);
   const url = `${SITE}/${locale}/blog`;
   return (
-    <div className="mx-auto max-w-[62rem] px-5 py-12 sm:px-8 sm:py-16">
+    <div className="mx-auto max-w-[75rem] px-5 py-12 sm:px-8 sm:py-16">
       <JsonLd
         data={blog({
           url,
@@ -60,7 +60,7 @@ export default async function BlogIndex({ params }: { params: Promise<{ locale: 
       />
       <h1 className="text-[clamp(36px,4vw,52px)] font-semibold leading-[1.05] tracking-[-0.04em]">{t.title}</h1>
       <p className="mt-4 max-w-2xl text-[17px] leading-relaxed text-fg-2">{t.lead}</p>
-      <div className="mt-12 grid gap-8">
+      <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {posts.length ? posts.map((post, i) => <BlogCard key={post.slug} post={post} locale={locale} first={i === 0} />) : <p className="text-fg-3">{t.empty}</p>}
       </div>
     </div>

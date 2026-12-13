@@ -44,6 +44,9 @@ const nextConfig: NextConfig = {
       { source: "/twitter-image", destination: "/og/home.en.png", permanent: true },
       { source: `/:locale(${NO_BLOG})/blog`, destination: "/en/blog", permanent: true },
       { source: `/:locale(${NO_BLOG})/blog/:path*`, destination: "/en/blog/:path*", permanent: true },
+      // /<code>/vs has no index of its own yet; its one page is the Remote
+      // Control comparison. Temporary, so an index can take the address later.
+      { source: `/:locale(en|${NO_BLOG}|fa)/vs`, destination: "/:locale/vs/claude-code-remote-control", permanent: false },
     ];
   },
   async headers() {
