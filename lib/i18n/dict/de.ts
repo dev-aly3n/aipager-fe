@@ -173,6 +173,18 @@ export const de: Dict = {
         t: "/status, der ganze Chat auf einmal",
         b: "Alle Sitzungen in einer Liste, die du direkt bedienen kannst: was jede gerade tut, ihr Modell, wie viel Kontext noch bleibt, was sie gekostet hat, was in ihrer Warteschlange steht, mit „Stoppen“, „Antworten“ und dem Rest des Menüs bei jeder einzelnen.",
       },
+      {
+        t: "Planlimits, bevor es eng wird",
+        b: "/usage zeigt dein 5-Stunden- und dein Wochenlimit als Balken, mit dem Zeitpunkt, an dem jedes zurückgesetzt wird, direkt bei Claude Code abgefragt. Bei 90 % meldet sich die Arbeitskarte in deinem privaten Chat von selbst.",
+      },
+      {
+        t: "Modell und Denkaufwand, pro Sitzung",
+        b: "/model x1 opus und /effort x1 high stellen eine laufende Sitzung um, und ⋮ → „🧠 Modell und Denkaufwand“ macht das mit Buttons. Änderst du die Standards, fragt aipager, ob die laufenden Sitzungen auch wechseln sollen.",
+      },
+      {
+        t: "Neu anfangen oder zurückholen",
+        b: "„🧹 Unterhaltung leeren“ im ⋮ einer Sitzung beginnt eine neue Unterhaltung in derselben Sitzung, so wie /clear. Schickst du eine Sitzung im Terminal in den Hintergrund von Claude Code, holt deine nächste Nachricht sie hierher zurück.",
+      },
     ],
     heard: "Gehört:",
     said: "fix den flaky Login-E2E-Test",
@@ -183,32 +195,11 @@ export const de: Dict = {
   app: {
     eyebrow: "Die Mini App",
     title: "Ein Dashboard, ohne Telegram zu verlassen.",
-    lead: "/app zeigt alle Sitzungen auf einmal: eine Kachel pro Sitzung, mit ihrem Kontext-Ring, ihrem Ordner, ihrem Modell und dem, was sie gekostet hat. Du antwortest weiter im Chat; die App ist für den Überblick über alle da und für das, was im Chat umständlich ist, etwa Änderungen (diff) lesen oder eine Einstellung ändern.",
-    tabs: { sessions: "Sitzungen", settings: "Einstellungen" },
-    summary: { needs: "braucht dich", working: "arbeiten", resting: "bereit", spent: "ausgegeben", finished: "beendet" },
-    needsYou: "Brauchen dich",
-    answerInChat: "Im Chat antworten",
-    states: { working: "arbeitet", needs: "braucht dich", resting: "bereit" },
-    settings: {
-      updates: "Updates",
-      upToDate: "Alles ist aktuell.",
-      check: "Nach Updates suchen",
-      language: "App-Sprache",
-      languageNote: "Nur der eigene Text von aipager. Claudes Antworten bleiben gleich.",
-      chatPrefs: "Chat-Einstellungen",
-      chatPrefsNote: "Sie gelten für jede Sitzung in diesem Chat.",
-      rows: [
-        { k: "So sieht die Antwort aus", v: "Arbeitskarte + eigene Antwort" },
-        { k: "Diff-Vorschauen", v: "Aus" },
-        { k: "Karten-Updates bei langen Aufgaben", v: "An" },
-        { k: "Neue Sitzungen" },
-      ],
-    },
-    close: "Schließen",
+    lead: "/app zeigt alle Sitzungen auf einmal: eine Kachel pro Sitzung, mit ihrem Kontext-Ring, ihrem Ordner, ihrem Modell und dem, was sie gekostet hat. Du antwortest weiter im Chat; die App ist für den Überblick über alle da, für deine Planlimits, für die Seiten, die Claude gebaut hat, und für das, was im Chat umständlich ist, etwa Änderungen (diff) lesen oder eine Einstellung ändern.",
     facts: [
       {
         t: "Alle Sitzungen auf einem Bildschirm",
-        b: "Eine Kachel pro Sitzung, mit Kontext-Ring, wem sie gehört, Modell und Kosten. Darüber eine Zeile, die sagt, wie es im Chat steht: was arbeitet, was bereit ist, was der Tag gekostet hat, wie viele beendet sind. Mit dem + startest du eine weitere: ein Name, einer der Ordner, die du schon nutzt, ein Modell.",
+        b: "Eine Kachel pro Sitzung, mit Kontext-Ring, Ordner, Modell und Kosten, unter einer Zeile, die sagt, wie es im Chat steht: was arbeitet, was bereit ist, was auf seine Agenten wartet, was der Tag gekostet hat. Mit dem + startest du eine weitere: ein Name, einer der Ordner, die du schon nutzt, ein Modell und ein Denkaufwand.",
       },
       {
         t: "Was auf dich wartet, steht oben",
@@ -216,14 +207,34 @@ export const de: Dict = {
       },
       {
         t: "Eine Seite pro Sitzung",
-        b: "Oben der Zustand, „Arbeitet (3:12)“ oder „Bereit, zuletzt aktiv vor 5 Min.“, und mit einem Tippen „Stoppen“ oder „Fortsetzen“. Darunter die zuletzt genutzten Tools, die letzte Antwort, die Modellauswahl, die Dateien, die Claude in dieser Aufgabe geändert hat, als Änderungen (diff), und die eigenen Einstellungen dieser Sitzung.",
+        b: "Oben der Zustand, „Arbeitet (3:12)“ oder „Bereit, zuletzt aktiv vor 5 Min.“, und mit einem Tippen „Stoppen“ oder „Fortsetzen“. Mit ✎ benennst du sie um, und Modell, Denkaufwand und Modus änderst du direkt auf der Seite, mit einer Warnung vor einem Wechsel, der viele Tokens kostet. Darunter der Kontext, die Dateien, die Claude in dieser Aufgabe geändert hat, als Änderungen (diff), und ⋮ für den Rest: „Unterhaltung leeren“, „Neu starten“, „Beenden“.",
+      },
+      {
+        t: "Deine Planlimits, frisch abgefragt",
+        b: "Der Tab „Nutzung“ fragt Claude Code nach deinen Planlimits, sobald du ihn öffnest: das 5-Stunden-Fenster und die Woche, je ein Balken, der bei 90 % orange wird, und wann jedes Limit zurückgesetzt wird. Darunter die Tokens der letzten 7 Tage, als Diagramm und als Tabelle. Für den Besitzer und die Admins.",
+      },
+      {
+        t: "Die Seiten, die Claude gebaut hat",
+        b: "Wenn Claude eine Seite auf claude.ai veröffentlicht, erscheint sie im Tab „Artefakte“ und öffnet sich im Vollbild in Telegram, Foliensätze eingeschlossen, in einem abgeschotteten Rahmen, der weder aipager noch deine Chats erreicht. Teil eine mit Leuten aus deinen Chats, nimm die Freigabe zurück, oder lösch sie, nachdem dich die Berechtigungsprüfung von Claude Code selbst gefragt hat.",
       },
       {
         t: "aipager liefert die App selbst aus",
-        b: "Sie ist standardmäßig an, jede Anfrage an die App wird anhand der Signatur von Telegram geprüft, und die Seite lädt nichts von anderswo: keine Schriften, keine Skripte. aipager miniapp disable schaltet sie aus.",
+        b: "Sie ist standardmäßig an, jede Anfrage an die App wird anhand der Signatur von Telegram geprüft, und die App selbst lädt nichts von anderswo: keine Schriften, keine Skripte. aipager miniapp disable schaltet sie aus.",
       },
     ],
     link: "Was die App kann",
+    artifacts: {
+      titles: ["Lissabon, 12.–19. März", "Roadmap Q1", "API-Latenz, letzte 30 Tage", "Markenfarben", "Warum der Login-Test flaky war", "Release-Checkliste"],
+      page: {
+        title: "Lissabon, 12.–19. März",
+        sub: "Geplant für Sara",
+        rows: [
+          { k: "Wetter", v: "tagsüber 18 °C, Regen an 2 von 7 Tagen" },
+          { k: "Flüge", v: "TAP direkt ab Berlin, 193 € hin und zurück" },
+          { k: "Hotel", v: "Casa Baleal, 142 € pro Nacht" },
+        ],
+      },
+    },
   },
 
   langs: {
@@ -381,7 +392,7 @@ export const de: Dict = {
       },
       {
         q: "Gibt es ein Dashboard?",
-        a: "/app öffnet eine Mini App in Telegram: eine Kachel pro Sitzung, eine Diff-Ansicht für jedes Write und Edit, die Einstellungen, Stoppen mit einem Tippen. Sie ist standardmäßig an, jede Anfrage wird anhand der Signatur von Telegram geprüft, und aipager miniapp disable schaltet sie aus.",
+        a: "/app öffnet eine Mini App in Telegram: eine Kachel pro Sitzung, eine Diff-Ansicht für jedes Write und Edit, deine Planlimits und Tokens, die Seiten, die Claude auf claude.ai veröffentlicht hat, die Einstellungen, Stoppen mit einem Tippen. Sie ist standardmäßig an, jede Anfrage wird anhand der Signatur von Telegram geprüft, und aipager miniapp disable schaltet sie aus.",
       },
       {
         q: "Was ist dtach?",
@@ -484,6 +495,8 @@ export const de: Dict = {
       teamShort: "18 von 18 Login-Tests laufen auf staging durch.",
       twoAgents: "Dann zwei Agenten: einer für die Betten, einer für die Sitze.",
       interim: "Lissabon steht: 18 °C, zwei Regentage. Beide Agenten suchen noch; ich melde mich mit der engeren Auswahl.",
+      agentHotels: "3 Hotels in Lissabon unter 180 €",
+      agentFlights: "Flüge von Berlin nach Lissabon, 12.–19. März",
       shortlist:
         "Hotels: Casa Baleal 142 € pro Nacht, Lx Boutique 165 €, Santa Justa 178 €, alle in Laufweite zur Baixa. Flüge: TAP direkt, 89 € hin am 12. und 104 € zurück am 19. Sag Bescheid, dann reserviere ich beides.",
     },

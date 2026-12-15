@@ -173,6 +173,18 @@ export const ptBR: Dict = {
         t: "/status, o chat inteiro de uma vez",
         b: "Todas as sessões numa lista em que você pode agir: o que cada uma está fazendo, o modelo, o contexto que sobrou, o quanto já custou, o que está na fila atrás dela, com Parar, Responder e o resto do menu em cada uma.",
       },
+      {
+        t: "Limites do plano, antes que apertem",
+        b: "O /usage mostra seus limites de 5 horas e semanal como barras, com quando cada um zera, consultados no Claude Code. Em 90%, o cartão da tarefa no seu chat privado avisa sozinho.",
+      },
+      {
+        t: "Modelo e esforço, por sessão",
+        b: "/model x1 opus e /effort x1 high trocam uma sessão em andamento, e ⋮ → 🧠 Modelo e esforço faz isso com botões. Mude os padrões e o aipager pergunta se as sessões em andamento também devem trocar.",
+      },
+      {
+        t: "Comece do zero, ou traga de volta",
+        b: "🧹 Limpar conversa, no ⋮ de uma sessão, começa uma conversa nova na mesma sessão, como o /clear faz. Mande uma sessão para o segundo plano do Claude Code no terminal, e a sua próxima mensagem a traz de volta para cá.",
+      },
     ],
     heard: "Ouvi:",
     said: "arruma o teste e2e de login que está instável",
@@ -183,32 +195,11 @@ export const ptBR: Dict = {
   app: {
     eyebrow: "O Mini App",
     title: "Um painel, ainda dentro do Telegram.",
-    lead: "O /app abre todas as sessões de uma vez: um bloco para cada, com o anel de contexto, a pasta, o modelo e o quanto já gastou. O chat continua sendo onde você responde, e o app serve para ver todas juntas e para o que é desajeitado num chat, como ler um diff ou mudar uma configuração.",
-    tabs: { sessions: "Sessões", settings: "Configurações" },
-    summary: { needs: "precisa de você", working: "trabalhando", resting: "pronta", spent: "gastos", finished: "encerradas" },
-    needsYou: "Precisa de você",
-    answerInChat: "Responder no chat",
-    states: { working: "trabalhando", needs: "precisa de você", resting: "pronta" },
-    settings: {
-      updates: "Atualizações",
-      upToDate: "Tudo está atualizado.",
-      check: "Verificar atualizações",
-      language: "Idioma do app",
-      languageNote: "Só o texto do aipager. As respostas do Claude não mudam.",
-      chatPrefs: "Configurações do chat",
-      chatPrefsNote: "Valem para todas as sessões deste chat.",
-      rows: [
-        { k: "Como a resposta aparece", v: "Cartão + resposta separada" },
-        { k: "Prévias de diff", v: "Desligado" },
-        { k: "Atualizar cartão em tarefas longas", v: "Ligado" },
-        { k: "Novas sessões" },
-      ],
-    },
-    close: "Fechar",
+    lead: "O /app abre todas as sessões de uma vez: um bloco para cada, com o anel de contexto, a pasta, o modelo e o quanto já gastou. O chat continua sendo onde você responde, e o app serve para ver todas juntas, para os limites do seu plano, para as páginas que o Claude fez e para o que é desajeitado num chat, como ler um diff ou mudar uma configuração.",
     facts: [
       {
         t: "Todas as sessões numa tela",
-        b: "Um bloco para cada, com o anel de contexto, de quem ela é, o modelo e o quanto já gastou, e em cima deles uma linha que diz como está o chat: quantas estão trabalhando, quantas estão prontas, quanto custou o dia, quantas já estão encerradas. O + cria outra: um nome, uma pasta entre as que você já usa, um modelo.",
+        b: "Um bloco para cada, com o anel de contexto, a pasta, o modelo e o quanto já gastou, embaixo de uma linha que diz como está o chat: quantas estão trabalhando, quantas estão prontas, quantas esperam seus agentes, quanto custou o dia. O + cria outra: um nome, uma pasta entre as que você já usa, um modelo e um esforço.",
       },
       {
         t: "O que precisa de você vem primeiro",
@@ -216,14 +207,34 @@ export const ptBR: Dict = {
       },
       {
         t: "Uma página por sessão",
-        b: "A linha de estado, “Trabalhando (3:12)” ou “Pronta, última atividade há 5 min”, e um toque para Parar ou Continuar. Embaixo, as últimas ferramentas usadas, a última resposta, o controle do modelo, o diff dos arquivos que a tarefa mudou, e as configurações daquela sessão.",
+        b: "A linha de estado, “Trabalhando (3:12)” ou “Pronta, última atividade há 5 min”, e um toque para Parar ou Continuar. Renomeie com ✎ e troque o modelo, o esforço e o modo ali mesmo na página, com um aviso antes de uma troca que gasta muitos tokens. Embaixo, o contexto, o diff dos arquivos que a tarefa mudou, e o ⋮ para o resto: Limpar conversa, Reiniciar, Encerrar.",
+      },
+      {
+        t: "Os limites do seu plano, atualizados",
+        b: "A aba Uso pede ao Claude Code os limites do seu plano quando você a abre: a janela de 5 horas e a semana, uma barra para cada que fica âmbar em 90%, e quando cada uma zera. Embaixo, os tokens dos últimos 7 dias, num gráfico e numa tabela. Para o dono e os admins.",
+      },
+      {
+        t: "As páginas que o Claude fez",
+        b: "Quando o Claude publica uma página no claude.ai, ela aparece na aba Artefatos e abre em tela cheia dentro do Telegram, apresentações de slides incluídas, num quadro isolado que não alcança o aipager nem os seus chats. Compartilhe com pessoas dos seus chats, desfaça o compartilhamento ou exclua depois que a própria verificação de permissão do Claude Code perguntar a você.",
       },
       {
         t: "Servido pelo próprio aipager",
-        b: "Vem ligado, cada requisição é conferida com a assinatura do próprio Telegram, e a página não carrega nada de fora: nem fontes, nem scripts. Para desligar, use aipager miniapp disable.",
+        b: "Vem ligado, cada requisição é conferida com a assinatura do próprio Telegram, e o app em si não carrega nada de fora: nem fontes, nem scripts. Para desligar, use aipager miniapp disable.",
       },
     ],
     link: "O que o app faz",
+    artifacts: {
+      titles: ["Lisboa, 12–19 de março", "Roadmap do 1º trimestre", "Latência da API, últimos 30 dias", "Cores da marca", "Por que o teste de login falhava às vezes", "Checklist de lançamento"],
+      page: {
+        title: "Lisboa, 12–19 de março",
+        sub: "Planejado para a Sara",
+        rows: [
+          { k: "Tempo", v: "18 °C de dia, chuva em 2 dos 7 dias" },
+          { k: "Voos", v: "TAP direto de Berlim, € 193 ida e volta" },
+          { k: "Hotel", v: "Casa Baleal, € 142 a diária" },
+        ],
+      },
+    },
   },
 
   langs: {
@@ -381,7 +392,7 @@ export const ptBR: Dict = {
       },
       {
         q: "Tem um painel?",
-        a: "O /app abre um Mini App dentro do Telegram: um bloco por sessão, um visualizador de diff para cada Write e cada Edit, as configurações, um toque para parar. Vem ligado, cada requisição é conferida com a assinatura do Telegram. Para desligar, use aipager miniapp disable.",
+        a: "O /app abre um Mini App dentro do Telegram: um bloco por sessão, um visualizador de diff para cada Write e cada Edit, os limites do seu plano e os tokens, as páginas que o Claude publicou no claude.ai, as configurações, um toque para parar. Vem ligado, cada requisição é conferida com a assinatura do Telegram. Para desligar, use aipager miniapp disable.",
       },
       {
         q: "O que é o dtach?",
@@ -484,6 +495,8 @@ export const ptBR: Dict = {
       teamShort: "18 de 18 testes de login passam no staging.",
       twoAgents: "Dois agentes então: um na hospedagem, outro nas passagens.",
       interim: "Lisboa está confirmada: 18 °C, dois dias de chuva. Os dois agentes estão procurando; volto com a lista.",
+      agentHotels: "3 hotéis em Lisboa abaixo de € 180",
+      agentFlights: "voos de Berlim para Lisboa, 12–19 de março",
       shortlist:
         "Hotéis: Casa Baleal € 142 a diária, Lx Boutique € 165, Santa Justa € 178, os três a pé até a Baixa. Voos: TAP direto, € 89 na ida dia 12 e € 104 na volta dia 19. É só falar que eu reservo os dois.",
     },

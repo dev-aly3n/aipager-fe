@@ -612,8 +612,9 @@ const ACT2 = (t: Dict, bot: BotStrings): Step[] => [
       c.verb = bot.spin[10];
       c.items.push({ type: "prose", text: t.demo.claude.twoAgents });
       // the parent's own Agent calls, then the agents themselves
-      c.items.push({ type: "row", text: "Agent", done: true });
-      c.items.push({ type: "row", text: "Agent", done: true });
+      // since aipager 1.4.0 an agent's row names its task and its type
+      c.items.push({ type: "row", text: `Agent: ${t.demo.claude.agentHotels} (general-purpose)`, done: true });
+      c.items.push({ type: "row", text: `Agent: ${t.demo.claude.agentFlights} (general-purpose)`, done: true });
       c.items.push({ type: "agent", name: "general-purpose", state: "run", what: "starting", secs: 2 });
       c.items.push({ type: "agent", name: "general-purpose", state: "run", what: "starting", secs: 1 });
       c.tally = "WebFetch ×1 · Agent ×2";

@@ -938,7 +938,11 @@ export function App({ t, locale, version }: { t: Dict; locale: Locale; version: 
         <div className="mt-12 grid gap-10 tablet:min-[720px]:grid-cols-2 tablet:min-[720px]:items-start tablet:min-[720px]:gap-8 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1fr)] lg:items-start lg:gap-14">
           {/* the app itself, working: tap into a session, the finished ones,
               the settings, a new session or a problem report */}
-          <MiniApp t={t} locale={locale} version={version} />
+          {/* six facts run longer than the app is tall, so on a wide screen
+              it stays in view while they are read */}
+          <div className="lg:sticky lg:top-20">
+            <MiniApp t={t} locale={locale} version={version} />
+          </div>
           {/* what it is for */}
           <div className="grid gap-x-10 gap-y-6 sm:grid-cols-2 tablet:min-[720px]:!grid-cols-1 lg:grid-cols-1">
             {a.facts.map((f) => (
@@ -960,7 +964,7 @@ export function App({ t, locale, version }: { t: Dict; locale: Locale; version: 
 /* ---------------- what a chat lets you do ---------------- */
 
 /** The marks on the eight, which carry across languages. */
-const DAY_ICONS = ["🎙️", "📎", "📤", "👀", "⏸", "🤖", "🔔", "⌨️", "📋"];
+const DAY_ICONS = ["🎙️", "📎", "📤", "👀", "⏸", "🤖", "🔔", "⌨️", "📋", "📊", "🧠", "🧹"];
 
 /**
  * Claude sending a file back, as it lands: your request, the busy card's
@@ -1072,8 +1076,38 @@ function VoiceNote({ t, locale }: { t: Dict; locale: Locale }) {
   );
 }
 
+/**
+ * /usage as it lands in the chat, and the line the busy card gets on its own
+ * at 90%: aipager's words, one ▰ for every 10% (usage_cmd.usage_bar).
+ */
+function UsageReply({ locale }: { locale: Locale }) {
+  const u = botOf(locale).app.more.usage;
+  const bar = (pct: number) => {
+    const filled = Math.min(9, Math.max(1, Math.floor((pct + 5) / 10)));
+    return "▰".repeat(filled) + "▱".repeat(10 - filled);
+  };
+  return (
+    <div className="mt-3 max-w-[300px] space-y-1.5">
+      <div className="w-fit rounded-[14px] rounded-es-[5px] bg-[#182533] px-3 py-2 text-[13px] leading-[1.45] text-[#e6edf5]">
+        <div className="font-semibold text-white">📊 {u.title}</div>
+        <div className="mt-1.5 font-semibold text-white">{u.plan}</div>
+        <div>{u.five}</div>
+        <div dir="ltr" className="text-start text-[17px] leading-tight text-[#8fc4f0] rtl:text-end">{bar(47)}</div>
+        <div className="text-fg-3">{u.fiveReset}</div>
+        <div className="mt-1">{u.week}</div>
+        <div dir="ltr" className="text-start text-[17px] leading-tight text-[#8fc4f0] rtl:text-end">{bar(91)}</div>
+        <div className="text-fg-3">{u.weekReset}</div>
+        <div className="mt-1 italic text-fg-4">{u.fresh}</div>
+      </div>
+      <div className="w-fit rounded-[10px] border border-[#ffc774]/25 bg-[#ffc774]/[0.07] px-2.5 py-1 text-[12px] text-[#ffd99a]">
+        {u.near} · {u.weekReset}
+      </div>
+    </div>
+  );
+}
+
 export function Day({ t, locale }: { t: Dict; locale: Locale }) {
-  const items = t.day.items.map((d, i) => ({ ...d, icon: DAY_ICONS[i], voice: i === 0, file: i === 2 }));
+  const items = t.day.items.map((d, i) => ({ ...d, icon: DAY_ICONS[i], voice: i === 0, file: i === 2, usage: i === 9 }));
   return (
     <section id="chat" className="border-t border-white/[0.06] py-20 sm:py-28 lg:py-32">
       <div className="wrap !max-w-[76rem]">
@@ -1093,6 +1127,7 @@ export function Day({ t, locale }: { t: Dict; locale: Locale }) {
                 <p className="mt-1.5 text-[14.5px] leading-relaxed text-fg-2"><Bidi text={d.b} /></p>
                 {d.voice && <VoiceNote t={t} locale={locale} />}
                 {d.file && <FileBack t={t} locale={locale} />}
+                {d.usage && <UsageReply locale={locale} />}
               </div>
             </li>
           ))}

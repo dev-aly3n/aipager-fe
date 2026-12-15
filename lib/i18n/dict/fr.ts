@@ -173,6 +173,18 @@ export const fr: Dict = {
         t: "/status, toute la discussion d'un coup",
         b: "Toutes les sessions en une liste sur laquelle vous pouvez agir : ce que chacune fait, son modèle, le contexte qui reste, ce qu'elle a coûté, ce qui attend derrière elle, avec Arrêter, Répondre et le reste du menu sur chacune.",
       },
+      {
+        t: "Les limites du forfait, avant qu'elles ne bloquent",
+        b: "/usage affiche vos limites sur 5 heures et à la semaine sous forme de barres, avec le moment où chacune se réinitialise, vérifiées auprès de Claude Code. À 90 %, la carte de la tâche dans votre discussion privée le signale d'elle-même.",
+      },
+      {
+        t: "Modèle et effort, par session",
+        b: "/model x1 opus et /effort x1 high changent une session en cours, et ⋮ → 🧠 Modèle et effort le fait avec des boutons. Changez les valeurs par défaut et aipager demande si les sessions en cours doivent changer aussi.",
+      },
+      {
+        t: "Repartir de zéro, ou la faire revenir",
+        b: "🧹 Effacer la conversation, dans le ⋮ d'une session, démarre une nouvelle conversation dans la même session, comme /clear. Passez une session à l'arrière-plan de Claude Code dans le terminal, et votre prochain message la ramène ici.",
+      },
     ],
     heard: "J'ai entendu :",
     said: "corrige le test e2e de login instable",
@@ -183,32 +195,11 @@ export const fr: Dict = {
   app: {
     eyebrow: "La Mini App",
     title: "Un tableau de bord, toujours dans Telegram.",
-    lead: "/app affiche toutes les sessions d'un coup : une tuile chacune, avec son anneau de contexte, son dossier, son modèle et ce qu'elle a dépensé. C'est toujours dans la discussion que vous répondez ; l'app sert à les voir toutes ensemble, et à ce qu'une discussion fait mal, comme lire un diff ou changer un paramètre.",
-    tabs: { sessions: "Sessions", settings: "Paramètres" },
-    summary: { needs: "a besoin de vous", working: "au travail", resting: "prête", spent: "dépensés", finished: "terminées" },
-    needsYou: "Ont besoin de vous",
-    answerInChat: "Répondre dans la discussion",
-    states: { working: "au travail", needs: "a besoin de vous", resting: "prête" },
-    settings: {
-      updates: "Mises à jour",
-      upToDate: "Tout est à jour.",
-      check: "Rechercher des mises à jour",
-      language: "Langue de l'app",
-      languageNote: "Seulement le texte d'aipager. Les réponses de Claude ne changent pas.",
-      chatPrefs: "Paramètres de la discussion",
-      chatPrefsNote: "Ils s'appliquent à toutes les sessions de cette discussion.",
-      rows: [
-        { k: "Affichage de la réponse", v: "Carte + réponse à part" },
-        { k: "Aperçus des diffs", v: "Désactivé" },
-        { k: "Mise à jour de carte (tâches longues)", v: "Activé" },
-        { k: "Nouvelles sessions" },
-      ],
-    },
-    close: "Fermer",
+    lead: "/app affiche toutes les sessions d'un coup : une tuile chacune, avec son anneau de contexte, son dossier, son modèle et ce qu'elle a dépensé. C'est toujours dans la discussion que vous répondez ; l'app sert à les voir toutes ensemble, à suivre les limites de votre forfait, à retrouver les pages que Claude a faites, et à ce qu'une discussion fait mal, comme lire un diff ou changer un paramètre.",
     facts: [
       {
         t: "Toutes les sessions sur un écran",
-        b: "Une tuile chacune, avec son anneau de contexte, à qui elle est, le modèle et ce qu'elle a dépensé, et au-dessus une ligne qui dit où en est la discussion : celles qui travaillent, celles qui sont prêtes, ce que la journée a coûté, combien sont terminées. Le + en lance une autre : un nom, un dossier parmi ceux que vous utilisez déjà, un modèle.",
+        b: "Une tuile chacune, avec son anneau de contexte, son dossier, le modèle et ce qu'elle a dépensé, sous une ligne qui dit où en est la discussion : celles qui travaillent, celles qui sont prêtes, celles qui attendent leurs agents, ce que la journée a coûté. Le + en lance une autre : un nom, un dossier parmi ceux que vous utilisez déjà, un modèle et un niveau d'effort.",
       },
       {
         t: "Ce qui a besoin de vous, en premier",
@@ -216,14 +207,34 @@ export const fr: Dict = {
       },
       {
         t: "Une page par session",
-        b: "La ligne d'état, « Au travail (3:12) » ou « Prête, dernière activité il y a 5 min », et un appui pour Arrêter ou Reprendre. En dessous, les derniers outils utilisés, la dernière réponse, le réglage du modèle, le diff des fichiers que la tâche a modifiés, et les paramètres de cette session.",
+        b: "La ligne d'état, « Au travail (3:12) » ou « Prête, dernière activité il y a 5 min », et un appui pour Arrêter ou Reprendre. Renommez-la avec ✎, et changez son modèle, son effort et son mode directement sur la page, avec un avertissement avant un changement qui consomme beaucoup de tokens. En dessous, le contexte, le diff des fichiers que la tâche a modifiés, et ⋮ pour le reste : Effacer la conversation, Redémarrer, Terminer.",
+      },
+      {
+        t: "Les limites de votre forfait, à jour",
+        b: "L'onglet Utilisation demande à Claude Code les limites de votre forfait quand vous l'ouvrez : la fenêtre de 5 heures et la semaine, une barre chacune qui passe à l'ambre à 90 %, et le moment où chacune se réinitialise. En dessous, les tokens des 7 derniers jours, en graphique et en tableau. Pour le propriétaire et les admins.",
+      },
+      {
+        t: "Les pages que Claude a faites",
+        b: "Quand Claude publie une page sur claude.ai, elle apparaît dans l'onglet Artefacts et s'ouvre en plein écran dans Telegram, présentations comprises, dans un cadre isolé qui ne peut atteindre ni aipager ni vos discussions. Partagez-en une avec des personnes de vos discussions, retirez le partage, ou supprimez-la une fois que la vérification d'autorisations de Claude Code lui-même vous a posé la question.",
       },
       {
         t: "Servie par aipager lui-même",
-        b: "Activée par défaut, chaque requête vérifiée avec la signature de Telegram, et la page ne charge rien d'ailleurs : ni polices, ni scripts. aipager miniapp disable la désactive.",
+        b: "Activée par défaut, chaque requête vérifiée avec la signature de Telegram, et l'app elle-même ne charge rien d'ailleurs : ni polices, ni scripts. aipager miniapp disable la désactive.",
       },
     ],
     link: "Ce que l'app sait faire",
+    artifacts: {
+      titles: ["Lisbonne, 12–19 mars", "Feuille de route du T1", "Latence de l'API, 30 derniers jours", "Couleurs de la marque", "Pourquoi le test de login était instable", "Checklist de mise en production"],
+      page: {
+        title: "Lisbonne, 12–19 mars",
+        sub: "Préparé pour Sara",
+        rows: [
+          { k: "Météo", v: "18 °C en journée, de la pluie 2 jours sur 7" },
+          { k: "Vols", v: "TAP direct depuis Berlin, 193 € aller-retour" },
+          { k: "Hôtel", v: "Casa Baleal, 142 € la nuit" },
+        ],
+      },
+    },
   },
 
   langs: {
@@ -381,7 +392,7 @@ export const fr: Dict = {
       },
       {
         q: "Y a-t-il un tableau de bord ?",
-        a: "/app ouvre une Mini App dans Telegram : une tuile par session, un visualiseur de diffs pour chaque Write et chaque Edit, les paramètres, un appui pour arrêter. Elle est activée par défaut, chaque requête est vérifiée avec la signature de Telegram, et aipager miniapp disable la désactive.",
+        a: "/app ouvre une Mini App dans Telegram : une tuile par session, un visualiseur de diffs pour chaque Write et chaque Edit, les limites de votre forfait et vos tokens, les pages que Claude a publiées sur claude.ai, les paramètres, un appui pour arrêter. Elle est activée par défaut, chaque requête est vérifiée avec la signature de Telegram, et aipager miniapp disable la désactive.",
       },
       {
         q: "C'est quoi dtach ?",
@@ -484,6 +495,8 @@ export const fr: Dict = {
       teamShort: "18 tests de login sur 18 passent sur staging.",
       twoAgents: "Deux agents alors : un sur les lits, un sur les sièges.",
       interim: "Lisbonne est validée : 18 °C, deux jours de pluie. Les deux agents cherchent ; je reviens avec la sélection.",
+      agentHotels: "3 hôtels à Lisbonne à moins de 180 €",
+      agentFlights: "vols de Berlin à Lisbonne, 12–19 mars",
       shortlist:
         "Hôtels : Casa Baleal 142 € la nuit, Lx Boutique 165 €, Santa Justa 178 €, tous à deux pas de la Baixa. Vols : TAP direct, 89 € à l'aller le 12 et 104 € au retour le 19. Un mot de vous et je bloque les deux.",
     },

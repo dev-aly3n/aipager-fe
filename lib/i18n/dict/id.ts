@@ -173,6 +173,18 @@ export const id: Dict = {
         t: "/status, seluruh chat sekaligus",
         b: "Semua sesi dalam satu daftar yang bisa langsung kamu kendalikan: apa yang sedang dikerjakan masing-masing, modelnya, sisa konteksnya, berapa biayanya, apa yang mengantre di belakangnya, lengkap dengan Hentikan, Jawab dan menu lainnya di tiap sesi.",
       },
+      {
+        t: "Batas paket, sebelum kebablasan",
+        b: "/usage menampilkan batas 5 jam dan batas mingguanmu sebagai bar, lengkap dengan kapan masing-masing direset, dicek langsung ke Claude Code. Di 90%, kartu kerja di chat pribadimu memberi tahu sendiri.",
+      },
+      {
+        t: "Model dan effort, per sesi",
+        b: "/model x1 opus dan /effort x1 high mengganti sesi yang sedang berjalan, dan ⋮ → 🧠 Model dan effort melakukannya lewat tombol. Ubah bawaannya, dan aipager bertanya apakah sesi yang berjalan ikut diganti.",
+      },
+      {
+        t: "Mulai bersih, atau bawa kembali",
+        b: "🧹 Hapus percakapan di ⋮ sebuah sesi memulai percakapan baru di sesi yang sama, seperti /clear. Pindahkan sesi ke latar belakang Claude Code di terminal, dan pesanmu berikutnya membawanya kembali ke sini.",
+      },
     ],
     heard: "Yang kudengar:",
     said: "perbaiki test e2e login yang suka gagal",
@@ -183,32 +195,11 @@ export const id: Dict = {
   app: {
     eyebrow: "Mini App",
     title: "Dasbor, tetap di dalam Telegram.",
-    lead: "/app membuka semua sesi sekaligus: satu kotak untuk masing-masing, lengkap dengan cincin konteks, folder, model dan biaya yang sudah terpakai. Tempat menjawab tetap di chat; aplikasinya untuk melihat semuanya dalam sekali pandang, dan untuk hal-hal yang canggung dilakukan di chat, seperti membaca diff atau mengubah pengaturan.",
-    tabs: { sessions: "Sesi", settings: "Pengaturan" },
-    summary: { needs: "menunggu jawabanmu", working: "sedang bekerja", resting: "siap", spent: "terpakai", finished: "sudah berakhir" },
-    needsYou: "Menunggu jawabanmu",
-    answerInChat: "Jawab di chat",
-    states: { working: "sedang bekerja", needs: "menunggu jawabanmu", resting: "siap" },
-    settings: {
-      updates: "Pembaruan",
-      upToDate: "Semuanya sudah terbaru.",
-      check: "Cek pembaruan",
-      language: "Bahasa aplikasi",
-      languageNote: "Hanya teks aipager sendiri. Jawaban Claude tidak berubah.",
-      chatPrefs: "Pengaturan chat",
-      chatPrefsNote: "Ini berlaku untuk setiap sesi di chat ini.",
-      rows: [
-        { k: "Tata letak pesan", v: "Kartu kerja + jawaban terpisah" },
-        { k: "Pratinjau perubahan (diff)", v: "Mati" },
-        { k: "Pembaruan kartu tugas panjang", v: "Nyala" },
-        { k: "Sesi baru" },
-      ],
-    },
-    close: "Tutup",
+    lead: "/app membuka semua sesi sekaligus: satu kotak untuk masing-masing, lengkap dengan cincin konteks, folder, model dan biaya yang sudah terpakai. Tempat menjawab tetap di chat; aplikasinya untuk melihat semuanya dalam sekali pandang, batas paketmu, halaman yang dibuat Claude, dan hal-hal yang canggung dilakukan di chat, seperti membaca diff atau mengubah pengaturan.",
     facts: [
       {
         t: "Semua sesi dalam satu layar",
-        b: "Satu kotak untuk tiap sesi, lengkap dengan cincin konteks, pemiliknya, modelnya dan biaya yang terpakai, dan satu baris di atasnya yang menunjukkan keadaan chat ini: mana yang sedang bekerja, mana yang siap, berapa biaya hari ini, berapa yang sudah berakhir. Tombol + memulai sesi lain: nama, folder dari yang sudah kamu pakai, dan model.",
+        b: "Satu kotak untuk tiap sesi, lengkap dengan cincin konteks, foldernya, modelnya dan biaya yang terpakai, di bawah satu baris yang menunjukkan keadaan chat ini: mana yang sedang bekerja, mana yang siap, mana yang menunggu agennya, berapa biaya hari ini. Tombol + memulai sesi lain: nama, folder dari yang sudah kamu pakai, model, dan effort.",
       },
       {
         t: "Yang menunggu jawabanmu, paling atas",
@@ -216,14 +207,34 @@ export const id: Dict = {
       },
       {
         t: "Satu halaman per sesi",
-        b: "Keadaannya, “Bekerja (3:12)” atau “Siap, terakhir aktif 5 menit lalu”, dan satu ketukan untuk Hentikan atau Lanjutkan. Di bawahnya alat-alat terakhir yang dipakai, jawaban terbaru, pengatur model, file yang diubah tugas itu dalam bentuk diff, dan pengaturan sesi itu sendiri.",
+        b: "Keadaannya, “Bekerja (3:12)” atau “Siap, terakhir aktif 5 menit lalu”, dan satu ketukan untuk Hentikan atau Lanjutkan. Ganti namanya dengan ✎, dan ubah model, effort, dan mode-nya langsung di halaman itu, dengan peringatan sebelum pergantian yang menghabiskan banyak token. Di bawahnya konteks, file yang diubah tugas itu dalam bentuk diff, dan ⋮ untuk sisanya: Hapus percakapan, Mulai ulang, Akhiri.",
+      },
+      {
+        t: "Batas paketmu, selalu baru",
+        b: "Tab Pemakaian menanyakan batas paketmu ke Claude Code saat kamu membukanya: jendela 5 jam dan mingguan, masing-masing dengan bar yang berubah kuning di 90%, dan kapan masing-masing direset. Di bawahnya token tujuh hari terakhir, dalam bentuk grafik dan tabel. Untuk pemilik dan admin.",
+      },
+      {
+        t: "Halaman yang dibuat Claude",
+        b: "Saat Claude menerbitkan halaman di claude.ai, halaman itu muncul di tab Artifact, dan terbuka layar penuh di dalam Telegram, termasuk slide presentasi, dalam bingkai tertutup yang tidak bisa menjangkau aipager maupun chat-chatmu. Bagikan ke orang-orang di chatmu, tarik kembali, atau hapus setelah pemeriksaan izin Claude Code sendiri menanyakannya padamu.",
       },
       {
         t: "Langsung dari aipager sendiri",
-        b: "Aktif secara bawaan, setiap permintaan dicocokkan dengan tanda tangan Telegram sendiri, dan halamannya tidak memuat apa pun dari luar: tidak ada font, tidak ada script. aipager miniapp disable mematikannya.",
+        b: "Aktif secara bawaan, setiap permintaan dicocokkan dengan tanda tangan Telegram sendiri, dan aplikasinya sendiri tidak memuat apa pun dari luar: tidak ada font, tidak ada script. aipager miniapp disable mematikannya.",
       },
     ],
     link: "Apa saja yang bisa dilakukan aplikasi ini",
+    artifacts: {
+      titles: ["Lisbon, 12–19 Maret", "Roadmap Q1", "Latensi API, 30 hari terakhir", "Warna brand", "Kenapa test login-nya suka gagal", "Checklist rilis"],
+      page: {
+        title: "Lisbon, 12–19 Maret",
+        sub: "Direncanakan untuk Sara",
+        rows: [
+          { k: "Cuaca", v: "18°C di siang hari, hujan 2 dari 7 hari" },
+          { k: "Penerbangan", v: "TAP langsung dari Berlin, €193 pulang-pergi" },
+          { k: "Hotel", v: "Casa Baleal, €142 semalam" },
+        ],
+      },
+    },
   },
 
   langs: {
@@ -381,7 +392,7 @@ export const id: Dict = {
       },
       {
         q: "Apakah ada dasbornya?",
-        a: "/app membuka Mini App di dalam Telegram: satu kotak per sesi, penampil diff untuk tiap Write dan Edit, pengaturannya, dan satu ketukan untuk menghentikan. Aktif secara bawaan, setiap permintaan dicocokkan dengan tanda tangan Telegram, dan aipager miniapp disable mematikannya.",
+        a: "/app membuka Mini App di dalam Telegram: satu kotak per sesi, penampil diff untuk tiap Write dan Edit, batas paket dan token-mu, halaman yang diterbitkan Claude di claude.ai, pengaturannya, dan satu ketukan untuk menghentikan. Aktif secara bawaan, setiap permintaan dicocokkan dengan tanda tangan Telegram, dan aipager miniapp disable mematikannya.",
       },
       {
         q: "Apa itu dtach?",
@@ -484,6 +495,8 @@ export const id: Dict = {
       teamShort: "18 dari 18 test login lulus di staging.",
       twoAgents: "Kalau begitu dua agen: satu untuk kamar, satu untuk kursi pesawat.",
       interim: "Lisbon jadi: 18°C, dua hari hujan. Dua agen sedang mencari; nanti aku kembali dengan daftar pendeknya.",
+      agentHotels: "3 hotel di Lisbon di bawah €180",
+      agentFlights: "penerbangan Berlin ke Lisbon, 12–19 Maret",
       shortlist:
         "Hotel: Casa Baleal €142 semalam, Lx Boutique €165, Santa Justa €178, semuanya bisa jalan kaki ke Baixa. Penerbangan: TAP langsung, €89 berangkat tanggal 12 dan €104 pulang tanggal 19. Bilang saja dan aku tahan keduanya.",
     },

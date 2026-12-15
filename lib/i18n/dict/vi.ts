@@ -172,6 +172,18 @@ export const vi: Dict = {
         t: "/status, cả chat trong một lần xem",
         b: "Mọi phiên thành một danh sách bạn thao tác được: từng phiên đang làm gì, mô hình của nó, ngữ cảnh còn lại, đã tốn bao nhiêu, cái gì đang xếp hàng phía sau, kèm Dừng, Trả lời và phần còn lại của menu trên từng phiên.",
       },
+      {
+        t: "Giới hạn gói, biết trước khi chạm trần",
+        b: "/usage hiện giới hạn 5 giờ và giới hạn tuần của bạn thành các thanh, kèm thời điểm mỗi giới hạn được đặt lại, kiểm tra qua Claude Code. Khi tới 90%, thẻ làm việc trong chat riêng của bạn tự báo.",
+      },
+      {
+        t: "Mô hình và mức nỗ lực, theo từng phiên",
+        b: "/model x1 opus và /effort x1 high đổi một phiên đang chạy, còn ⋮ → 🧠 Mô hình và mức nỗ lực làm việc đó bằng nút bấm. Đổi mặc định là aipager hỏi bạn có muốn đổi cả các phiên đang chạy không.",
+      },
+      {
+        t: "Bắt đầu lại từ đầu, hoặc đưa về",
+        b: "🧹 Xóa cuộc trò chuyện trong ⋮ của một phiên mở một cuộc trò chuyện mới trong chính phiên đó, giống /clear. Đưa một phiên vào chế độ chạy nền của Claude Code ở terminal, và tin nhắn tiếp theo của bạn sẽ đưa nó về đây.",
+      },
     ],
     heard: "Nghe được:",
     said: "sửa test e2e login hay chập chờn",
@@ -182,32 +194,11 @@ export const vi: Dict = {
   app: {
     eyebrow: "Mini App",
     title: "Một bảng điều khiển, vẫn ở trong Telegram.",
-    lead: "/app mở tất cả các phiên cùng lúc: mỗi phiên một ô, kèm vòng ngữ cảnh, thư mục, mô hình và số tiền đã tốn. Chat vẫn là nơi bạn trả lời, còn Mini App là để nhìn bao quát tất cả, và để làm những việc mà chat làm không tiện, như đọc một diff hay đổi một cài đặt.",
-    tabs: { sessions: "Phiên", settings: "Cài đặt" },
-    summary: { needs: "đang chờ bạn", working: "đang làm việc", resting: "sẵn sàng", spent: "đã tiêu {n}", finished: "đã kết thúc" },
-    needsYou: "Đang chờ bạn",
-    answerInChat: "Trả lời trong chat",
-    states: { working: "đang làm việc", needs: "đang chờ bạn", resting: "sẵn sàng" },
-    settings: {
-      updates: "Cập nhật",
-      upToDate: "Mọi thứ đã là bản mới nhất.",
-      check: "Kiểm tra cập nhật",
-      language: "Ngôn ngữ ứng dụng",
-      languageNote: "Chỉ đổi chữ của aipager. Câu trả lời của Claude không đổi.",
-      chatPrefs: "Cài đặt chat",
-      chatPrefsNote: "Các mục này áp dụng cho mọi phiên trong chat này.",
-      rows: [
-        { k: "Bố cục tin nhắn", v: "Thẻ làm việc + câu trả lời riêng" },
-        { k: "Xem trước thay đổi (diff)", v: "Tắt" },
-        { k: "Cập nhật thẻ khi việc kéo dài", v: "Bật" },
-        { k: "Phiên mới" },
-      ],
-    },
-    close: "Đóng",
+    lead: "/app mở tất cả các phiên cùng lúc: mỗi phiên một ô, kèm vòng ngữ cảnh, thư mục, mô hình và số tiền đã tốn. Chat vẫn là nơi bạn trả lời, còn Mini App là để nhìn bao quát tất cả, xem giới hạn gói của bạn, những trang Claude đã làm, và để làm những việc mà chat làm không tiện, như đọc một diff hay đổi một cài đặt.",
     facts: [
       {
         t: "Mọi phiên trên một màn hình",
-        b: "Mỗi phiên một ô, kèm vòng ngữ cảnh, phiên của ai, mô hình và số tiền đã tốn, phía trên là một dòng cho biết tình hình chat: phiên nào đang làm việc, phiên nào sẵn sàng, hôm nay tốn bao nhiêu, bao nhiêu phiên đã kết thúc. Nút + mở thêm một phiên: một cái tên, một thư mục trong những thư mục bạn vẫn dùng, một mô hình.",
+        b: "Mỗi phiên một ô, kèm vòng ngữ cảnh, thư mục, mô hình và số tiền đã tốn, bên dưới một dòng cho biết tình hình chat: phiên nào đang làm việc, phiên nào sẵn sàng, phiên nào đang chờ agent của nó, hôm nay tốn bao nhiêu. Nút + mở thêm một phiên: một cái tên, một thư mục trong những thư mục bạn vẫn dùng, một mô hình và một mức nỗ lực.",
       },
       {
         t: "Cái gì đang chờ bạn thì lên đầu",
@@ -215,14 +206,34 @@ export const vi: Dict = {
       },
       {
         t: "Mỗi phiên một trang",
-        b: "Dòng trạng thái, “Đang làm việc (3:12)” hay “Sẵn sàng, hoạt động lần cuối 5 phút trước”, và một lần chạm để Dừng hay Tiếp tục. Dưới đó là những công cụ vừa chạy, câu trả lời mới nhất, phần chọn mô hình, các file mà việc vừa rồi đã đổi dưới dạng diff, và cài đặt của riêng phiên đó.",
+        b: "Dòng trạng thái, “Đang làm việc (3:12)” hay “Sẵn sàng, hoạt động lần cuối 5 phút trước”, và một lần chạm để Dừng hay Tiếp tục. Đổi tên phiên bằng ✎, và đổi mô hình, mức nỗ lực và chế độ ngay trên trang, có cảnh báo trước một lần đổi tốn nhiều token. Dưới đó là ngữ cảnh, các file mà việc vừa rồi đã đổi dưới dạng diff, và ⋮ cho phần còn lại: Xóa cuộc trò chuyện, Khởi động lại, Kết thúc.",
+      },
+      {
+        t: "Giới hạn gói, luôn mới",
+        b: "Tab Mức dùng hỏi Claude Code giới hạn gói của bạn ngay khi bạn mở nó: khung 5 giờ và tuần, mỗi cái một thanh chuyển sang màu vàng ở 90%, và thời điểm mỗi cái được đặt lại. Bên dưới là token của bảy ngày qua, dưới dạng biểu đồ và bảng. Dành cho chủ sở hữu và quản trị viên.",
+      },
+      {
+        t: "Những trang Claude đã làm",
+        b: "Khi Claude đăng một trang trên claude.ai, trang đó hiện ở tab Artifact, và mở toàn màn hình ngay trong Telegram, kể cả slide trình chiếu, trong một khung kín không chạm được tới aipager hay các chat của bạn. Chia sẻ một trang với mọi người trong các chat của bạn, thu hồi lại, hoặc xóa nó sau khi bước kiểm tra quyền của chính Claude Code hỏi bạn.",
       },
       {
         t: "Chạy từ chính aipager",
-        b: "Mặc định bật, mọi lượt truy cập đều được đối chiếu với chữ ký của chính Telegram, và trang không tải gì từ nơi khác: không font, không script. aipager miniapp disable tắt nó đi.",
+        b: "Mặc định bật, mọi lượt truy cập đều được đối chiếu với chữ ký của chính Telegram, và bản thân ứng dụng không tải gì từ nơi khác: không font, không script. aipager miniapp disable tắt nó đi.",
       },
     ],
     link: "Mini App làm được những gì",
+    artifacts: {
+      titles: ["Lisbon, 12-19 tháng 3", "Lộ trình Q1", "Độ trễ API, 30 ngày qua", "Màu thương hiệu", "Vì sao test login hay chập chờn", "Checklist phát hành"],
+      page: {
+        title: "Lisbon, 12-19 tháng 3",
+        sub: "Lên kế hoạch cho Sara",
+        rows: [
+          { k: "Thời tiết", v: "Ban ngày 18°C, mưa 2 trong 7 ngày" },
+          { k: "Chuyến bay", v: "TAP bay thẳng từ Berlin, khứ hồi 193€" },
+          { k: "Khách sạn", v: "Casa Baleal, 142€ một đêm" },
+        ],
+      },
+    },
   },
 
   langs: {
@@ -380,7 +391,7 @@ export const vi: Dict = {
       },
       {
         q: "Có bảng điều khiển không?",
-        a: "/app mở một Mini App ngay trong Telegram: mỗi phiên một ô, trình xem diff cho mọi lần Write và Edit, phần cài đặt, dừng bằng một lần chạm. Mặc định bật, mọi lượt truy cập đều được đối chiếu với chữ ký của Telegram, và aipager miniapp disable tắt nó đi.",
+        a: "/app mở một Mini App ngay trong Telegram: mỗi phiên một ô, trình xem diff cho mọi lần Write và Edit, giới hạn gói và token của bạn, những trang Claude đã đăng trên claude.ai, phần cài đặt, dừng bằng một lần chạm. Mặc định bật, mọi lượt truy cập đều được đối chiếu với chữ ký của Telegram, và aipager miniapp disable tắt nó đi.",
       },
       {
         q: "dtach là gì?",
@@ -483,6 +494,8 @@ export const vi: Dict = {
       teamShort: "18 trên 18 test login pass trên staging.",
       twoAgents: "Vậy thì hai agent: một cái lo chỗ ngủ, một cái lo chỗ ngồi.",
       interim: "Chốt Lisbon: 18°C, hai ngày mưa. Cả hai agent đang đi tìm; tôi sẽ quay lại với danh sách rút gọn.",
+      agentHotels: "3 khách sạn ở Lisbon dưới 180€",
+      agentFlights: "chuyến bay Berlin đi Lisbon, 12-19 tháng 3",
       shortlist:
         "Khách sạn: Casa Baleal 142€ một đêm, Lx Boutique 165€, Santa Justa 178€, cả ba đều đi bộ ra Baixa được. Vé: TAP bay thẳng, 89€ chiều đi ngày 12 và 104€ chiều về ngày 19. Bạn nói một tiếng là tôi giữ cả hai.",
     },

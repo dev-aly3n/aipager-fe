@@ -176,6 +176,8 @@ def app(code: str) -> dict:
             "sent": t(m("ui.report.sent_title")),
             "thanks": t(m("ui.report.thanks")),
         },
+        # 1.3.9 to 1.10.0: the tabs, states and pages the app has grown since
+        "more": more(tr),
         "new": {
             "title": t(m("ui.new.title")),
             "sub": t(m("ui.new.sub")),
@@ -202,6 +204,135 @@ def app(code: str) -> dict:
             "start": t(m("ui.btn.start_session")),
             "creating": t(m("ui.new.creating")),
             "created": t(m("ui.new.created")),
+        },
+    }
+
+
+# The Usage tab's sample week, oldest first: input + output tokens a day,
+# the bar chart's values (usage_cmd draws the same sum).
+WEEK = [48_200, 71_500, 23_900, 96_100, 64_000, 38_700, 82_400]
+# In, Out, Cache read, Cache write for Today and for the last 7 days.
+TOTALS = {"today": (31_200, 51_200, 4_100_000, 312_000), "week": (168_000, 257_000, 27_400_000, 1_900_000)}
+
+
+def more(tr) -> dict:
+    """What the Mini App has grown since 1.3.8, in the product's own words:
+    Artifacts, Usage, the session page's Settings card, effort, the New
+    sessions defaults and the ⋮ menu's confirms."""
+    from aipager.bot.usage_cmd import fmt_tokens, pct_text
+
+    t = tr.text
+    n = tr.n
+    S = "{session}"
+    return {
+        "tabs": {"artifacts": t(m("ui.artifacts.title")), "usage": t(m("ui.tab.usage"))},
+        "state": {
+            "background": t(m("ui.state.background")),
+            "tasks2": n(m("ui.state.tasks_agents"), 2, kind="text"),
+        },
+        "line": {
+            "background": t(m("ui.state_line.background")),
+            "tasks2": n(m("ui.state_line.tasks_agents"), 2, kind="text"),
+            "needsQuestion": t(m("ui.state_line.needs_you_kind"), kind=t(m("ui.kind_word.question"))),
+        },
+        "pulse": {"background1": n(m("ui.pulse.background"), 1, kind="text")},
+        "kind": {"permission": t(m("ui.kind.permission")), "question": t(m("ui.kind.question"))},
+        "wantsTool": t(m("ui.beacon.wants_tool")),
+        "action": {k: t(m(f"ui.btn.action.{k}")) for k in ("clear", "clearqueue", "bringback")},
+        "done": {
+            "clear": t(m("ui.done.clear")),
+            "bringback": t(m("ui.done.bringback")),
+            "clearqueue": t(m("ui.done.clearqueue")),
+            "rename": t(m("ui.done.rename")),
+            "modeSent": t(m("ui.done.mode_sent")),
+            "perms": t(m("ui.done.perms")),
+        },
+        "cancel": t(m("ui.btn.cancel")),
+        "close": t(m("ui.btn.close")),
+        "confirm": {
+            **{k: t(m(f"ui.confirm.{k}"), session=S) for k in ("clear", "kill", "restart", "delete")},
+            **{f"{k}Body": t(m(f"ui.confirm.{k}_body")) for k in ("clear", "kill", "restart", "delete")},
+            "full": t(m("ui.confirm.perms_full"), session=S),
+            "fullBody": t(m("ui.confirm.perms_full_body")),
+            "leaveFull": {k: t(m(f"ui.confirm.perms_{k}"), session=S) for k in ("ask", "auto")},
+            "leaveFullBody": t(m("ui.confirm.perms_leave_full_body")),
+        },
+        "detail": {
+            "settings": t(m("ui.detail.settings")),
+            "info": t(m("ui.detail.info")),
+            "readonly": t(m("ui.detail.settings_readonly")),
+        },
+        "activity": {"recent": t(m("ui.activity.recent")), "running": t(m("ui.activity.running_for"), tool="{tool}", clock="{clock}")},
+        "model": {
+            "sheet": t(m("ui.model.sheet_title"), session=S),
+            "warnBody": t(m("ui.model.warn_body")),
+            "warnCheaper": t(m("ui.model.warn_cheaper")),
+            "now": t(m("ui.model.now"), model="{model}"),
+        },
+        "warn": {
+            "title": t(m("ui.warn.title")),
+            "body": t(m("ui.warn.body")),
+            "cheaper": t(m("ui.warn.cheaper")),
+            "go3": n(m("ui.warn.go"), 3, kind="text"),
+        },
+        "effort": {
+            "title": t(m("ui.effort.title")),
+            "default": t(m("ui.effort.default")),
+            "faster": t(m("ui.effort.faster")),
+            "smarter": t(m("ui.effort.smarter")),
+            "switching": t(m("ui.effort.switching")),
+            "now": t(m("effort.result_switched"), session=S, level="{level}"),
+        },
+        "ns": {
+            "title": t(m("ui.ns.title")),
+            "intro": t(m("ui.ns.intro")),
+            "defaultModel": t(m("ui.ns.default_model")),
+            "offerModel3": n(m("ui.ns.offer_model"), 3, kind="text", value="{value}"),
+            "offerEffort3": n(m("ui.ns.offer_effort"), 3, kind="text", value="{value}"),
+            "only": t(m("ui.ns.only")),
+            "also": t(m("ui.ns.also")),
+            "applying": t(m("ui.ns.applying")),
+            "report": t(m("ui.ns.report_title")),
+            "switched": t(m("ui.ns.result_switched"), now="{now}"),
+            "already": t(m("ui.ns.result_already")),
+            "effortNext": t(m("ui.ns.effort_next")),
+        },
+        "usage": {
+            "title": t(m("usage.title")),
+            "plan": t(m("usage.plan.title")),
+            "five": t(m("usage.window.five_hour"), pct=pct_text(47, tr)),
+            "week": t(m("usage.window.seven_day"), pct=pct_text(91, tr)),
+            "fiveReset": t(m("usage.resets.hours"), hours=2, minutes=10, time=tr.num("23:13")),
+            "weekReset": t(m("usage.resets.days"), days=2, hours=5),
+            "fresh": t(m("usage.fresh_checked.now"), time=tr.num("21:03")),
+            "tokens": t(m("usage.tokens.title")),
+            "chartNote": t(m("usage.chart.note")),
+            "week7": [fmt_tokens(v, tr) for v in WEEK],
+            "today": t(m("usage.row.today")),
+            "last7": t(m("usage.row.week")),
+            "cols": [t(m(f"usage.col.{k}")) for k in ("input", "output", "cache_read", "cache_write")],
+            "totals": {k: [fmt_tokens(v, tr) for v in vals] for k, vals in TOTALS.items()},
+            "adminsOnly": t(m("ui.usage.admins_only")),
+            # the busy card's own line at 90%, in the owner's private chat
+            "near": t(m("usage.note.seven_day_near"), pct=pct_text(91, tr)),
+        },
+        "artifacts": {
+            "share": t(m("ui.artifacts.share")),
+            "shared2": n(m("ui.artifacts.shared_with"), 2, kind="text"),
+            "shared1": n(m("ui.artifacts.shared_with"), 1, kind="text"),
+            "onlyYou": t(m("ui.artifacts.only_you")),
+            "outside": t(m("ui.artifacts.opens_outside")),
+            "openSite": t(m("ui.artifacts.open_site")),
+            "giveAccess": t(m("ui.artifacts.give_access")),
+            "delete": t(m("ui.artifacts.delete")),
+            "deleteTitle": t(m("ui.artifacts.delete_title"), title="{title}"),
+            "deleteBody": t(m("ui.artifacts.delete_body")),
+            "checking": t(m("ui.artifacts.delete_checking")),
+            "deleting": t(m("ui.artifacts.deleting")),
+            "deleted": t(m("ui.artifacts.deleted"), title="{title}"),
+            "loading": t(m("ui.artifacts.loading")),
+            "accessTitle": t(m("ui.access.title")),
+            "accessSub": t(m("ui.access.sub")),
         },
     }
 

@@ -19,6 +19,7 @@ export const SOFTWARE_ID = `${SITE}/#software`;
 const GITHUB = "https://github.com/dev-aly3n/aipager";
 const PYPI = "https://pypi.org/project/aipager/";
 const X = "https://x.com/aipager";
+const HASHNODE = "https://aipager.hashnode.dev";
 const X_HANDLE = "@aipager";
 
 /**
@@ -168,7 +169,7 @@ export function organization(): JsonObject {
     name: "aipager",
     url: SITE,
     logo: `${SITE}/apple-icon.png`,
-    sameAs: [GITHUB, PYPI, X],
+    sameAs: [GITHUB, PYPI, X, HASHNODE],
   };
 }
 

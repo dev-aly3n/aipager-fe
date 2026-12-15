@@ -146,7 +146,7 @@
     "cost": "Cost",
     "lastActive": "Last active",
     "mode": "Mode",
-    "cwd": "Directory",
+    "cwd": "Folder",
     "working": "Working for"
    },
    "modelTitle": "Model",
@@ -492,6 +492,166 @@
     "sending": "Sending...",
     "sent": "Report sent",
     "thanks": "Thank you. If you open a GitHub issue, quote this reference:"
+   },
+   "more": {
+    "tabs": {
+     "artifacts": "Artifacts",
+     "usage": "Usage"
+    },
+    "state": {
+     "background": "in the background",
+     "tasks2": "waiting for 2 agents"
+    },
+    "line": {
+     "background": "In Claude Code's background",
+     "tasks2": "Waiting for 2 agents",
+     "needsQuestion": "Needs you (question)"
+    },
+    "pulse": {
+     "background1": "1 in the background"
+    },
+    "kind": {
+     "permission": "Permission",
+     "question": "Question"
+    },
+    "wantsTool": "Claude wants to use a tool.",
+    "action": {
+     "clear": "Clear conversation",
+     "clearqueue": "Clear queue",
+     "bringback": "Bring it back"
+    },
+    "done": {
+     "clear": "Claude is starting a new conversation.",
+     "bringback": "Back from Claude Code's background.",
+     "clearqueue": "Cleared.",
+     "rename": "Renamed.",
+     "modeSent": "Switch sent. Claude Code confirms it with its next step.",
+     "perms": "Switched."
+    },
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirm": {
+     "clear": "Clear the conversation in {session}?",
+     "kill": "Kill {session}?",
+     "restart": "Restart {session}?",
+     "delete": "Delete {session}?",
+     "clearBody": "Claude starts a new conversation and forgets this one, and the old one stays saved on the computer but can't be resumed from here.",
+     "killBody": "This stops the session and removes it. Anything it was running is interrupted.",
+     "restartBody": "The session stops and relaunches with the same history. Any turn in progress is interrupted.",
+     "deleteBody": "This removes the session from your list. Its transcript stays on disk.",
+     "full": "Switch {session} to Full access mode?",
+     "fullBody": "Everything runs with no checks. The session restarts; the conversation is kept.",
+     "leaveFull": {
+      "ask": "Switch {session} to Ask mode?",
+      "auto": "Switch {session} to Auto mode?"
+     },
+     "leaveFullBody": "The session restarts; the conversation is kept."
+    },
+    "detail": {
+     "settings": "Settings",
+     "info": "Info",
+     "readonly": "Only someone who can prompt this session can change these."
+    },
+    "activity": {
+     "recent": "Recent activity",
+     "running": "{tool} (running {clock})"
+    },
+    "model": {
+     "sheet": "Model for {session}",
+     "warnBody": "Switching the model makes Claude read this whole conversation again without the prompt cache.",
+     "warnCheaper": "The cheaper way: send /compact first, then switch the model.",
+     "now": "Model is now {model}."
+    },
+    "warn": {
+     "title": "This uses a lot of tokens",
+     "body": "Switching the model of a running conversation makes Claude read the whole conversation again without the prompt cache, once for each session. That costs a lot of tokens and plan usage.",
+     "cheaper": "The cheaper way: in each session send /compact first, then switch its model on that session's page.",
+     "go3": "Switch 3 sessions"
+    },
+    "effort": {
+     "title": "Effort",
+     "default": "Default",
+     "faster": "Faster",
+     "smarter": "Smarter",
+     "switching": "switching…",
+     "now": "✅ {session} is now on effort {level}."
+    },
+    "ns": {
+     "title": "New sessions",
+     "intro": "What a new session in this chat starts with.",
+     "defaultModel": "Default model",
+     "offerModel3": "Saved. Switch the 3 running sessions to {value} too?",
+     "offerEffort3": "Saved. Change the 3 running sessions to effort {value} too?",
+     "only": "New sessions only",
+     "also": "Also switch running sessions",
+     "applying": "Switching the running sessions…",
+     "report": "Running sessions",
+     "switched": "now {now}",
+     "already": "already on it",
+     "effortNext": "Each session uses the new effort from its next message."
+    },
+    "usage": {
+     "title": "Usage",
+     "plan": "Plan limits",
+     "five": "5-hour window: 47% used",
+     "week": "This week (all models): 91% used",
+     "fiveReset": "Resets in 2 h 10 min, at 23:13",
+     "weekReset": "Resets in 2 d 5 h",
+     "fresh": "As of 21:03 (just now), checked with Claude Code.",
+     "tokens": "Tokens",
+     "chartNote": "The bars count input and output tokens only, since cache reads and writes are much larger.",
+     "week7": [
+      "48.2k",
+      "71.5k",
+      "23.9k",
+      "96.1k",
+      "64.0k",
+      "38.7k",
+      "82.4k"
+     ],
+     "today": "Today",
+     "last7": "Last 7 days",
+     "cols": [
+      "In",
+      "Out",
+      "Cache read",
+      "Cache write"
+     ],
+     "totals": {
+      "today": [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      "week": [
+       "168k",
+       "257k",
+       "27M",
+       "1.9M"
+      ]
+     },
+     "adminsOnly": "Only the owner and admins of this chat can see usage.",
+     "near": "⚠️ Weekly limit almost reached: 91% used"
+    },
+    "artifacts": {
+     "share": "Share",
+     "shared2": "Shared with 2 people",
+     "shared1": "Shared with 1 person",
+     "onlyYou": "Only you can see it",
+     "outside": "Opens on claude.ai",
+     "openSite": "Open on claude.ai",
+     "giveAccess": "Give access to…",
+     "delete": "Delete",
+     "deleteTitle": "Delete “{title}”?",
+     "deleteBody": "It's deleted on claude.ai too, with every version and file, and its link no longer works for anyone. This can't be undone.",
+     "checking": "Asking Claude Code…",
+     "deleting": "Deleting…",
+     "deleted": "Deleted “{title}”.",
+     "loading": "Sit tight, we're loading the artifact.",
+     "accessTitle": "Who can see it?",
+     "accessSub": "Switch someone on and they see it on the Artifacts tab of their Mini App. Changes apply right away."
+    }
    },
    "new": {
     "title": "New session",
@@ -1032,6 +1192,166 @@
     "sent": "Informe enviado",
     "thanks": "Gracias. Si abres un issue en GitHub, incluye esta referencia:"
    },
+   "more": {
+    "tabs": {
+     "artifacts": "Artefactos",
+     "usage": "Uso"
+    },
+    "state": {
+     "background": "en segundo plano",
+     "tasks2": "esperando a 2 agentes"
+    },
+    "line": {
+     "background": "En el segundo plano de Claude Code",
+     "tasks2": "Esperando a 2 agentes",
+     "needsQuestion": "Te necesita (pregunta)"
+    },
+    "pulse": {
+     "background1": "1 en segundo plano"
+    },
+    "kind": {
+     "permission": "Permiso",
+     "question": "Pregunta"
+    },
+    "wantsTool": "Claude quiere usar una herramienta.",
+    "action": {
+     "clear": "Borrar conversación",
+     "clearqueue": "Vaciar la cola",
+     "bringback": "Traerla de vuelta"
+    },
+    "done": {
+     "clear": "Claude está empezando una conversación nueva.",
+     "bringback": "De vuelta del segundo plano de Claude Code.",
+     "clearqueue": "Cola vaciada.",
+     "rename": "Nombre cambiado.",
+     "modeSent": "Cambio enviado. Claude Code lo confirma con su siguiente paso.",
+     "perms": "Cambiado."
+    },
+    "cancel": "Cancelar",
+    "close": "Cerrar",
+    "confirm": {
+     "clear": "¿Borrar la conversación de {session}?",
+     "kill": "¿Terminar {session}?",
+     "restart": "¿Reiniciar {session}?",
+     "delete": "¿Eliminar {session}?",
+     "clearBody": "Claude empieza una conversación nueva y olvida esta; la anterior queda guardada en la computadora, pero no se puede continuar desde aquí.",
+     "killBody": "Esto detiene la sesión y la quita de la lista. Lo que estuviera haciendo queda a medias.",
+     "restartBody": "La sesión se detiene y vuelve a arrancar con el mismo historial. Si había una tarea en curso, queda a medias.",
+     "deleteBody": "Esto quita la sesión de tu lista. Su conversación guardada se queda en el disco.",
+     "full": "¿Cambiar {session} a Modo Acceso total?",
+     "fullBody": "Todo se ejecuta sin ninguna comprobación. La sesión se reinicia y la conversación se conserva.",
+     "leaveFull": {
+      "ask": "¿Cambiar {session} a Modo Preguntar?",
+      "auto": "¿Cambiar {session} a Modo Automático?"
+     },
+     "leaveFullBody": "La sesión se reinicia y la conversación se conserva."
+    },
+    "detail": {
+     "settings": "Ajustes",
+     "info": "Información",
+     "readonly": "Solo quien puede enviar mensajes a esta sesión puede cambiar esto."
+    },
+    "activity": {
+     "recent": "Actividad reciente",
+     "running": "{tool} (en marcha {clock})"
+    },
+    "model": {
+     "sheet": "Modelo de {session}",
+     "warnBody": "Cambiar el modelo hace que Claude vuelva a leer toda esta conversación sin la caché de prompts.",
+     "warnCheaper": "Lo más barato: envía primero /compact y luego cambia el modelo.",
+     "now": "El modelo ahora es {model}."
+    },
+    "warn": {
+     "title": "Esto gasta muchos tokens",
+     "body": "Cambiar el modelo de una conversación abierta hace que Claude vuelva a leer toda la conversación sin la caché de prompts, una vez por cada sesión. Eso cuesta muchos tokens y mucho del uso de tu plan.",
+     "cheaper": "Lo más barato: en cada sesión envía primero /compact y luego cambia su modelo en la página de esa sesión.",
+     "go3": "Cambiar 3 sesiones"
+    },
+    "effort": {
+     "title": "Esfuerzo",
+     "default": "Predeterminado",
+     "faster": "Más rápido",
+     "smarter": "Más listo",
+     "switching": "cambiando…",
+     "now": "✅ {session} ahora está en esfuerzo {level}."
+    },
+    "ns": {
+     "title": "Sesiones nuevas",
+     "intro": "Con qué empieza una sesión nueva en este chat.",
+     "defaultModel": "Modelo por defecto",
+     "offerModel3": "Guardado. ¿Cambiar también las 3 sesiones abiertas a {value}?",
+     "offerEffort3": "Guardado. ¿Cambiar también las 3 sesiones abiertas a esfuerzo {value}?",
+     "only": "Solo sesiones nuevas",
+     "also": "Cambiar también las sesiones abiertas",
+     "applying": "Cambiando las sesiones abiertas…",
+     "report": "Sesiones abiertas",
+     "switched": "ahora {now}",
+     "already": "ya estaba así",
+     "effortNext": "Cada sesión usa el nuevo esfuerzo desde su próximo mensaje."
+    },
+    "usage": {
+     "title": "Uso",
+     "plan": "Límites del plan",
+     "five": "Ventana de 5 horas: 47% usado",
+     "week": "Esta semana (todos los modelos): 91% usado",
+     "fiveReset": "Se reinicia en 2 h 10 min, a las 23:13",
+     "weekReset": "Se reinicia en 2 d 5 h",
+     "fresh": "Dato de las 21:03 (ahora mismo), consultado a Claude Code.",
+     "tokens": "Tokens",
+     "chartNote": "Las barras cuentan solo los tokens de entrada y de salida, porque las lecturas y escrituras de caché son mucho mayores.",
+     "week7": [
+      "48.2k",
+      "71.5k",
+      "23.9k",
+      "96.1k",
+      "64.0k",
+      "38.7k",
+      "82.4k"
+     ],
+     "today": "Hoy",
+     "last7": "Últimos 7 días",
+     "cols": [
+      "Entrada",
+      "Salida",
+      "Caché leída",
+      "Caché escrita"
+     ],
+     "totals": {
+      "today": [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      "week": [
+       "168k",
+       "257k",
+       "27M",
+       "1.9M"
+      ]
+     },
+     "adminsOnly": "Solo el propietario y los admins de este chat pueden ver el uso.",
+     "near": "⚠️ Límite semanal casi agotado: 91% usado"
+    },
+    "artifacts": {
+     "share": "Compartir",
+     "shared2": "Compartido con 2 personas",
+     "shared1": "Compartido con 1 persona",
+     "onlyYou": "Solo tú puedes verlo",
+     "outside": "Se abre en claude.ai",
+     "openSite": "Abrir en claude.ai",
+     "giveAccess": "Dar acceso a…",
+     "delete": "Eliminar",
+     "deleteTitle": "¿Eliminar «{title}»?",
+     "deleteBody": "También se elimina en claude.ai, con todas sus versiones y archivos, y su enlace deja de funcionar para todos. No se puede deshacer.",
+     "checking": "Preguntando a Claude Code…",
+     "deleting": "Eliminando…",
+     "deleted": "Se eliminó «{title}».",
+     "loading": "Espera un momento, estamos cargando el artefacto.",
+     "accessTitle": "¿Quién puede verlo?",
+     "accessSub": "Activa a alguien y lo verá en la pestaña Artefactos de su Mini App. Los cambios se aplican al momento."
+    }
+   },
    "new": {
     "title": "Nueva sesión",
     "sub": "Ponle un nombre, elige una carpeta y Claude empieza allí.",
@@ -1570,6 +1890,166 @@
     "sending": "Отправляю...",
     "sent": "Отчёт отправлен",
     "thanks": "Спасибо. Если откроешь issue на GitHub, укажи этот номер:"
+   },
+   "more": {
+    "tabs": {
+     "artifacts": "Артефакты",
+     "usage": "Использование"
+    },
+    "state": {
+     "background": "в фоновом режиме",
+     "tasks2": "ждёт 2 агентов"
+    },
+    "line": {
+     "background": "В фоновом режиме Claude Code",
+     "tasks2": "Ждёт 2 агентов",
+     "needsQuestion": "Ждёт тебя (вопрос)"
+    },
+    "pulse": {
+     "background1": "1 в фоновом режиме"
+    },
+    "kind": {
+     "permission": "Разрешение",
+     "question": "Вопрос"
+    },
+    "wantsTool": "Claude хочет использовать инструмент.",
+    "action": {
+     "clear": "Очистить переписку",
+     "clearqueue": "Очистить очередь",
+     "bringback": "Вернуть"
+    },
+    "done": {
+     "clear": "Claude начинает новую переписку.",
+     "bringback": "Вернулась из фонового режима Claude Code.",
+     "clearqueue": "Очередь очищена.",
+     "rename": "Переименовано.",
+     "modeSent": "Переключение отправлено. Claude Code подтвердит его следующим шагом.",
+     "perms": "Переключено."
+    },
+    "cancel": "Отмена",
+    "close": "Закрыть",
+    "confirm": {
+     "clear": "Очистить переписку в {session}?",
+     "kill": "Завершить {session}?",
+     "restart": "Перезапустить {session}?",
+     "delete": "Удалить {session}?",
+     "clearBody": "Claude начнёт новую переписку и забудет эту; старая останется сохранённой на компьютере, но продолжить её отсюда нельзя.",
+     "killBody": "Сессия остановится и пропадёт из списка. Всё, что она делала, останется незаконченным.",
+     "restartBody": "Сессия остановится и запустится снова с той же историей. Текущая задача останется незаконченной.",
+     "deleteBody": "Сессия пропадёт из твоего списка. Сохранённая переписка останется на диске.",
+     "full": "Переключить {session} в режим «Полный доступ»?",
+     "fullBody": "Всё выполняется без каких-либо проверок. Сессия перезапустится, переписка сохранится.",
+     "leaveFull": {
+      "ask": "Переключить {session} в режим «Спрашивать»?",
+      "auto": "Переключить {session} в режим Авто?"
+     },
+     "leaveFullBody": "Сессия перезапустится, переписка сохранится."
+    },
+    "detail": {
+     "settings": "Настройки",
+     "info": "Информация",
+     "readonly": "Менять их может только тот, кто может отправлять этой сессии сообщения."
+    },
+    "activity": {
+     "recent": "Недавняя активность",
+     "running": "{tool} (работает, {clock})"
+    },
+    "model": {
+     "sheet": "Модель для {session}",
+     "warnBody": "Смена модели заставляет Claude перечитать весь этот разговор без кэша запросов.",
+     "warnCheaper": "Дешевле так: сначала отправь /compact, потом смени модель.",
+     "now": "Теперь модель {model}."
+    },
+    "warn": {
+     "title": "Это тратит много токенов",
+     "body": "Смена модели открытого разговора заставляет Claude перечитать весь разговор без кэша запросов, по разу на каждую сессию. Это стоит много токенов и заметную часть лимита твоего плана.",
+     "cheaper": "Дешевле так: в каждой сессии сначала отправь /compact, потом смени её модель на странице этой сессии.",
+     "go3": "Переключить 3 сессии"
+    },
+    "effort": {
+     "title": "Уровень усилий",
+     "default": "По умолчанию",
+     "faster": "Быстрее",
+     "smarter": "Умнее",
+     "switching": "переключаю…",
+     "now": "✅ {session} теперь на уровне усилий {level}."
+    },
+    "ns": {
+     "title": "Новые сессии",
+     "intro": "С чем стартует новая сессия в этом чате.",
+     "defaultModel": "Модель по умолчанию",
+     "offerModel3": "Сохранено. Переключить и 3 открытые сессии на {value}?",
+     "offerEffort3": "Сохранено. Сменить и 3 открытые сессии на уровень усилий {value}?",
+     "only": "Только новые сессии",
+     "also": "Переключить и открытые сессии",
+     "applying": "Переключаю открытые сессии…",
+     "report": "Открытые сессии",
+     "switched": "теперь {now}",
+     "already": "уже так",
+     "effortNext": "Каждая сессия использует новый уровень усилий со следующего сообщения."
+    },
+    "usage": {
+     "title": "Использование",
+     "plan": "Лимиты плана",
+     "five": "Окно 5 часов: использовано 47%",
+     "week": "Эта неделя (все модели): использовано 91%",
+     "fiveReset": "Сброс через 2 ч 10 мин, в 23:13",
+     "weekReset": "Сброс через 2 д 5 ч",
+     "fresh": "Данные на 21:03 (только что), проверено через Claude Code.",
+     "tokens": "Токены",
+     "chartNote": "Столбцы учитывают только входные и выходные токены, потому что чтение из кэша и запись в кэш намного больше.",
+     "week7": [
+      "48.2k",
+      "71.5k",
+      "23.9k",
+      "96.1k",
+      "64.0k",
+      "38.7k",
+      "82.4k"
+     ],
+     "today": "Сегодня",
+     "last7": "За 7 дней",
+     "cols": [
+      "Вход",
+      "Выход",
+      "Из кэша",
+      "В кэш"
+     ],
+     "totals": {
+      "today": [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      "week": [
+       "168k",
+       "257k",
+       "27M",
+       "1.9M"
+      ]
+     },
+     "adminsOnly": "Использование могут смотреть только владелец и админы этого чата.",
+     "near": "⚠️ Недельный лимит почти исчерпан: использовано 91%"
+    },
+    "artifacts": {
+     "share": "Поделиться",
+     "shared2": "Доступ у 2 человек",
+     "shared1": "Доступ у 1 человека",
+     "onlyYou": "Видишь только ты",
+     "outside": "Открывается на claude.ai",
+     "openSite": "Открыть на claude.ai",
+     "giveAccess": "Открыть доступ…",
+     "delete": "Удалить",
+     "deleteTitle": "Удалить «{title}»?",
+     "deleteBody": "Он удалится и на claude.ai, со всеми версиями и файлами, а его ссылка перестанет работать для всех. Это нельзя отменить.",
+     "checking": "Спрашиваем Claude Code…",
+     "deleting": "Удаляем…",
+     "deleted": "«{title}» удалён.",
+     "loading": "Подожди немного, загружаем артефакт.",
+     "accessTitle": "Кто может видеть?",
+     "accessSub": "Включи человека, и он увидит это во вкладке «Артефакты» своего Mini App. Изменения применяются сразу."
+    }
    },
    "new": {
     "title": "Новая сессия",
@@ -2110,6 +2590,166 @@
     "sent": "Relatório enviado",
     "thanks": "Obrigado. Se você abrir uma issue no GitHub, inclua esta referência:"
    },
+   "more": {
+    "tabs": {
+     "artifacts": "Artefatos",
+     "usage": "Uso"
+    },
+    "state": {
+     "background": "em segundo plano",
+     "tasks2": "esperando 2 agentes"
+    },
+    "line": {
+     "background": "No segundo plano do Claude Code",
+     "tasks2": "Esperando 2 agentes",
+     "needsQuestion": "Precisa de você (pergunta)"
+    },
+    "pulse": {
+     "background1": "1 em segundo plano"
+    },
+    "kind": {
+     "permission": "Permissão",
+     "question": "Pergunta"
+    },
+    "wantsTool": "O Claude quer usar uma ferramenta.",
+    "action": {
+     "clear": "Limpar conversa",
+     "clearqueue": "Limpar a fila",
+     "bringback": "Trazer de volta"
+    },
+    "done": {
+     "clear": "O Claude está começando uma conversa nova.",
+     "bringback": "De volta do segundo plano do Claude Code.",
+     "clearqueue": "Fila limpa.",
+     "rename": "Nome alterado.",
+     "modeSent": "Mudança enviada. O Claude Code a confirma no próximo passo.",
+     "perms": "Modo alterado."
+    },
+    "cancel": "Cancelar",
+    "close": "Fechar",
+    "confirm": {
+     "clear": "Limpar a conversa de {session}?",
+     "kill": "Encerrar {session}?",
+     "restart": "Reiniciar {session}?",
+     "delete": "Excluir {session}?",
+     "clearBody": "O Claude começa uma conversa nova e esquece esta; a antiga continua salva no computador, mas não dá para continuá-la daqui.",
+     "killBody": "Isso interrompe a sessão e a tira da lista. O que ela estava fazendo fica pela metade.",
+     "restartBody": "A sessão é interrompida e começa de novo com o mesmo histórico. Se havia uma tarefa em andamento, ela fica pela metade.",
+     "deleteBody": "Isso tira a sessão da sua lista. A conversa salva continua no disco.",
+     "full": "Mudar {session} para o Modo Acesso total?",
+     "fullBody": "Tudo roda sem nenhuma verificação. A sessão reinicia e a conversa é mantida.",
+     "leaveFull": {
+      "ask": "Mudar {session} para o Modo Perguntar?",
+      "auto": "Mudar {session} para o Modo Automático?"
+     },
+     "leaveFullBody": "A sessão reinicia e a conversa é mantida."
+    },
+    "detail": {
+     "settings": "Configurações",
+     "info": "Informações",
+     "readonly": "Só quem pode enviar mensagens para esta sessão pode mudar isto."
+    },
+    "activity": {
+     "recent": "Atividade recente",
+     "running": "{tool} (rodando há {clock})"
+    },
+    "model": {
+     "sheet": "Modelo de {session}",
+     "warnBody": "Trocar o modelo faz o Claude ler esta conversa inteira de novo sem o cache de prompts.",
+     "warnCheaper": "O jeito mais barato: mande /compact primeiro e depois troque o modelo.",
+     "now": "O modelo agora é {model}."
+    },
+    "warn": {
+     "title": "Isso gasta muitos tokens",
+     "body": "Trocar o modelo de uma conversa aberta faz o Claude ler a conversa inteira de novo sem o cache de prompts, uma vez para cada sessão. Isso custa muitos tokens e boa parte do uso do seu plano.",
+     "cheaper": "O jeito mais barato: em cada sessão, mande /compact primeiro e depois troque o modelo dela na página dessa sessão.",
+     "go3": "Trocar 3 sessões"
+    },
+    "effort": {
+     "title": "Esforço",
+     "default": "Padrão",
+     "faster": "Mais rápido",
+     "smarter": "Mais inteligente",
+     "switching": "trocando…",
+     "now": "✅ {session} agora está no esforço {level}."
+    },
+    "ns": {
+     "title": "Novas sessões",
+     "intro": "Com o que uma nova sessão começa neste chat.",
+     "defaultModel": "Modelo padrão",
+     "offerModel3": "Salvo. Trocar também as 3 sessões abertas para {value}?",
+     "offerEffort3": "Salvo. Trocar também as 3 sessões abertas para o esforço {value}?",
+     "only": "Só novas sessões",
+     "also": "Trocar também as sessões abertas",
+     "applying": "Trocando as sessões abertas…",
+     "report": "Sessões abertas",
+     "switched": "agora {now}",
+     "already": "já estava assim",
+     "effortNext": "Cada sessão usa o novo esforço a partir da próxima mensagem."
+    },
+    "usage": {
+     "title": "Uso",
+     "plan": "Limites do plano",
+     "five": "Janela de 5 horas: 47% usado",
+     "week": "Esta semana (todos os modelos): 91% usado",
+     "fiveReset": "Zera em 2 h 10 min, às 23:13",
+     "weekReset": "Zera em 2 d 5 h",
+     "fresh": "Às 21:03 (agora mesmo), consultado no Claude Code.",
+     "tokens": "Tokens",
+     "chartNote": "As barras contam só os tokens de entrada e de saída, porque as leituras e gravações de cache são muito maiores.",
+     "week7": [
+      "48.2k",
+      "71.5k",
+      "23.9k",
+      "96.1k",
+      "64.0k",
+      "38.7k",
+      "82.4k"
+     ],
+     "today": "Hoje",
+     "last7": "Últimos 7 dias",
+     "cols": [
+      "Entrada",
+      "Saída",
+      "Cache lido",
+      "Cache gravado"
+     ],
+     "totals": {
+      "today": [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      "week": [
+       "168k",
+       "257k",
+       "27M",
+       "1.9M"
+      ]
+     },
+     "adminsOnly": "Só o dono e os admins deste chat podem ver o uso.",
+     "near": "⚠️ Limite semanal quase atingido: 91% usado"
+    },
+    "artifacts": {
+     "share": "Compartilhar",
+     "shared2": "Compartilhado com 2 pessoas",
+     "shared1": "Compartilhado com 1 pessoa",
+     "onlyYou": "Só você pode ver",
+     "outside": "Abre no claude.ai",
+     "openSite": "Abrir no claude.ai",
+     "giveAccess": "Dar acesso a…",
+     "delete": "Excluir",
+     "deleteTitle": "Excluir “{title}”?",
+     "deleteBody": "Ele também é excluído no claude.ai, com todas as versões e arquivos, e o link deixa de funcionar para todo mundo. Não dá para desfazer.",
+     "checking": "Perguntando ao Claude Code…",
+     "deleting": "Excluindo…",
+     "deleted": "“{title}” foi excluído.",
+     "loading": "Só um instante, estamos carregando o artefato.",
+     "accessTitle": "Quem pode ver?",
+     "accessSub": "Ative alguém e a pessoa vê na aba Artefatos do Mini App dela. As mudanças valem na hora."
+    }
+   },
    "new": {
     "title": "Nova sessão",
     "sub": "Dê um nome, escolha uma pasta, e o Claude começa lá.",
@@ -2648,6 +3288,166 @@
     "sending": "正在发送…",
     "sent": "报告已发送",
     "thanks": "谢谢。如果你在 GitHub 上提 issue，请附上这个参考编号："
+   },
+   "more": {
+    "tabs": {
+     "artifacts": "工件",
+     "usage": "用量"
+    },
+    "state": {
+     "background": "在后台",
+     "tasks2": "正在等 2 个代理"
+    },
+    "line": {
+     "background": "在 Claude Code 后台",
+     "tasks2": "正在等 2 个代理",
+     "needsQuestion": "等你回复（问题）"
+    },
+    "pulse": {
+     "background1": "1 个在后台"
+    },
+    "kind": {
+     "permission": "权限",
+     "question": "问题"
+    },
+    "wantsTool": "Claude 想使用一个工具。",
+    "action": {
+     "clear": "清空对话",
+     "clearqueue": "清空队列",
+     "bringback": "带回来"
+    },
+    "done": {
+     "clear": "Claude 正在开始一段新对话。",
+     "bringback": "已从 Claude Code 后台回来了。",
+     "clearqueue": "已清空。",
+     "rename": "已重命名。",
+     "modeSent": "已发送切换模式的请求。Claude Code 会在下一步确认。",
+     "perms": "已切换。"
+    },
+    "cancel": "取消",
+    "close": "关闭",
+    "confirm": {
+     "clear": "要清空 {session} 的对话吗？",
+     "kill": "要结束 {session} 吗？",
+     "restart": "要重启 {session} 吗？",
+     "delete": "要删除 {session} 吗？",
+     "clearBody": "Claude 会开始一段新对话，并忘掉这段对话；旧对话仍保存在电脑上，但无法从这里恢复。",
+     "killBody": "会话会停止并从列表中移除。正在运行的任务都会被中断。",
+     "restartBody": "会话会停止，然后带着相同的历史记录重新启动。正在进行的任务会被中断。",
+     "deleteBody": "会话会从你的列表中移除。它保存的对话仍留在磁盘上。",
+     "full": "要把 {session} 切换到完全访问模式吗？",
+     "fullBody": "所有操作都不经任何检查直接运行。会话会重启，对话会保留。",
+     "leaveFull": {
+      "ask": "要把 {session} 切换到询问模式吗？",
+      "auto": "要把 {session} 切换到自动模式吗？"
+     },
+     "leaveFullBody": "会话会重启，对话会保留。"
+    },
+    "detail": {
+     "settings": "设置",
+     "info": "信息",
+     "readonly": "只有能给这个会话发消息的人才能更改这些设置。"
+    },
+    "activity": {
+     "recent": "最近活动",
+     "running": "{tool}（运行中，{clock}）"
+    },
+    "model": {
+     "sheet": "{session} 的模型",
+     "warnBody": "更换模型会让 Claude 在没有请求缓存的情况下重新读取整个对话。",
+     "warnCheaper": "更省的办法：先发送 /compact，再更换模型。",
+     "now": "模型现在是 {model}。"
+    },
+    "warn": {
+     "title": "这会消耗大量 token",
+     "body": "更换运行中对话的模型，会让 Claude 在没有请求缓存的情况下重新读取整个对话，每个会话一次。这会消耗大量 token 和套餐用量。",
+     "cheaper": "更省的办法：在每个会话里先发送 /compact，再在该会话的页面上更换它的模型。",
+     "go3": "切换 3 个会话"
+    },
+    "effort": {
+     "title": "思考强度",
+     "default": "默认",
+     "faster": "更快",
+     "smarter": "更聪明",
+     "switching": "正在更改…",
+     "now": "✅ {session} 的思考强度现在是 {level}。"
+    },
+    "ns": {
+     "title": "新会话",
+     "intro": "这个聊天中新会话开始时用的设置。",
+     "defaultModel": "默认模型",
+     "offerModel3": "已保存。也把 3 个运行中的会话切换到 {value} 吗？",
+     "offerEffort3": "已保存。也把 3 个运行中的会话改成思考强度 {value} 吗？",
+     "only": "只用于新会话",
+     "also": "也切换运行中的会话",
+     "applying": "正在切换运行中的会话…",
+     "report": "运行中的会话",
+     "switched": "现在是 {now}",
+     "already": "本来就是",
+     "effortNext": "每个会话从下一条消息开始使用新的思考强度。"
+    },
+    "usage": {
+     "title": "用量",
+     "plan": "套餐额度",
+     "five": "5 小时额度：已用 47%",
+     "week": "本周（所有模型）：已用 91%",
+     "fiveReset": "2 小时 10 分钟后重置（23:13）",
+     "weekReset": "2 天 5 小时后重置",
+     "fresh": "截至 21:03（刚刚），通过 Claude Code 查询。",
+     "tokens": "Token",
+     "chartNote": "柱形只计入输入和输出 token，因为缓存读取和写入要大得多。",
+     "week7": [
+      "48.2k",
+      "71.5k",
+      "23.9k",
+      "96.1k",
+      "64.0k",
+      "38.7k",
+      "82.4k"
+     ],
+     "today": "今天",
+     "last7": "最近 7 天",
+     "cols": [
+      "输入",
+      "输出",
+      "缓存读取",
+      "缓存写入"
+     ],
+     "totals": {
+      "today": [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      "week": [
+       "168k",
+       "257k",
+       "27M",
+       "1.9M"
+      ]
+     },
+     "adminsOnly": "只有这个聊天的所有者和管理员可以查看用量。",
+     "near": "⚠️ 每周额度即将用完：已用 91%"
+    },
+    "artifacts": {
+     "share": "分享",
+     "shared2": "已分享给 2 人",
+     "shared1": "已分享给 1 人",
+     "onlyYou": "只有你能看到",
+     "outside": "在 claude.ai 打开",
+     "openSite": "在 claude.ai 打开",
+     "giveAccess": "授予访问权限…",
+     "delete": "删除",
+     "deleteTitle": "删除“{title}”？",
+     "deleteBody": "它也会在 claude.ai 上连同所有版本和文件一起删除，链接对任何人都将失效。此操作无法撤销。",
+     "checking": "正在询问 Claude Code…",
+     "deleting": "正在删除…",
+     "deleted": "已删除“{title}”。",
+     "loading": "请稍等，正在加载工件。",
+     "accessTitle": "谁可以查看？",
+     "accessSub": "打开某人的开关，对方就能在自己 Mini App 的“工件”标签页看到它。更改立即生效。"
+    }
    },
    "new": {
     "title": "新建会话",
@@ -3188,6 +3988,166 @@
     "sent": "Rapport envoyé",
     "thanks": "Merci. Si vous ouvrez une issue sur GitHub, indiquez cette référence :"
    },
+   "more": {
+    "tabs": {
+     "artifacts": "Artefacts",
+     "usage": "Utilisation"
+    },
+    "state": {
+     "background": "à l'arrière-plan",
+     "tasks2": "attend 2 agents"
+    },
+    "line": {
+     "background": "À l'arrière-plan de Claude Code",
+     "tasks2": "Attend 2 agents",
+     "needsQuestion": "A besoin de vous (question)"
+    },
+    "pulse": {
+     "background1": "1 à l'arrière-plan"
+    },
+    "kind": {
+     "permission": "Autorisation",
+     "question": "Question"
+    },
+    "wantsTool": "Claude veut utiliser un outil.",
+    "action": {
+     "clear": "Effacer la conversation",
+     "clearqueue": "Vider la file d'attente",
+     "bringback": "La ramener"
+    },
+    "done": {
+     "clear": "Claude commence une nouvelle conversation.",
+     "bringback": "Revenue de l'arrière-plan de Claude Code.",
+     "clearqueue": "File d'attente vidée.",
+     "rename": "Nom changé.",
+     "modeSent": "Changement envoyé. Claude Code le confirme à sa prochaine étape.",
+     "perms": "Mode changé."
+    },
+    "cancel": "Annuler",
+    "close": "Fermer",
+    "confirm": {
+     "clear": "Effacer la conversation de {session} ?",
+     "kill": "Terminer {session} ?",
+     "restart": "Redémarrer {session} ?",
+     "delete": "Supprimer {session} ?",
+     "clearBody": "Claude commence une nouvelle conversation et oublie celle-ci, et l'ancienne reste enregistrée sur l'ordinateur mais ne peut pas être reprise d'ici.",
+     "killBody": "Cela arrête la session et la retire de la liste. Ce qu'elle faisait reste en plan.",
+     "restartBody": "La session s'arrête et redémarre avec le même historique. Si une tâche était en cours, elle reste en plan.",
+     "deleteBody": "Cela retire la session de votre liste. Sa conversation enregistrée reste sur le disque.",
+     "full": "Passer {session} en Mode Accès complet ?",
+     "fullBody": "Tout s'exécute sans aucune vérification. La session redémarre et la conversation est gardée.",
+     "leaveFull": {
+      "ask": "Passer {session} en Mode Demander ?",
+      "auto": "Passer {session} en Mode Automatique ?"
+     },
+     "leaveFullBody": "La session redémarre et la conversation est gardée."
+    },
+    "detail": {
+     "settings": "Paramètres",
+     "info": "Infos",
+     "readonly": "Seule une personne qui peut envoyer des messages à cette session peut changer ces réglages."
+    },
+    "activity": {
+     "recent": "Activité récente",
+     "running": "{tool} (en cours depuis {clock})"
+    },
+    "model": {
+     "sheet": "Modèle de {session}",
+     "warnBody": "Changer de modèle oblige Claude à relire toute cette conversation sans le cache des prompts.",
+     "warnCheaper": "Moins cher : envoyez d'abord /compact, puis changez de modèle.",
+     "now": "Le modèle est maintenant {model}."
+    },
+    "warn": {
+     "title": "Cela consomme beaucoup de tokens",
+     "body": "Changer le modèle d'une conversation ouverte oblige Claude à relire toute la conversation sans le cache des prompts, une fois par session. Cela coûte beaucoup de tokens et une bonne part de votre forfait.",
+     "cheaper": "Moins cher : dans chaque session, envoyez d'abord /compact, puis changez son modèle sur la page de cette session.",
+     "go3": "Changer 3 sessions"
+    },
+    "effort": {
+     "title": "Effort",
+     "default": "Par défaut",
+     "faster": "Plus rapide",
+     "smarter": "Plus intelligent",
+     "switching": "changement…",
+     "now": "✅ {session} est maintenant en effort {level}."
+    },
+    "ns": {
+     "title": "Nouvelles sessions",
+     "intro": "Ce avec quoi une nouvelle session démarre dans cette discussion.",
+     "defaultModel": "Modèle par défaut",
+     "offerModel3": "Enregistré. Passer aussi les 3 sessions ouvertes sur {value} ?",
+     "offerEffort3": "Enregistré. Passer aussi les 3 sessions ouvertes en effort {value} ?",
+     "only": "Nouvelles sessions seulement",
+     "also": "Changer aussi les sessions ouvertes",
+     "applying": "Changement des sessions ouvertes…",
+     "report": "Sessions ouvertes",
+     "switched": "maintenant {now}",
+     "already": "c'était déjà le cas",
+     "effortNext": "Chaque session utilise le nouvel effort à partir de son prochain message."
+    },
+    "usage": {
+     "title": "Utilisation",
+     "plan": "Limites du forfait",
+     "five": "Fenêtre de 5 heures : 47% utilisé",
+     "week": "Cette semaine (tous les modèles) : 91% utilisé",
+     "fiveReset": "Réinitialisation dans 2 h 10 min, à 23:13",
+     "weekReset": "Réinitialisation dans 2 j 5 h",
+     "fresh": "Relevé de 21:03 (à l'instant), vérifié auprès de Claude Code.",
+     "tokens": "Tokens",
+     "chartNote": "Les barres ne comptent que les tokens d'entrée et de sortie, car les lectures et écritures du cache sont bien plus grandes.",
+     "week7": [
+      "48.2k",
+      "71.5k",
+      "23.9k",
+      "96.1k",
+      "64.0k",
+      "38.7k",
+      "82.4k"
+     ],
+     "today": "Aujourd'hui",
+     "last7": "7 derniers jours",
+     "cols": [
+      "Entrée",
+      "Sortie",
+      "Cache lu",
+      "Cache écrit"
+     ],
+     "totals": {
+      "today": [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      "week": [
+       "168k",
+       "257k",
+       "27M",
+       "1.9M"
+      ]
+     },
+     "adminsOnly": "Seuls le propriétaire et les admins de cette discussion peuvent voir l'utilisation.",
+     "near": "⚠️ Limite hebdomadaire presque atteinte : 91% utilisé"
+    },
+    "artifacts": {
+     "share": "Partager",
+     "shared2": "Partagé avec 2 personnes",
+     "shared1": "Partagé avec 1 personne",
+     "onlyYou": "Vous seul pouvez le voir",
+     "outside": "S'ouvre sur claude.ai",
+     "openSite": "Ouvrir sur claude.ai",
+     "giveAccess": "Donner l'accès à…",
+     "delete": "Supprimer",
+     "deleteTitle": "Supprimer « {title} » ?",
+     "deleteBody": "Il est aussi supprimé sur claude.ai, avec toutes ses versions et tous ses fichiers, et son lien ne fonctionne plus pour personne. C'est définitif.",
+     "checking": "Claude Code est interrogé…",
+     "deleting": "Suppression…",
+     "deleted": "« {title} » a été supprimé.",
+     "loading": "Un instant, nous chargeons l'artefact.",
+     "accessTitle": "Qui peut le voir ?",
+     "accessSub": "Activez une personne et elle le verra dans l'onglet Artefacts de sa Mini App. Les changements s'appliquent tout de suite."
+    }
+   },
    "new": {
     "title": "Nouvelle session",
     "sub": "Nommez-la, choisissez un dossier, et Claude y démarre.",
@@ -3726,6 +4686,166 @@
     "sending": "Wird gesendet...",
     "sent": "Bericht gesendet",
     "thanks": "Danke. Wenn du ein Issue auf GitHub öffnest, gib diese Referenz an:"
+   },
+   "more": {
+    "tabs": {
+     "artifacts": "Artefakte",
+     "usage": "Nutzung"
+    },
+    "state": {
+     "background": "im Hintergrund",
+     "tasks2": "wartet auf 2 Agenten"
+    },
+    "line": {
+     "background": "Im Hintergrund von Claude Code",
+     "tasks2": "Wartet auf 2 Agenten",
+     "needsQuestion": "Braucht dich (Frage)"
+    },
+    "pulse": {
+     "background1": "1 im Hintergrund"
+    },
+    "kind": {
+     "permission": "Berechtigung",
+     "question": "Frage"
+    },
+    "wantsTool": "Claude möchte ein Tool nutzen.",
+    "action": {
+     "clear": "Unterhaltung leeren",
+     "clearqueue": "Warteschlange leeren",
+     "bringback": "Zurückholen"
+    },
+    "done": {
+     "clear": "Claude beginnt eine neue Unterhaltung.",
+     "bringback": "Aus dem Hintergrund von Claude Code zurück.",
+     "clearqueue": "Warteschlange geleert.",
+     "rename": "Umbenannt.",
+     "modeSent": "Wechsel gesendet. Claude Code bestätigt ihn mit seinem nächsten Schritt.",
+     "perms": "Gewechselt."
+    },
+    "cancel": "Abbrechen",
+    "close": "Schließen",
+    "confirm": {
+     "clear": "Unterhaltung in {session} leeren?",
+     "kill": "{session} beenden?",
+     "restart": "{session} neu starten?",
+     "delete": "{session} löschen?",
+     "clearBody": "Claude beginnt eine neue Unterhaltung und vergisst diese; die alte bleibt auf dem Computer gespeichert, lässt sich aber von hier aus nicht fortsetzen.",
+     "killBody": "Die Sitzung wird gestoppt und aus der Liste entfernt. Was sie gerade macht, bleibt halb fertig.",
+     "restartBody": "Die Sitzung stoppt und startet mit demselben Verlauf neu. Eine laufende Aufgabe bleibt halb fertig.",
+     "deleteBody": "Die Sitzung verschwindet aus deiner Liste. Die gespeicherte Unterhaltung bleibt auf der Festplatte.",
+     "full": "{session} in den Vollzugriff-Modus schalten?",
+     "fullBody": "Alles läuft ohne jede Prüfung. Die Sitzung startet neu, die Unterhaltung bleibt erhalten.",
+     "leaveFull": {
+      "ask": "{session} in den Fragen-Modus schalten?",
+      "auto": "{session} in den Auto-Modus schalten?"
+     },
+     "leaveFullBody": "Die Sitzung startet neu, die Unterhaltung bleibt erhalten."
+    },
+    "detail": {
+     "settings": "Einstellungen",
+     "info": "Infos",
+     "readonly": "Nur wer dieser Sitzung Nachrichten senden darf, kann das ändern."
+    },
+    "activity": {
+     "recent": "Letzte Aktivität",
+     "running": "{tool} (läuft, {clock})"
+    },
+    "model": {
+     "sheet": "Modell für {session}",
+     "warnBody": "Wenn du das Modell wechselst, liest Claude dieses ganze Gespräch ohne den Prompt-Cache neu.",
+     "warnCheaper": "Günstiger: Schick zuerst /compact und wechsle dann das Modell.",
+     "now": "Das Modell ist jetzt {model}."
+    },
+    "warn": {
+     "title": "Das kostet viele Tokens",
+     "body": "Wenn du das Modell eines laufenden Gesprächs wechselst, liest Claude das ganze Gespräch ohne den Prompt-Cache neu, einmal pro Sitzung. Das kostet viele Tokens und viel vom Kontingent deines Plans.",
+     "cheaper": "Günstiger: Schick in jeder Sitzung zuerst /compact und wechsle dann ihr Modell auf der Seite dieser Sitzung.",
+     "go3": "3 Sitzungen wechseln"
+    },
+    "effort": {
+     "title": "Denkaufwand",
+     "default": "Standard",
+     "faster": "Schneller",
+     "smarter": "Klüger",
+     "switching": "wird geändert…",
+     "now": "✅ {session} läuft jetzt mit Denkaufwand {level}."
+    },
+    "ns": {
+     "title": "Neue Sitzungen",
+     "intro": "Womit eine neue Sitzung in diesem Chat startet.",
+     "defaultModel": "Standardmodell",
+     "offerModel3": "Gespeichert. Auch die 3 laufenden Sitzungen zu {value} wechseln?",
+     "offerEffort3": "Gespeichert. Auch die 3 laufenden Sitzungen auf Denkaufwand {value} ändern?",
+     "only": "Nur neue Sitzungen",
+     "also": "Laufende Sitzungen auch wechseln",
+     "applying": "Die laufenden Sitzungen werden gewechselt…",
+     "report": "Laufende Sitzungen",
+     "switched": "jetzt {now}",
+     "already": "war schon so",
+     "effortNext": "Jede Sitzung nutzt den neuen Denkaufwand ab ihrer nächsten Nachricht."
+    },
+    "usage": {
+     "title": "Nutzung",
+     "plan": "Planlimits",
+     "five": "5-Stunden-Fenster: 47% verbraucht",
+     "week": "Diese Woche (alle Modelle): 91% verbraucht",
+     "fiveReset": "Wird in 2 Std. 10 Min. zurückgesetzt, um 23:13",
+     "weekReset": "Wird in 2 T. 5 Std. zurückgesetzt",
+     "fresh": "Stand 21:03 (gerade eben), direkt bei Claude Code abgefragt.",
+     "tokens": "Tokens",
+     "chartNote": "Die Balken zählen nur Eingabe- und Ausgabe-Tokens, weil Cache-Lesen und -Schreiben viel größer sind.",
+     "week7": [
+      "48.2k",
+      "71.5k",
+      "23.9k",
+      "96.1k",
+      "64.0k",
+      "38.7k",
+      "82.4k"
+     ],
+     "today": "Heute",
+     "last7": "Letzte 7 Tage",
+     "cols": [
+      "Rein",
+      "Raus",
+      "Cache gelesen",
+      "Cache geschrieben"
+     ],
+     "totals": {
+      "today": [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      "week": [
+       "168k",
+       "257k",
+       "27M",
+       "1.9M"
+      ]
+     },
+     "adminsOnly": "Nur der Besitzer und die Admins dieses Chats können die Nutzung sehen.",
+     "near": "⚠️ Wochenlimit fast erreicht: 91% verbraucht"
+    },
+    "artifacts": {
+     "share": "Teilen",
+     "shared2": "Mit 2 Personen geteilt",
+     "shared1": "Mit 1 Person geteilt",
+     "onlyYou": "Nur du kannst es sehen",
+     "outside": "Öffnet sich auf claude.ai",
+     "openSite": "Auf claude.ai öffnen",
+     "giveAccess": "Zugriff geben…",
+     "delete": "Löschen",
+     "deleteTitle": "„{title}“ löschen?",
+     "deleteBody": "Es wird auch auf claude.ai gelöscht, mit allen Versionen und Dateien, und sein Link funktioniert für niemanden mehr. Das lässt sich nicht rückgängig machen.",
+     "checking": "Claude Code wird gefragt…",
+     "deleting": "Wird gelöscht…",
+     "deleted": "„{title}“ gelöscht.",
+     "loading": "Einen Moment, das Artefakt wird geladen.",
+     "accessTitle": "Wer kann es sehen?",
+     "accessSub": "Schalte jemanden ein, dann sieht die Person es im Tab Artefakte ihrer Mini App. Änderungen gelten sofort."
+    }
    },
    "new": {
     "title": "Neue Sitzung",
@@ -4266,6 +5386,166 @@
     "sent": "보고서를 보냈어요",
     "thanks": "고마워요. GitHub 이슈를 열면 이 참조 번호를 함께 적어 주세요:"
    },
+   "more": {
+    "tabs": {
+     "artifacts": "아티팩트",
+     "usage": "사용량"
+    },
+    "state": {
+     "background": "백그라운드에 있음",
+     "tasks2": "에이전트 2개 기다리는 중"
+    },
+    "line": {
+     "background": "Claude Code 백그라운드에 있음",
+     "tasks2": "에이전트 2개 기다리는 중",
+     "needsQuestion": "답변 대기 중 (질문)"
+    },
+    "pulse": {
+     "background1": "백그라운드 1개"
+    },
+    "kind": {
+     "permission": "권한",
+     "question": "질문"
+    },
+    "wantsTool": "Claude가 도구를 쓰려고 해요.",
+    "action": {
+     "clear": "대화 지우기",
+     "clearqueue": "대기열 비우기",
+     "bringback": "다시 가져오기"
+    },
+    "done": {
+     "clear": "Claude가 새 대화를 시작하고 있어요.",
+     "bringback": "Claude Code 백그라운드에서 돌아왔어요.",
+     "clearqueue": "비웠어요.",
+     "rename": "이름을 바꿨어요.",
+     "modeSent": "모드 전환 요청을 보냈어요. Claude Code가 다음 단계에서 확인해요.",
+     "perms": "전환했어요."
+    },
+    "cancel": "취소",
+    "close": "닫기",
+    "confirm": {
+     "clear": "{session} 세션의 대화를 지울까요?",
+     "kill": "{session} 세션을 종료할까요?",
+     "restart": "{session} 세션을 재시작할까요?",
+     "delete": "{session} 세션을 삭제할까요?",
+     "clearBody": "Claude가 새 대화를 시작하고 이 대화는 잊어요. 이전 대화는 컴퓨터에 저장된 채로 남지만, 여기서 다시 이어갈 수는 없어요.",
+     "killBody": "세션을 멈추고 목록에서 지워요. 진행 중인 작업은 모두 중단돼요.",
+     "restartBody": "세션이 멈췄다가 같은 기록으로 다시 실행돼요. 진행 중인 작업은 중단돼요.",
+     "deleteBody": "세션을 목록에서 지워요. 저장된 대화는 디스크에 남아요.",
+     "full": "{session} 세션을 전체 권한 모드로 바꿀까요?",
+     "fullBody": "모든 작업이 아무 확인 없이 실행돼요. 세션은 재시작되고 대화는 유지돼요.",
+     "leaveFull": {
+      "ask": "{session} 세션을 확인 모드로 바꿀까요?",
+      "auto": "{session} 세션을 자동 모드로 바꿀까요?"
+     },
+     "leaveFullBody": "세션이 재시작되고 대화는 유지돼요."
+    },
+    "detail": {
+     "settings": "설정",
+     "info": "정보",
+     "readonly": "이 세션에 메시지를 보낼 수 있는 사람만 이 설정을 바꿀 수 있어요."
+    },
+    "activity": {
+     "recent": "최근 활동",
+     "running": "{tool} (실행 중, {clock})"
+    },
+    "model": {
+     "sheet": "{session}의 모델",
+     "warnBody": "모델을 바꾸면 Claude가 요청 캐시 없이 이 대화 전체를 다시 읽어요.",
+     "warnCheaper": "더 저렴한 방법: 먼저 /compact를 보낸 다음 모델을 바꾸세요.",
+     "now": "이제 모델은 {model}이에요."
+    },
+    "warn": {
+     "title": "토큰이 많이 들어요",
+     "body": "실행 중인 대화의 모델을 바꾸면 Claude가 요청 캐시 없이 대화 전체를 세션마다 한 번씩 다시 읽어요. 토큰과 플랜 사용량이 많이 들어요.",
+     "cheaper": "더 저렴한 방법: 각 세션에서 먼저 /compact를 보낸 다음, 그 세션 페이지에서 모델을 바꾸세요.",
+     "go3": "세션 3개 바꾸기"
+    },
+    "effort": {
+     "title": "사고 수준",
+     "default": "기본값",
+     "faster": "빠르게",
+     "smarter": "똑똑하게",
+     "switching": "바꾸는 중…",
+     "now": "✅ {session}의 사고 수준은 이제 {level}이에요."
+    },
+    "ns": {
+     "title": "새 세션",
+     "intro": "이 채팅에서 새 세션이 시작할 때 쓰는 설정이에요.",
+     "defaultModel": "기본 모델",
+     "offerModel3": "저장했어요. 실행 중인 세션 3개도 {value}(으)로 바꿀까요?",
+     "offerEffort3": "저장했어요. 실행 중인 세션 3개도 사고 수준 {value}(으)로 바꿀까요?",
+     "only": "새 세션만",
+     "also": "실행 중인 세션도 바꾸기",
+     "applying": "실행 중인 세션을 바꾸는 중…",
+     "report": "실행 중인 세션",
+     "switched": "이제 {now}",
+     "already": "이미 그랬어요",
+     "effortNext": "각 세션은 다음 메시지부터 새 사고 수준을 써요."
+    },
+    "usage": {
+     "title": "사용량",
+     "plan": "요금제 한도",
+     "five": "5시간 한도: 47% 사용",
+     "week": "이번 주 (모든 모델): 91% 사용",
+     "fiveReset": "2시간 10분 후 초기화 (23:13)",
+     "weekReset": "2일 5시간 후 초기화",
+     "fresh": "21:03 기준 (방금), Claude Code로 직접 확인했어요.",
+     "tokens": "토큰",
+     "chartNote": "막대는 입력 토큰과 출력 토큰만 세요. 캐시 읽기와 쓰기는 훨씬 커서 빼 두었어요.",
+     "week7": [
+      "48.2k",
+      "71.5k",
+      "23.9k",
+      "96.1k",
+      "64.0k",
+      "38.7k",
+      "82.4k"
+     ],
+     "today": "오늘",
+     "last7": "최근 7일",
+     "cols": [
+      "입력",
+      "출력",
+      "캐시 읽기",
+      "캐시 쓰기"
+     ],
+     "totals": {
+      "today": [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      "week": [
+       "168k",
+       "257k",
+       "27M",
+       "1.9M"
+      ]
+     },
+     "adminsOnly": "이 채팅의 소유자와 관리자만 사용량을 볼 수 있어요.",
+     "near": "⚠️ 주간 한도에 거의 도달: 91% 사용"
+    },
+    "artifacts": {
+     "share": "공유",
+     "shared2": "2명에게 공유됨",
+     "shared1": "1명에게 공유됨",
+     "onlyYou": "나만 볼 수 있어요",
+     "outside": "claude.ai에서 열려요",
+     "openSite": "claude.ai에서 열기",
+     "giveAccess": "접근 권한 주기…",
+     "delete": "삭제",
+     "deleteTitle": "‘{title}’을(를) 삭제할까요?",
+     "deleteBody": "claude.ai에서도 모든 버전과 파일이 함께 삭제되고, 링크도 누구에게나 더 이상 열리지 않아요. 되돌릴 수 없어요.",
+     "checking": "Claude Code에 묻는 중…",
+     "deleting": "삭제하는 중…",
+     "deleted": "‘{title}’을(를) 삭제했어요.",
+     "loading": "잠시만 기다려 주세요. 아티팩트를 불러오는 중이에요.",
+     "accessTitle": "누가 볼 수 있나요?",
+     "accessSub": "켜면 그 사람의 Mini App 아티팩트 탭에 보여요. 바꾸면 바로 적용돼요."
+    }
+   },
    "new": {
     "title": "새 세션",
     "sub": "이름을 정하고 폴더를 고르면 Claude가 거기서 작업을 시작해요.",
@@ -4804,6 +6084,166 @@
     "sending": "‏يجري الإرسال...‏",
     "sent": "‏تم إرسال التقرير‏",
     "thanks": "‏شكرًا. إذا فتحت issue على GitHub، يمكنك ذكر رقم المرجع هذا:‏"
+   },
+   "more": {
+    "tabs": {
+     "artifacts": "‏صفحات Claude‏",
+     "usage": "‏الاستخدام‏"
+    },
+    "state": {
+     "background": "‏في الخلفية‏",
+     "tasks2": "‏بانتظار وكيلين‏"
+    },
+    "line": {
+     "background": "‏في خلفية Claude Code‏",
+     "tasks2": "‏بانتظار وكيلين‏",
+     "needsQuestion": "‏بانتظارك (⁨‏سؤال‏⁩)‏"
+    },
+    "pulse": {
+     "background1": "‏في الخلفية: ١‏"
+    },
+    "kind": {
+     "permission": "‏إذن‏",
+     "question": "‏سؤال‏"
+    },
+    "wantsTool": "‏Claude يريد استخدام أداة.‏",
+    "action": {
+     "clear": "‏مسح المحادثة‏",
+     "clearqueue": "‏مسح قائمة الانتظار‏",
+     "bringback": "‏إعادتها‏"
+    },
+    "done": {
+     "clear": "‏يبدأ Claude محادثة جديدة.‏",
+     "bringback": "‏عادت من خلفية Claude Code.‏",
+     "clearqueue": "‏تم المسح.‏",
+     "rename": "‏تمت إعادة التسمية.‏",
+     "modeSent": "‏أُرسل طلب تغيير الوضع. يؤكده Claude Code في خطوته التالية.‏",
+     "perms": "‏تم التبديل.‏"
+    },
+    "cancel": "‏إلغاء‏",
+    "close": "‏إغلاق‏",
+    "confirm": {
+     "clear": "‏مسح المحادثة في ⁨{session}⁩؟‏",
+     "kill": "‏إنهاء ⁨{session}⁩؟‏",
+     "restart": "‏إعادة تشغيل ⁨{session}⁩؟‏",
+     "delete": "‏حذف ⁨{session}⁩؟‏",
+     "clearBody": "‏سيبدأ Claude محادثة جديدة وينسى هذه المحادثة، وتبقى المحادثة القديمة محفوظة على الكمبيوتر لكن لا يمكن استئنافها من هنا.‏",
+     "killBody": "‏تتوقف الجلسة وتُحذف من القائمة. يتوقف أي عمل كانت تقوم به.‏",
+     "restartBody": "‏تتوقف الجلسة ثم تعمل من جديد بالسجل نفسه. تتوقف أي مهمة جارية.‏",
+     "deleteBody": "‏تُحذف الجلسة من قائمتك. تبقى محادثتها المحفوظة على القرص.‏",
+     "full": "‏تبديل ⁨{session}⁩ إلى وضع الوصول الكامل؟‏",
+     "fullBody": "‏يعمل كل شيء دون أي فحص. ستُعاد تشغيل الجلسة وتبقى المحادثة كما هي.‏",
+     "leaveFull": {
+      "ask": "‏تبديل ⁨{session}⁩ إلى وضع «اسأل»؟‏",
+      "auto": "‏تبديل ⁨{session}⁩ إلى الوضع التلقائي؟‏"
+     },
+     "leaveFullBody": "‏ستُعاد تشغيل الجلسة وتبقى المحادثة كما هي.‏"
+    },
+    "detail": {
+     "settings": "‏الإعدادات‏",
+     "info": "‏معلومات‏",
+     "readonly": "‏لا يغيّر هذه الإعدادات إلا من يمكنه إرسال رسالة إلى هذه الجلسة.‏"
+    },
+    "activity": {
+     "recent": "‏النشاط الأخير‏",
+     "running": "‏⁨{tool}⁩ (قيد التشغيل، ⁨{clock}⁩)‏"
+    },
+    "model": {
+     "sheet": "‏نموذج ⁨{session}⁩‏",
+     "warnBody": "‏تبديل النموذج يجعل Claude يعيد قراءة هذه المحادثة كلها دون ذاكرة التخزين المؤقت للطلبات.‏",
+     "warnCheaper": "‏الطريقة الأوفر: أرسل /compact أولًا، ثم بدّل النموذج.‏",
+     "now": "‏النموذج الآن ⁨{model}⁩.‏"
+    },
+    "warn": {
+     "title": "‏هذا يستهلك الكثير من التوكنات‏",
+     "body": "‏تبديل نموذج محادثة عاملة يجعل Claude يعيد قراءة المحادثة كلها دون ذاكرة التخزين المؤقت للطلبات، مرة لكل جلسة. هذا يكلّف الكثير من التوكنات ومن حصة الخطة.‏",
+     "cheaper": "‏الطريقة الأوفر: أرسل /compact أولًا في كل جلسة، ثم بدّل نموذجها من صفحة تلك الجلسة.‏",
+     "go3": "‏تبديل ٣ جلسات‏"
+    },
+    "effort": {
+     "title": "‏مستوى التفكير‏",
+     "default": "‏الافتراضي‏",
+     "faster": "‏أسرع‏",
+     "smarter": "‏أذكى‏",
+     "switching": "‏يجري التغيير…‏",
+     "now": "‏✅ ⁨{session}⁩ الآن على مستوى التفكير ⁨{level}⁩.‏"
+    },
+    "ns": {
+     "title": "‏الجلسات الجديدة‏",
+     "intro": "‏ما تبدأ به أي جلسة جديدة في هذه الدردشة.‏",
+     "defaultModel": "‏النموذج الافتراضي‏",
+     "offerModel3": "‏تم الحفظ. هل تُبدَّل ٣ جلسات عاملة إلى ⁨{value}⁩ أيضًا؟‏",
+     "offerEffort3": "‏تم الحفظ. هل تُغيَّر ٣ جلسات عاملة إلى مستوى التفكير ⁨{value}⁩ أيضًا؟‏",
+     "only": "‏الجلسات الجديدة فقط‏",
+     "also": "‏تبديل الجلسات العاملة أيضًا‏",
+     "applying": "‏يجري تبديل الجلسات العاملة…‏",
+     "report": "‏الجلسات العاملة‏",
+     "switched": "‏الآن ⁨{now}⁩‏",
+     "already": "‏كانت عليه بالفعل‏",
+     "effortNext": "‏كل جلسة تستخدم مستوى التفكير الجديد من رسالتها التالية.‏"
+    },
+    "usage": {
+     "title": "‏الاستخدام‏",
+     "plan": "‏حدود الاشتراك‏",
+     "five": "‏نافذة الـ ٥ ساعات: استُخدم ⁨٤٧٪؜⁩‏",
+     "week": "‏هذا الأسبوع (كل النماذج): استُخدم ⁨٩١٪؜⁩‏",
+     "fiveReset": "‏يُعاد الضبط بعد ٢ س ١٠ د، الساعة ⁨٢٣:١٣⁩‏",
+     "weekReset": "‏يُعاد الضبط بعد ٢ ي ٥ س‏",
+     "fresh": "‏حتى الساعة ⁨٢١:٠٣⁩ (الآن)، حسب تحقق Claude Code.‏",
+     "tokens": "‏الـ tokens‏",
+     "chartNote": "‏تحسب الأعمدة tokens الإدخال والإخراج فقط، لأن القراءة من الكاش والكتابة فيه أكبر بكثير.‏",
+     "week7": [
+      "٤٨٫٢k",
+      "٧١٫٥k",
+      "٢٣٫٩k",
+      "٩٦٫١k",
+      "٦٤٫٠k",
+      "٣٨٫٧k",
+      "٨٢٫٤k"
+     ],
+     "today": "‏اليوم‏",
+     "last7": "‏آخر ٧ أيام‏",
+     "cols": [
+      "‏إدخال‏",
+      "‏إخراج‏",
+      "‏قراءة الكاش‏",
+      "‏كتابة الكاش‏"
+     ],
+     "totals": {
+      "today": [
+       "٣١٫٢k",
+       "٥١٫٢k",
+       "٤٫١M",
+       "٣١٢k"
+      ],
+      "week": [
+       "١٦٨k",
+       "٢٥٧k",
+       "٢٧M",
+       "١٫٩M"
+      ]
+     },
+     "adminsOnly": "‏لا يرى الاستخدام إلا مالك هذه الدردشة ومشرفوها.‏",
+     "near": "‏⚠️ الحد الأسبوعي على وشك النفاد: استُخدم ⁨٩١٪؜⁩‏"
+    },
+    "artifacts": {
+     "share": "‏مشاركة‏",
+     "shared2": "‏مشاركة مع ٢ شخصين‏",
+     "shared1": "‏مشاركة مع ١ شخص‏",
+     "onlyYou": "‏أنت فقط من يمكنه رؤيتها‏",
+     "outside": "‏يُفتح في claude.ai‏",
+     "openSite": "‏فتح في claude.ai‏",
+     "giveAccess": "‏منح الوصول إلى…‏",
+     "delete": "‏حذف‏",
+     "deleteTitle": "‏هل تريد حذف «⁨{title}⁩»؟‏",
+     "deleteBody": "‏ستُحذف من claude.ai أيضًا مع كل نسخها وملفاتها، ولن يعمل رابطها مع أحد بعد الآن. لا يمكن التراجع عن ذلك.‏",
+     "checking": "‏نسأل Claude Code الآن…‏",
+     "deleting": "‏جارٍ الحذف…‏",
+     "deleted": "‏حُذفت «⁨{title}⁩».‏",
+     "loading": "‏لحظة من فضلك، نحمّل الصفحة الآن.‏",
+     "accessTitle": "‏من يمكنه رؤيتها؟‏",
+     "accessSub": "‏فعّل شخصًا وسيراها في تبويب صفحات Claude في Mini App الخاص به. تُطبَّق التغييرات فورًا.‏"
+    }
    },
    "new": {
     "title": "‏جلسة جديدة‏",
@@ -5344,6 +6784,166 @@
     "sent": "Laporan terkirim",
     "thanks": "Terima kasih. Kalau kamu membuat issue di GitHub, sebutkan kode referensi ini:"
    },
+   "more": {
+    "tabs": {
+     "artifacts": "Artifact",
+     "usage": "Pemakaian"
+    },
+    "state": {
+     "background": "di latar belakang",
+     "tasks2": "menunggu 2 agen"
+    },
+    "line": {
+     "background": "Di latar belakang Claude Code",
+     "tasks2": "Menunggu 2 agen",
+     "needsQuestion": "Menunggu jawabanmu (pertanyaan)"
+    },
+    "pulse": {
+     "background1": "1 di latar belakang"
+    },
+    "kind": {
+     "permission": "Izin",
+     "question": "Pertanyaan"
+    },
+    "wantsTool": "Claude ingin memakai alat.",
+    "action": {
+     "clear": "Hapus percakapan",
+     "clearqueue": "Kosongkan antrean",
+     "bringback": "Kembalikan"
+    },
+    "done": {
+     "clear": "Claude sedang memulai percakapan baru.",
+     "bringback": "Sudah kembali dari latar belakang Claude Code.",
+     "clearqueue": "Dikosongkan.",
+     "rename": "Nama diganti.",
+     "modeSent": "Permintaan ganti mode sudah dikirim. Claude Code mengonfirmasinya di langkah berikutnya.",
+     "perms": "Sudah diganti."
+    },
+    "cancel": "Batal",
+    "close": "Tutup",
+    "confirm": {
+     "clear": "Hapus percakapan di {session}?",
+     "kill": "Akhiri {session}?",
+     "restart": "Mulai ulang {session}?",
+     "delete": "Hapus {session}?",
+     "clearBody": "Claude memulai percakapan baru dan melupakan yang ini; percakapan lama tetap tersimpan di komputer, tapi tidak bisa dilanjutkan dari sini.",
+     "killBody": "Sesi dihentikan dan dihapus dari daftar. Apa pun yang sedang berjalan akan terputus.",
+     "restartBody": "Sesi berhenti lalu jalan lagi dengan riwayat yang sama. Tugas yang sedang berjalan akan terputus.",
+     "deleteBody": "Sesi dihapus dari daftarmu. Percakapan tersimpannya tetap ada di disk.",
+     "full": "Alihkan {session} ke Mode Akses penuh?",
+     "fullBody": "Semuanya berjalan tanpa pemeriksaan apa pun. Sesi dimulai ulang; percakapan tetap ada.",
+     "leaveFull": {
+      "ask": "Alihkan {session} ke Mode Tanya?",
+      "auto": "Alihkan {session} ke Mode Auto?"
+     },
+     "leaveFullBody": "Sesi dimulai ulang; percakapan tetap ada."
+    },
+    "detail": {
+     "settings": "Pengaturan",
+     "info": "Info",
+     "readonly": "Hanya orang yang bisa mengirim pesan ke sesi ini yang bisa mengubahnya."
+    },
+    "activity": {
+     "recent": "Aktivitas terbaru",
+     "running": "{tool} (berjalan {clock})"
+    },
+    "model": {
+     "sheet": "Model untuk {session}",
+     "warnBody": "Mengganti model membuat Claude membaca ulang seluruh percakapan ini tanpa cache prompt.",
+     "warnCheaper": "Cara yang lebih hemat: kirim /compact dulu, lalu ganti model-nya.",
+     "now": "Model sekarang {model}."
+    },
+    "warn": {
+     "title": "Ini menghabiskan banyak token",
+     "body": "Mengganti model percakapan yang sedang berjalan membuat Claude membaca ulang seluruh percakapan tanpa cache prompt, sekali untuk setiap sesi. Itu menghabiskan banyak token dan kuota paketmu.",
+     "cheaper": "Cara yang lebih hemat: di setiap sesi kirim /compact dulu, lalu ganti model-nya di halaman sesi itu.",
+     "go3": "Ganti 3 sesi"
+    },
+    "effort": {
+     "title": "Effort",
+     "default": "Bawaan",
+     "faster": "Lebih cepat",
+     "smarter": "Lebih pintar",
+     "switching": "mengganti…",
+     "now": "✅ {session} sekarang memakai effort {level}."
+    },
+    "ns": {
+     "title": "Sesi baru",
+     "intro": "Pengaturan awal sesi baru di chat ini.",
+     "defaultModel": "Model bawaan",
+     "offerModel3": "Tersimpan. Ganti juga 3 sesi yang berjalan ke {value}?",
+     "offerEffort3": "Tersimpan. Ganti juga 3 sesi yang berjalan ke effort {value}?",
+     "only": "Hanya sesi baru",
+     "also": "Ganti juga sesi yang berjalan",
+     "applying": "Mengganti sesi yang berjalan…",
+     "report": "Sesi yang berjalan",
+     "switched": "sekarang {now}",
+     "already": "sudah begitu",
+     "effortNext": "Setiap sesi memakai effort baru mulai pesan berikutnya."
+    },
+    "usage": {
+     "title": "Pemakaian",
+     "plan": "Batas paket",
+     "five": "Jendela 5 jam: 47% terpakai",
+     "week": "Minggu ini (semua model): 91% terpakai",
+     "fiveReset": "Direset dalam 2 jam 10 menit, pukul 23:13",
+     "weekReset": "Direset dalam 2 hari 5 jam",
+     "fresh": "Per pukul 21:03 (baru saja), dicek langsung lewat Claude Code.",
+     "tokens": "Token",
+     "chartNote": "Batang hanya menghitung token masuk dan keluar, karena baca dan tulis cache jauh lebih besar.",
+     "week7": [
+      "48.2k",
+      "71.5k",
+      "23.9k",
+      "96.1k",
+      "64.0k",
+      "38.7k",
+      "82.4k"
+     ],
+     "today": "Hari ini",
+     "last7": "7 hari terakhir",
+     "cols": [
+      "Masuk",
+      "Keluar",
+      "Cache dibaca",
+      "Cache ditulis"
+     ],
+     "totals": {
+      "today": [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      "week": [
+       "168k",
+       "257k",
+       "27M",
+       "1.9M"
+      ]
+     },
+     "adminsOnly": "Hanya pemilik dan admin chat ini yang bisa melihat pemakaian.",
+     "near": "⚠️ Batas mingguan hampir habis: 91% terpakai"
+    },
+    "artifacts": {
+     "share": "Bagikan",
+     "shared2": "Dibagikan ke 2 orang",
+     "shared1": "Dibagikan ke 1 orang",
+     "onlyYou": "Hanya kamu yang bisa melihatnya",
+     "outside": "Dibuka di claude.ai",
+     "openSite": "Buka di claude.ai",
+     "giveAccess": "Beri akses ke…",
+     "delete": "Hapus",
+     "deleteTitle": "Hapus “{title}”?",
+     "deleteBody": "Artifact ini juga dihapus di claude.ai, beserta semua versi dan filenya, dan tautannya tidak lagi berfungsi untuk siapa pun. Ini tidak bisa dibatalkan.",
+     "checking": "Menanyakan ke Claude Code…",
+     "deleting": "Menghapus…",
+     "deleted": "“{title}” sudah dihapus.",
+     "loading": "Tunggu sebentar, artifact sedang dimuat.",
+     "accessTitle": "Siapa yang bisa melihatnya?",
+     "accessSub": "Nyalakan seseorang, dan dia akan melihatnya di tab Artifact di Mini App-nya. Perubahan langsung berlaku."
+    }
+   },
    "new": {
     "title": "Sesi baru",
     "sub": "Beri nama, pilih folder, lalu Claude mulai bekerja di sana.",
@@ -5882,6 +7482,166 @@
     "sending": "Надсилаю...",
     "sent": "Звіт надіслано",
     "thanks": "Дякую. Якщо відкриєш issue на GitHub, вкажи цей номер:"
+   },
+   "more": {
+    "tabs": {
+     "artifacts": "Артефакти",
+     "usage": "Використання"
+    },
+    "state": {
+     "background": "у фоновому режимі",
+     "tasks2": "чекає на 2 агентів"
+    },
+    "line": {
+     "background": "У фоновому режимі Claude Code",
+     "tasks2": "Чекає на 2 агентів",
+     "needsQuestion": "Чекає на тебе (питання)"
+    },
+    "pulse": {
+     "background1": "1 у фоновому режимі"
+    },
+    "kind": {
+     "permission": "Дозвіл",
+     "question": "Питання"
+    },
+    "wantsTool": "Claude хоче використати інструмент.",
+    "action": {
+     "clear": "Очистити розмову",
+     "clearqueue": "Очистити чергу",
+     "bringback": "Повернути"
+    },
+    "done": {
+     "clear": "Claude починає нову розмову.",
+     "bringback": "Повернулася з фонового режиму Claude Code.",
+     "clearqueue": "Чергу очищено.",
+     "rename": "Перейменовано.",
+     "modeSent": "Перемикання надіслано. Claude Code підтвердить його наступним кроком.",
+     "perms": "Перемкнено."
+    },
+    "cancel": "Скасувати",
+    "close": "Закрити",
+    "confirm": {
+     "clear": "Очистити розмову в {session}?",
+     "kill": "Завершити {session}?",
+     "restart": "Перезапустити {session}?",
+     "delete": "Видалити {session}?",
+     "clearBody": "Claude почне нову розмову й забуде цю; стара залишиться збереженою на комп'ютері, але продовжити її звідси не можна.",
+     "killBody": "Сесія зупиниться й зникне зі списку. Усе, що вона робила, лишиться незавершеним.",
+     "restartBody": "Сесія зупиниться й запуститься знову з тією самою історією. Поточне завдання лишиться незавершеним.",
+     "deleteBody": "Сесія зникне з твого списку. Збережена розмова залишиться на диску.",
+     "full": "Перемкнути {session} у режим «Повний доступ»?",
+     "fullBody": "Усе виконується без жодних перевірок. Сесія перезапуститься, розмова збережеться.",
+     "leaveFull": {
+      "ask": "Перемкнути {session} у режим «Питати»?",
+      "auto": "Перемкнути {session} у режим Авто?"
+     },
+     "leaveFullBody": "Сесія перезапуститься, розмова збережеться."
+    },
+    "detail": {
+     "settings": "Налаштування",
+     "info": "Інформація",
+     "readonly": "Змінювати їх може лише той, хто може надсилати цій сесії повідомлення."
+    },
+    "activity": {
+     "recent": "Нещодавня активність",
+     "running": "{tool} (працює, {clock})"
+    },
+    "model": {
+     "sheet": "Модель для {session}",
+     "warnBody": "Зміна моделі змушує Claude перечитати всю цю розмову без кешу запитів.",
+     "warnCheaper": "Дешевше так: спершу надішли /compact, потім зміни модель.",
+     "now": "Тепер модель {model}."
+    },
+    "warn": {
+     "title": "Це витрачає багато токенів",
+     "body": "Зміна моделі відкритої розмови змушує Claude перечитати всю розмову без кешу запитів, по разу на кожну сесію. Це коштує багато токенів і помітну частину ліміту твого плану.",
+     "cheaper": "Дешевше так: у кожній сесії спершу надішли /compact, потім зміни її модель на сторінці цієї сесії.",
+     "go3": "Перемкнути 3 сесії"
+    },
+    "effort": {
+     "title": "Рівень зусиль",
+     "default": "За замовчуванням",
+     "faster": "Швидше",
+     "smarter": "Розумніше",
+     "switching": "змінюю…",
+     "now": "✅ {session} тепер на рівні зусиль {level}."
+    },
+    "ns": {
+     "title": "Нові сесії",
+     "intro": "З чим стартує нова сесія в цьому чаті.",
+     "defaultModel": "Модель за замовчуванням",
+     "offerModel3": "Збережено. Перемкнути й 3 відкриті сесії на {value}?",
+     "offerEffort3": "Збережено. Змінити й 3 відкриті сесії на рівень зусиль {value}?",
+     "only": "Лише нові сесії",
+     "also": "Перемкнути й відкриті сесії",
+     "applying": "Перемикаю відкриті сесії…",
+     "report": "Відкриті сесії",
+     "switched": "тепер {now}",
+     "already": "уже так",
+     "effortNext": "Кожна сесія використовує новий рівень зусиль із наступного повідомлення."
+    },
+    "usage": {
+     "title": "Використання",
+     "plan": "Ліміти плану",
+     "five": "Вікно 5 годин: використано 47%",
+     "week": "Цей тиждень (усі моделі): використано 91%",
+     "fiveReset": "Скидання через 2 год 10 хв, о 23:13",
+     "weekReset": "Скидання через 2 д 5 год",
+     "fresh": "Дані на 21:03 (щойно), перевірено через Claude Code.",
+     "tokens": "Токени",
+     "chartNote": "Стовпчики рахують лише вхідні й вихідні токени, бо читання з кешу й запис у кеш набагато більші.",
+     "week7": [
+      "48.2k",
+      "71.5k",
+      "23.9k",
+      "96.1k",
+      "64.0k",
+      "38.7k",
+      "82.4k"
+     ],
+     "today": "Сьогодні",
+     "last7": "За 7 днів",
+     "cols": [
+      "Вхід",
+      "Вихід",
+      "З кешу",
+      "У кеш"
+     ],
+     "totals": {
+      "today": [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      "week": [
+       "168k",
+       "257k",
+       "27M",
+       "1.9M"
+      ]
+     },
+     "adminsOnly": "Використання можуть переглядати лише власник і адміни цього чату.",
+     "near": "⚠️ Тижневий ліміт майже вичерпано: використано 91%"
+    },
+    "artifacts": {
+     "share": "Поділитися",
+     "shared2": "Доступ у 2 людей",
+     "shared1": "Доступ у 1 людини",
+     "onlyYou": "Бачиш лише ти",
+     "outside": "Відкривається на claude.ai",
+     "openSite": "Відкрити на claude.ai",
+     "giveAccess": "Надати доступ…",
+     "delete": "Видалити",
+     "deleteTitle": "Видалити «{title}»?",
+     "deleteBody": "Його буде видалено й на claude.ai, з усіма версіями та файлами, а посилання перестане працювати для всіх. Це не можна скасувати.",
+     "checking": "Питаємо Claude Code…",
+     "deleting": "Видаляємо…",
+     "deleted": "«{title}» видалено.",
+     "loading": "Зачекай трохи, завантажуємо артефакт.",
+     "accessTitle": "Хто може бачити?",
+     "accessSub": "Увімкни людину, і вона побачить це у вкладці «Артефакти» свого Mini App. Зміни діють одразу."
+    }
    },
    "new": {
     "title": "Нова сесія",
@@ -6422,6 +8182,166 @@
     "sent": "Segnalazione inviata",
     "thanks": "Grazie. Se apri una issue su GitHub, cita questo riferimento:"
    },
+   "more": {
+    "tabs": {
+     "artifacts": "Artefatti",
+     "usage": "Utilizzo"
+    },
+    "state": {
+     "background": "in background",
+     "tasks2": "aspetta 2 agenti"
+    },
+    "line": {
+     "background": "Nel background di Claude Code",
+     "tasks2": "Aspetta 2 agenti",
+     "needsQuestion": "Ha bisogno di te (domanda)"
+    },
+    "pulse": {
+     "background1": "1 in background"
+    },
+    "kind": {
+     "permission": "Permesso",
+     "question": "Domanda"
+    },
+    "wantsTool": "Claude vuole usare uno strumento.",
+    "action": {
+     "clear": "Svuota conversazione",
+     "clearqueue": "Svuota la coda",
+     "bringback": "Riportala qui"
+    },
+    "done": {
+     "clear": "Claude sta iniziando una nuova conversazione.",
+     "bringback": "Tornata dal background di Claude Code.",
+     "clearqueue": "Coda svuotata.",
+     "rename": "Nome cambiato.",
+     "modeSent": "Cambio inviato. Claude Code lo conferma al suo prossimo passo.",
+     "perms": "Cambiato."
+    },
+    "cancel": "Annulla",
+    "close": "Chiudi",
+    "confirm": {
+     "clear": "Svuotare la conversazione di {session}?",
+     "kill": "Terminare {session}?",
+     "restart": "Riavviare {session}?",
+     "delete": "Eliminare {session}?",
+     "clearBody": "Claude inizia una nuova conversazione e dimentica questa; la vecchia resta salvata sul computer, ma da qui non si può riprendere.",
+     "killBody": "La sessione si ferma ed esce dall'elenco. Quello che stava facendo resta a metà.",
+     "restartBody": "La sessione si ferma e riparte con la stessa cronologia. Se c'era un'attività in corso, resta a metà.",
+     "deleteBody": "La sessione esce dal tuo elenco. La conversazione salvata resta sul disco.",
+     "full": "Passare {session} alla modalità «Completo»?",
+     "fullBody": "Tutto viene eseguito senza alcun controllo. La sessione si riavvia e la conversazione resta.",
+     "leaveFull": {
+      "ask": "Passare {session} alla modalità «Chiedi»?",
+      "auto": "Passare {session} alla modalità «Automatico»?"
+     },
+     "leaveFullBody": "La sessione si riavvia e la conversazione resta."
+    },
+    "detail": {
+     "settings": "Impostazioni",
+     "info": "Info",
+     "readonly": "Solo chi può inviare messaggi a questa sessione può cambiarle."
+    },
+    "activity": {
+     "recent": "Attività recente",
+     "running": "{tool} (in esecuzione, {clock})"
+    },
+    "model": {
+     "sheet": "Modello di {session}",
+     "warnBody": "Cambiare il modello fa rileggere a Claude tutta questa conversazione senza la cache dei prompt.",
+     "warnCheaper": "Il modo più economico: manda prima /compact, poi cambia il modello.",
+     "now": "Il modello ora è {model}."
+    },
+    "warn": {
+     "title": "Questo consuma molti token",
+     "body": "Cambiare il modello di una conversazione aperta fa rileggere a Claude tutta la conversazione senza la cache dei prompt, una volta per ogni sessione. Costa molti token e una buona parte del tuo piano.",
+     "cheaper": "Il modo più economico: in ogni sessione manda prima /compact, poi cambia il suo modello nella pagina di quella sessione.",
+     "go3": "Cambia 3 sessioni"
+    },
+    "effort": {
+     "title": "Impegno",
+     "default": "Predefinito",
+     "faster": "Più veloce",
+     "smarter": "Più intelligente",
+     "switching": "cambio in corso…",
+     "now": "✅ {session} ora è su impegno {level}."
+    },
+    "ns": {
+     "title": "Nuove sessioni",
+     "intro": "Con cosa parte una nuova sessione in questa chat.",
+     "defaultModel": "Modello predefinito",
+     "offerModel3": "Salvato. Passare anche le 3 sessioni aperte a {value}?",
+     "offerEffort3": "Salvato. Passare anche le 3 sessioni aperte a impegno {value}?",
+     "only": "Solo nuove sessioni",
+     "also": "Cambia anche le sessioni aperte",
+     "applying": "Cambio delle sessioni aperte…",
+     "report": "Sessioni aperte",
+     "switched": "ora {now}",
+     "already": "era già così",
+     "effortNext": "Ogni sessione usa il nuovo impegno dal suo prossimo messaggio."
+    },
+    "usage": {
+     "title": "Utilizzo",
+     "plan": "Limiti del piano",
+     "five": "Finestra di 5 ore: 47% usato",
+     "week": "Questa settimana (tutti i modelli): 91% usato",
+     "fiveReset": "Si azzera tra 2 h 10 min, alle 23:13",
+     "weekReset": "Si azzera tra 2 g 5 h",
+     "fresh": "Dato delle 21:03 (proprio ora), verificato con Claude Code.",
+     "tokens": "Token",
+     "chartNote": "Le barre contano solo i token in entrata e in uscita, perché letture e scritture della cache sono molto più grandi.",
+     "week7": [
+      "48.2k",
+      "71.5k",
+      "23.9k",
+      "96.1k",
+      "64.0k",
+      "38.7k",
+      "82.4k"
+     ],
+     "today": "Oggi",
+     "last7": "Ultimi 7 giorni",
+     "cols": [
+      "Entrata",
+      "Uscita",
+      "Cache letta",
+      "Cache scritta"
+     ],
+     "totals": {
+      "today": [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      "week": [
+       "168k",
+       "257k",
+       "27M",
+       "1.9M"
+      ]
+     },
+     "adminsOnly": "Solo il proprietario e gli admin di questa chat possono vedere l'utilizzo.",
+     "near": "⚠️ Limite settimanale quasi raggiunto: 91% usato"
+    },
+    "artifacts": {
+     "share": "Condividi",
+     "shared2": "Condiviso con 2 persone",
+     "shared1": "Condiviso con 1 persona",
+     "onlyYou": "Solo tu puoi vederlo",
+     "outside": "Si apre su claude.ai",
+     "openSite": "Apri su claude.ai",
+     "giveAccess": "Dai accesso a…",
+     "delete": "Elimina",
+     "deleteTitle": "Eliminare «{title}»?",
+     "deleteBody": "Viene eliminato anche su claude.ai, con tutte le versioni e i file, e il suo link smette di funzionare per tutti. Non si può annullare.",
+     "checking": "Sto chiedendo a Claude Code…",
+     "deleting": "Eliminazione…",
+     "deleted": "«{title}» eliminato.",
+     "loading": "Un attimo, stiamo caricando l'artefatto.",
+     "accessTitle": "Chi può vederlo?",
+     "accessSub": "Attiva qualcuno e lo vedrà nella scheda Artefatti della sua Mini App. Le modifiche valgono subito."
+    }
+   },
    "new": {
     "title": "Nuova sessione",
     "sub": "Dagli un nome, scegli una cartella e Claude parte da lì.",
@@ -6961,6 +8881,166 @@
     "sent": "Rapor gönderildi",
     "thanks": "Teşekkürler. GitHub'da bir issue açarsan bu referansı belirt:"
    },
+   "more": {
+    "tabs": {
+     "artifacts": "Artifact'ler",
+     "usage": "Kullanım"
+    },
+    "state": {
+     "background": "arka planda",
+     "tasks2": "2 ajanı bekliyor"
+    },
+    "line": {
+     "background": "Claude Code arka planında",
+     "tasks2": "2 ajanı bekliyor",
+     "needsQuestion": "Seni bekliyor (soru)"
+    },
+    "pulse": {
+     "background1": "1 arka planda"
+    },
+    "kind": {
+     "permission": "İzin",
+     "question": "Soru"
+    },
+    "wantsTool": "Claude bir araç kullanmak istiyor.",
+    "action": {
+     "clear": "Konuşmayı temizle",
+     "clearqueue": "Kuyruğu temizle",
+     "bringback": "Geri getir"
+    },
+    "done": {
+     "clear": "Claude yeni bir konuşma başlatıyor.",
+     "bringback": "Claude Code arka planından geri döndü.",
+     "clearqueue": "Kuyruk temizlendi.",
+     "rename": "Yeniden adlandırıldı.",
+     "modeSent": "Geçiş gönderildi. Claude Code bir sonraki adımında onaylar.",
+     "perms": "Geçildi."
+    },
+    "cancel": "İptal",
+    "close": "Kapat",
+    "confirm": {
+     "clear": "{session} içindeki konuşma temizlensin mi?",
+     "kill": "{session} sonlandırılsın mı?",
+     "restart": "{session} yeniden başlatılsın mı?",
+     "delete": "{session} silinsin mi?",
+     "clearBody": "Claude yeni bir konuşma başlatır ve bunu unutur; eski konuşma bilgisayarda kayıtlı kalır, ama buradan devam ettirilemez.",
+     "killBody": "Oturum durur ve listeden kaldırılır. Yaptığı iş yarım kalır.",
+     "restartBody": "Oturum durur ve aynı geçmişle yeniden başlar. Süren bir görev yarım kalır.",
+     "deleteBody": "Oturum listenden kaldırılır. Kayıtlı konuşma diskte kalır.",
+     "full": "{session} Tam erişim moduna geçirilsin mi?",
+     "fullBody": "Her şey hiçbir denetim olmadan çalışır. Oturum yeniden başlar, konuşma korunur.",
+     "leaveFull": {
+      "ask": "{session} Sor moduna geçirilsin mi?",
+      "auto": "{session} Otomatik moda geçirilsin mi?"
+     },
+     "leaveFullBody": "Oturum yeniden başlar, konuşma korunur."
+    },
+    "detail": {
+     "settings": "Ayarlar",
+     "info": "Bilgi",
+     "readonly": "Bunları yalnızca bu oturuma mesaj gönderebilen biri değiştirebilir."
+    },
+    "activity": {
+     "recent": "Son etkinlik",
+     "running": "{tool} (çalışıyor, {clock})"
+    },
+    "model": {
+     "sheet": "{session} için model",
+     "warnBody": "Modeli değiştirmek, Claude'un bu konuşmanın tamamını istek önbelleği olmadan baştan okumasına yol açar.",
+     "warnCheaper": "Daha ucuz yol: önce /compact gönder, sonra modeli değiştir.",
+     "now": "Model artık {model}."
+    },
+    "warn": {
+     "title": "Bu çok token harcar",
+     "body": "Açık bir konuşmanın modelini değiştirmek, Claude'un tüm konuşmayı istek önbelleği olmadan, her oturum için bir kez baştan okumasına yol açar. Bu çok token ve planının kullanımından çok şey harcar.",
+     "cheaper": "Daha ucuz yol: her oturumda önce /compact gönder, sonra modelini o oturumun sayfasında değiştir.",
+     "go3": "3 oturumu değiştir"
+    },
+    "effort": {
+     "title": "Efor",
+     "default": "Varsayılan",
+     "faster": "Daha hızlı",
+     "smarter": "Daha akıllı",
+     "switching": "değiştiriliyor…",
+     "now": "✅ {session} artık efor {level} seviyesinde."
+    },
+    "ns": {
+     "title": "Yeni oturumlar",
+     "intro": "Bu sohbette yeni bir oturumun neyle başlayacağı.",
+     "defaultModel": "Varsayılan model",
+     "offerModel3": "Kaydedildi. 3 açık oturum da {value} modeline geçsin mi?",
+     "offerEffort3": "Kaydedildi. 3 açık oturum da efor {value} seviyesine geçsin mi?",
+     "only": "Yalnızca yeni oturumlar",
+     "also": "Açık oturumları da değiştir",
+     "applying": "Açık oturumlar değiştiriliyor…",
+     "report": "Açık oturumlar",
+     "switched": "artık {now}",
+     "already": "zaten böyleydi",
+     "effortNext": "Her oturum yeni eforu bir sonraki mesajından itibaren kullanır."
+    },
+    "usage": {
+     "title": "Kullanım",
+     "plan": "Plan sınırları",
+     "five": "5 saatlik pencere: 47% kullanıldı",
+     "week": "Bu hafta (tüm modeller): 91% kullanıldı",
+     "fiveReset": "2 sa 10 dk sonra sıfırlanır (saat 23:13)",
+     "weekReset": "2 g 5 sa sonra sıfırlanır",
+     "fresh": "Saat 21:03 itibarıyla (az önce), Claude Code ile kontrol edildi.",
+     "tokens": "Token",
+     "chartNote": "Çubuklar yalnızca giriş ve çıkış token'larını sayar, çünkü önbellek okuma ve yazma çok daha büyüktür.",
+     "week7": [
+      "48.2k",
+      "71.5k",
+      "23.9k",
+      "96.1k",
+      "64.0k",
+      "38.7k",
+      "82.4k"
+     ],
+     "today": "Bugün",
+     "last7": "Son 7 gün",
+     "cols": [
+      "Giriş",
+      "Çıkış",
+      "Önbellek okuma",
+      "Önbellek yazma"
+     ],
+     "totals": {
+      "today": [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      "week": [
+       "168k",
+       "257k",
+       "27M",
+       "1.9M"
+      ]
+     },
+     "adminsOnly": "Kullanımı yalnızca bu sohbetin sahibi ve yöneticileri görebilir.",
+     "near": "⚠️ Haftalık sınıra az kaldı: 91% kullanıldı"
+    },
+    "artifacts": {
+     "share": "Paylaş",
+     "shared2": "2 kişiyle paylaşıldı",
+     "shared1": "1 kişiyle paylaşıldı",
+     "onlyYou": "Sadece sen görebilirsin",
+     "outside": "claude.ai'de açılır",
+     "openSite": "claude.ai'de aç",
+     "giveAccess": "Erişim ver…",
+     "delete": "Sil",
+     "deleteTitle": "“{title}” silinsin mi?",
+     "deleteBody": "claude.ai'den de tüm sürümleri ve dosyalarıyla silinir, bağlantısı da artık kimse için çalışmaz. Bu geri alınamaz.",
+     "checking": "Claude Code'a soruluyor…",
+     "deleting": "Siliniyor…",
+     "deleted": "“{title}” silindi.",
+     "loading": "Biraz bekle, artifact yükleniyor.",
+     "accessTitle": "Kimler görebilir?",
+     "accessSub": "Birini açarsan, kendi Mini App'indeki Artifact'ler sekmesinde görür. Değişiklikler hemen uygulanır."
+    }
+   },
    "new": {
     "title": "Yeni oturum",
     "sub": "Bir ad ver, bir klasör seç; Claude orada çalışmaya başlasın.",
@@ -7200,7 +9280,7 @@
     "auto": "‏خودکار (زبان Telegram شما)‏"
    },
    "chatPrefs": "‏تنظیمات چت‏",
-   "prefsIntro": "‏این‌ها روی همهٔ سشن‌های این چت اثر دارند.‏",
+   "prefsIntro": "‏این‌ها روی همه سشن‌های این چت اثر دارند.‏",
    "appearance": "‏ظاهر‏",
    "appearanceIntro": "‏دکمه‌های aipager در این چت چه شکلی باشند.‏",
    "defaultTag": "‏پیش‌فرض‏",
@@ -7339,7 +9419,7 @@
        "value": "normal",
        "label": "‏معمولی‏",
        "lead": "‏معمولی‏",
-       "help": "‏نوشتهٔ فنی معمولی.‏"
+       "help": "‏نوشته فنی معمولی.‏"
       },
       {
        "value": "advanced",
@@ -7353,13 +9433,13 @@
    "looks": [
     {
      "field": "stop",
-     "title": "دکمهٔ توقف‏",
+     "title": "دکمه توقف‏",
      "options": [
       {
        "value": "normal",
        "label": "‏معمولی‏",
        "lead": "‏معمولی‏",
-       "help": "‏همان ظاهر خود Telegram، مثل بقیهٔ دکمه‌ها.‏",
+       "help": "‏همان ظاهر خود Telegram، مثل بقیه دکمه‌ها.‏",
        "swatch": []
       },
       {
@@ -7399,7 +9479,7 @@
        "value": "normal",
        "label": "‏معمولی‏",
        "lead": "‏معمولی‏",
-       "help": "‏همان ظاهر خود Telegram، مثل بقیهٔ دکمه‌ها.‏",
+       "help": "‏همان ظاهر خود Telegram، مثل بقیه دکمه‌ها.‏",
        "swatch": []
       },
       {
@@ -7416,13 +9496,13 @@
     },
     {
      "field": "app",
-     "title": "دکمهٔ App‏",
+     "title": "دکمه App‏",
      "options": [
       {
        "value": "normal",
        "label": "‏معمولی‏",
        "lead": "‏معمولی‏",
-       "help": "‏همان ظاهر خود Telegram، مثل بقیهٔ دکمه‌ها.‏",
+       "help": "‏همان ظاهر خود Telegram، مثل بقیه دکمه‌ها.‏",
        "swatch": []
       },
       {
@@ -7462,13 +9542,13 @@
        "value": "normal",
        "label": "‏معمولی‏",
        "lead": "‏معمولی‏",
-       "help": "‏فقط ✅ گزینهٔ فعلی را نشان می‌دهد.‏",
+       "help": "‏فقط ✅ گزینه فعلی را نشان می‌دهد.‏",
        "swatch": []
       },
       {
        "value": "highlight",
-       "label": "‏گزینهٔ فعلی آبی‏",
-       "lead": "‏گزینهٔ فعلی آبی‏",
+       "label": "‏گزینه فعلی آبی‏",
+       "lead": "‏گزینه فعلی آبی‏",
        "help": "",
        "swatch": [
         "blue"
@@ -7479,7 +9559,7 @@
    ],
    "report": {
     "btn": "‏گزارش مشکل‏",
-    "card": "‏به سازندهٔ aipager بگویید چه چیزی خراب شد. پیش از فرستادن، کل گزارش را می‌بینید.‏",
+    "card": "‏به سازنده aipager بگویید چه چیزی خراب شد. پیش از فرستادن، کل گزارش را می‌بینید.‏",
     "title": "‏گزارش مشکل‏",
     "privacy": "‏فقط نسخه‌ها، شمارش‌ها و جاهایی از کد aipager در آن هست. هیچ‌وقت چت‌ها، پیام‌ها، اسم‌ها یا مسیرهای شما.‏",
     "noteLabel": "‏توضیح شما (اختیاری)‏",
@@ -7488,17 +9568,177 @@
     "whatSent": "‏چه چیزی فرستاده می‌شود‏",
     "system": "‏سیستم‏",
     "setup": "‏تنظیمات‏",
-    "setupLine": "‏⁨‏استفادهٔ چندچتی‏⁩، ⁨‏۲ چت خصوصی‏⁩، مدت روشن بودن: ⁨‏۱ تا ۲۴ ساعت‏⁩‏",
+    "setupLine": "‏⁨‏استفاده چندچتی‏⁩، ⁨‏۲ چت خصوصی‏⁩، مدت روشن بودن: ⁨‏۱ تا ۲۴ ساعت‏⁩‏",
     "errors": "‏خطاها (۲)‏",
     "err1": "‏⁨TimeoutError⁩ در ⁨‏کارت در حال کار‏⁩‏",
     "err1Sub": "‏⁨‏۳ بار‏⁩، آخرین بار ⁨2026-10-17⁩‏",
     "err2": "‏خطای ثبت‌شده در ⁨‏ارسال پیام‌ها به Telegram‏⁩‏",
     "err2Sub": "‏⁨‏یک بار‏⁩، آخرین بار ⁨2026-10-16⁩‏",
-    "foot": "‏تا «ارسال گزارش» را نزنید چیزی فرستاده نمی‌شود. گزارش بی‌نام به صندوق خطاهای سازندهٔ aipager ارسال می‌شود.‏",
+    "foot": "‏تا «ارسال گزارش» را نزنید چیزی فرستاده نمی‌شود. گزارش بی‌نام به صندوق خطاهای سازنده aipager ارسال می‌شود.‏",
     "send": "‏ارسال گزارش‏",
     "sending": "‏در حال ارسال...‏",
     "sent": "‏گزارش ارسال شد‏",
     "thanks": "‏ممنون. اگر در GitHub مشکلی ثبت می‌کنید، این کد پیگیری را هم بنویسید:‏"
+   },
+   "more": {
+    "tabs": {
+     "artifacts": "‏آرتیفکت‌ها‏",
+     "usage": "‏مصرف‏"
+    },
+    "state": {
+     "background": "‏در پس‌زمینه‏",
+     "tasks2": "‏منتظر ۲ ایجنت‏"
+    },
+    "line": {
+     "background": "‏در پس‌زمینه Claude Code‏",
+     "tasks2": "‏منتظر ۲ ایجنت‏",
+     "needsQuestion": "‏منتظر شما (⁨‏سؤال‏⁩)‏"
+    },
+    "pulse": {
+     "background1": "‏۱ در پس‌زمینه‏"
+    },
+    "kind": {
+     "permission": "‏اجازه‏",
+     "question": "‏سؤال‏"
+    },
+    "wantsTool": "‏Claude می‌خواهد از یک ابزار استفاده کند.‏",
+    "action": {
+     "clear": "‏پاک کردن گفتگو‏",
+     "clearqueue": "‏پاک کردن صف‏",
+     "bringback": "‏برگرداندن‏"
+    },
+    "done": {
+     "clear": "‏Claude دارد گفتگوی جدیدی شروع می‌کند.‏",
+     "bringback": "‏از پس‌زمینه Claude Code برگشت.‏",
+     "clearqueue": "‏پاک شد.‏",
+     "rename": "‏اسم عوض شد.‏",
+     "modeSent": "‏تغییر ارسال شد. Claude Code با قدم بعدی‌اش آن را تأیید می‌کند.‏",
+     "perms": "‏عوض شد.‏"
+    },
+    "cancel": "‏لغو‏",
+    "close": "‏بستن‏",
+    "confirm": {
+     "clear": "‏گفتگوی ⁨{session}⁩ پاک شود؟‏",
+     "kill": "‏⁨{session}⁩ بسته شود؟‏",
+     "restart": "‏⁨{session}⁩ ری‌استارت شود؟‏",
+     "delete": "‏⁨{session}⁩ حذف شود؟‏",
+     "clearBody": "‏Claude گفتگوی جدیدی شروع می‌کند و این یکی را فراموش می‌کند؛ گفتگوی قبلی روی کامپیوتر ذخیره می‌ماند، ولی از اینجا نمی‌شود ادامه‌اش داد.‏",
+     "killBody": "‏سشن متوقف و از فهرست برداشته می‌شود. هر کاری در جریان باشد نیمه‌کاره می‌ماند.‏",
+     "restartBody": "‏سشن متوقف می‌شود و با همان تاریخچه دوباره بالا می‌آید. هر کاری در جریان باشد نیمه‌کاره می‌ماند.‏",
+     "deleteBody": "‏سشن از فهرستتان برداشته می‌شود. گفتگوی ذخیره‌شده‌اش روی دیسک می‌ماند.‏",
+     "full": "‏⁨{session}⁩ به مود دسترسی کامل تغییر کند؟‏",
+     "fullBody": "‏همه چیز بدون هیچ بررسی اجرا می‌شود. سشن ری‌استارت می‌شود و گفتگو می‌ماند.‏",
+     "leaveFull": {
+      "ask": "‏⁨{session}⁩ به مود پرسش تغییر کند؟‏",
+      "auto": "‏⁨{session}⁩ به مود خودکار تغییر کند؟‏"
+     },
+     "leaveFullBody": "‏سشن ری‌استارت می‌شود و گفتگو می‌ماند.‏"
+    },
+    "detail": {
+     "settings": "‏تنظیمات‏",
+     "info": "‏اطلاعات‏",
+     "readonly": "‏فقط کسی که می‌تواند به این سشن پیام بدهد، این‌ها را عوض می‌کند.‏"
+    },
+    "activity": {
+     "recent": "‏فعالیت اخیر‏",
+     "running": "‏⁨{tool}⁩ (در حال اجرا ⁨{clock}⁩)‏"
+    },
+    "model": {
+     "sheet": "‏مدل ⁨{session}⁩‏",
+     "warnBody": "‏عوض کردن مدل باعث می‌شود Claude کل این گفتگو را بدون کش درخواست‌ها دوباره بخواند.‏",
+     "warnCheaper": "‏راه کم‌هزینه‌تر: اول /compact بفرستید، بعد مدل را عوض کنید.‏",
+     "now": "‏مدل حالا ⁨{model}⁩ است.‏"
+    },
+    "warn": {
+     "title": "‏این کار توکن زیادی مصرف می‌کند‏",
+     "body": "‏عوض کردن مدل یک گفتگوی در حال اجرا باعث می‌شود Claude کل گفتگو را بدون کش درخواست‌ها دوباره بخواند، یک بار برای هر سشن. این کار توکن و سهمیه‌ی پلن زیادی مصرف می‌کند.‏",
+     "cheaper": "‏راه کم‌هزینه‌تر: در هر سشن اول /compact بفرستید، بعد مدلش را در صفحه‌ی همان سشن عوض کنید.‏",
+     "go3": "‏عوض کردن ۳ سشن‏"
+    },
+    "effort": {
+     "title": "‏سطح فکر‏",
+     "default": "‏پیش‌فرض‏",
+     "faster": "‏سریع‌تر‏",
+     "smarter": "‏باهوش‌تر‏",
+     "switching": "‏در حال تغییر…‏",
+     "now": "‏✅ ⁨{session}⁩ حالا روی سطح فکر ⁨{level}⁩ است.‏"
+    },
+    "ns": {
+     "title": "‏سشن‌های جدید‏",
+     "intro": "‏یک سشن جدید در این چت با این‌ها شروع می‌شود.‏",
+     "defaultModel": "‏مدل پیش‌فرض‏",
+     "offerModel3": "‏ذخیره شد. ۳ سشن در حال اجرا هم به ⁨{value}⁩ عوض شوند؟‏",
+     "offerEffort3": "‏ذخیره شد. ۳ سشن در حال اجرا هم به سطح فکر ⁨{value}⁩ بروند؟‏",
+     "only": "‏فقط سشن‌های جدید‏",
+     "also": "‏سشن‌های در حال اجرا هم عوض شوند‏",
+     "applying": "‏در حال عوض کردن سشن‌های در حال اجرا…‏",
+     "report": "‏سشن‌های در حال اجرا‏",
+     "switched": "‏حالا ⁨{now}⁩‏",
+     "already": "‏از قبل همین بود‏",
+     "effortNext": "‏هر سشن از پیام بعدی‌اش با سطح فکر جدید کار می‌کند.‏"
+    },
+    "usage": {
+     "title": "‏مصرف‏",
+     "plan": "‏محدودیت‌های اشتراک‏",
+     "five": "‏بازه ۵ ساعته: ⁨۴۷٪⁩ مصرف شده‏",
+     "week": "‏این هفته (همه مدل‌ها): ⁨۹۱٪⁩ مصرف شده‏",
+     "fiveReset": "‏ریست در ۲ ساعت و ۱۰ دقیقه دیگر، ساعت ⁨۲۳:۱۳⁩‏",
+     "weekReset": "‏ریست در ۲ روز و ۵ ساعت دیگر‏",
+     "fresh": "‏ساعت ⁨۲۱:۰۳⁩ (همین الان) با Claude Code چک شد.‏",
+     "tokens": "‏توکن‌ها‏",
+     "chartNote": "‏نمودار فقط توکن‌های ورودی و خروجی را می‌شمارد، چون خواندن و نوشتن کش خیلی بزرگ‌ترند.‏",
+     "week7": [
+      "۴۸٫۲k",
+      "۷۱٫۵k",
+      "۲۳٫۹k",
+      "۹۶٫۱k",
+      "۶۴٫۰k",
+      "۳۸٫۷k",
+      "۸۲٫۴k"
+     ],
+     "today": "‏امروز‏",
+     "last7": "‏۷ روز اخیر‏",
+     "cols": [
+      "‏ورودی‏",
+      "‏خروجی‏",
+      "‏خواندن کش‏",
+      "‏نوشتن کش‏"
+     ],
+     "totals": {
+      "today": [
+       "۳۱٫۲k",
+       "۵۱٫۲k",
+       "۴٫۱M",
+       "۳۱۲k"
+      ],
+      "week": [
+       "۱۶۸k",
+       "۲۵۷k",
+       "۲۷M",
+       "۱٫۹M"
+      ]
+     },
+     "adminsOnly": "‏فقط مالک و ادمین‌های این چت می‌توانند مصرف را ببینند.‏",
+     "near": "‏⚠️ محدودیت هفتگی تقریباً پر شده: ⁨۹۱٪⁩ مصرف شده‏"
+    },
+    "artifacts": {
+     "share": "‏اشتراک‌گذاری‏",
+     "shared2": "‏با ۲ نفر به اشتراک گذاشته شده‏",
+     "shared1": "‏با ۱ نفر به اشتراک گذاشته شده‏",
+     "onlyYou": "‏فقط خودتان می‌بینید‏",
+     "outside": "‏در claude.ai باز می‌شود‏",
+     "openSite": "‏باز کردن در claude.ai‏",
+     "giveAccess": "‏دادن دسترسی به…‏",
+     "delete": "‏حذف‏",
+     "deleteTitle": "‏«⁨{title}⁩» حذف شود؟‏",
+     "deleteBody": "‏از claude.ai هم با همه نسخه‌ها و فایل‌هایش حذف می‌شود و لینکش برای هیچ‌کس دیگر کار نمی‌کند. این کار برگشت‌پذیر نیست.‏",
+     "checking": "‏داریم از Claude Code می‌پرسیم…‏",
+     "deleting": "‏در حال حذف…‏",
+     "deleted": "‏«⁨{title}⁩» حذف شد.‏",
+     "loading": "‏چند لحظه صبر کنید، داریم آرتیفکت را لود می‌کنیم.‏",
+     "accessTitle": "‏چه کسانی ببینند؟‏",
+     "accessSub": "‏کسی را روشن کنید تا آن را در زبانه آرتیفکت‌ها در Mini App خودش ببیند. تغییرها همان لحظه اعمال می‌شوند.‏"
+    }
    },
    "new": {
     "title": "‏سشن جدید‏",
@@ -7508,7 +9748,7 @@
     "recent": "‏اخیر‏",
     "suggested": "‏پیشنهادی‏",
     "cwdTitle": "‏پوشه‏",
-    "newFolder": "‏پوشهٔ جدید‏",
+    "newFolder": "‏پوشه جدید‏",
     "newFolderHelp": "‏داخل پوشه‌ای که بالا انتخاب کردید‏",
     "default": "‏پیش‌فرض‏",
     "defaultModelHelp": "‏هر مدلی که Claude Code رویش تنظیم شده‏",
@@ -8038,6 +10278,166 @@
     "sending": "Đang gửi...",
     "sent": "Đã gửi báo cáo",
     "thanks": "Cảm ơn bạn. Nếu bạn mở issue trên GitHub, hãy ghi kèm mã tham chiếu này:"
+   },
+   "more": {
+    "tabs": {
+     "artifacts": "Artifact",
+     "usage": "Mức dùng"
+    },
+    "state": {
+     "background": "đang chạy nền",
+     "tasks2": "đang chờ 2 agent"
+    },
+    "line": {
+     "background": "Trong chế độ chạy nền của Claude Code",
+     "tasks2": "Đang chờ 2 agent",
+     "needsQuestion": "Đang chờ bạn (câu hỏi)"
+    },
+    "pulse": {
+     "background1": "1 đang chạy nền"
+    },
+    "kind": {
+     "permission": "Quyền",
+     "question": "Câu hỏi"
+    },
+    "wantsTool": "Claude muốn dùng một công cụ.",
+    "action": {
+     "clear": "Xóa cuộc trò chuyện",
+     "clearqueue": "Xóa hàng đợi",
+     "bringback": "Đưa về"
+    },
+    "done": {
+     "clear": "Claude đang bắt đầu một cuộc trò chuyện mới.",
+     "bringback": "Đã về lại từ chế độ chạy nền của Claude Code.",
+     "clearqueue": "Đã xóa.",
+     "rename": "Đã đổi tên.",
+     "modeSent": "Đã gửi yêu cầu đổi chế độ. Claude Code xác nhận ở bước tiếp theo.",
+     "perms": "Đã đổi."
+    },
+    "cancel": "Hủy",
+    "close": "Đóng",
+    "confirm": {
+     "clear": "Xóa cuộc trò chuyện trong {session}?",
+     "kill": "Kết thúc {session}?",
+     "restart": "Khởi động lại {session}?",
+     "delete": "Xóa {session}?",
+     "clearBody": "Claude bắt đầu một cuộc trò chuyện mới và quên cuộc này; cuộc cũ vẫn được lưu trên máy tính, nhưng không thể tiếp tục nó từ đây.",
+     "killBody": "Phiên sẽ dừng và bị xóa khỏi danh sách. Mọi việc đang chạy sẽ bị ngắt.",
+     "restartBody": "Phiên sẽ dừng rồi chạy lại với cùng lịch sử. Việc đang chạy sẽ bị ngắt.",
+     "deleteBody": "Phiên sẽ bị xóa khỏi danh sách của bạn. Cuộc trò chuyện đã lưu vẫn còn trên đĩa.",
+     "full": "Chuyển {session} sang Chế độ Toàn quyền?",
+     "fullBody": "Mọi thứ chạy mà không có kiểm tra nào. Phiên sẽ khởi động lại, cuộc trò chuyện vẫn được giữ.",
+     "leaveFull": {
+      "ask": "Chuyển {session} sang Chế độ Hỏi?",
+      "auto": "Chuyển {session} sang Chế độ Auto?"
+     },
+     "leaveFullBody": "Phiên sẽ khởi động lại, cuộc trò chuyện vẫn được giữ."
+    },
+    "detail": {
+     "settings": "Cài đặt",
+     "info": "Thông tin",
+     "readonly": "Chỉ người có thể gửi tin nhắn cho phiên này mới đổi được các mục này."
+    },
+    "activity": {
+     "recent": "Hoạt động gần đây",
+     "running": "{tool} (đang chạy {clock})"
+    },
+    "model": {
+     "sheet": "Mô hình cho {session}",
+     "warnBody": "Đổi mô hình khiến Claude đọc lại toàn bộ cuộc trò chuyện này mà không có bộ nhớ đệm yêu cầu.",
+     "warnCheaper": "Cách rẻ hơn: gửi /compact trước, rồi đổi mô hình.",
+     "now": "Mô hình giờ là {model}."
+    },
+    "warn": {
+     "title": "Việc này tốn nhiều token",
+     "body": "Đổi mô hình của một cuộc trò chuyện đang chạy khiến Claude đọc lại toàn bộ cuộc trò chuyện mà không có bộ nhớ đệm yêu cầu, mỗi phiên một lần. Việc đó tốn rất nhiều token và hạn mức của gói.",
+     "cheaper": "Cách rẻ hơn: trong mỗi phiên, gửi /compact trước, rồi đổi mô hình của nó trên trang của phiên đó.",
+     "go3": "Đổi 3 phiên"
+    },
+    "effort": {
+     "title": "Mức nỗ lực",
+     "default": "Mặc định",
+     "faster": "Nhanh hơn",
+     "smarter": "Thông minh hơn",
+     "switching": "đang đổi…",
+     "now": "✅ {session} giờ ở mức nỗ lực {level}."
+    },
+    "ns": {
+     "title": "Phiên mới",
+     "intro": "Một phiên mới trong cuộc trò chuyện này bắt đầu với những gì.",
+     "defaultModel": "Mô hình mặc định",
+     "offerModel3": "Đã lưu. Đổi cả 3 phiên đang chạy sang {value}?",
+     "offerEffort3": "Đã lưu. Đổi cả 3 phiên đang chạy sang mức nỗ lực {value}?",
+     "only": "Chỉ phiên mới",
+     "also": "Đổi cả các phiên đang chạy",
+     "applying": "Đang đổi các phiên đang chạy…",
+     "report": "Các phiên đang chạy",
+     "switched": "giờ là {now}",
+     "already": "vốn đã vậy",
+     "effortNext": "Mỗi phiên dùng mức nỗ lực mới từ tin nhắn tiếp theo."
+    },
+    "usage": {
+     "title": "Mức dùng",
+     "plan": "Giới hạn gói",
+     "five": "Khung 5 giờ: đã dùng 47%",
+     "week": "Tuần này (mọi mô hình): đã dùng 91%",
+     "fiveReset": "Đặt lại sau 2 giờ 10 phút, lúc 23:13",
+     "weekReset": "Đặt lại sau 2 ngày 5 giờ",
+     "fresh": "Tính đến 21:03 (vừa xong), kiểm tra trực tiếp qua Claude Code.",
+     "tokens": "Token",
+     "chartNote": "Các cột chỉ tính token vào và ra, vì đọc và ghi cache lớn hơn nhiều.",
+     "week7": [
+      "48.2k",
+      "71.5k",
+      "23.9k",
+      "96.1k",
+      "64.0k",
+      "38.7k",
+      "82.4k"
+     ],
+     "today": "Hôm nay",
+     "last7": "7 ngày qua",
+     "cols": [
+      "Vào",
+      "Ra",
+      "Đọc cache",
+      "Ghi cache"
+     ],
+     "totals": {
+      "today": [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      "week": [
+       "168k",
+       "257k",
+       "27M",
+       "1.9M"
+      ]
+     },
+     "adminsOnly": "Chỉ chủ sở hữu và quản trị viên của chat này mới xem được mức dùng.",
+     "near": "⚠️ Sắp hết giới hạn tuần: đã dùng 91%"
+    },
+    "artifacts": {
+     "share": "Chia sẻ",
+     "shared2": "Đã chia sẻ với 2 người",
+     "shared1": "Đã chia sẻ với 1 người",
+     "onlyYou": "Chỉ bạn xem được",
+     "outside": "Mở trên claude.ai",
+     "openSite": "Mở trên claude.ai",
+     "giveAccess": "Cho quyền xem…",
+     "delete": "Xóa",
+     "deleteTitle": "Xóa “{title}”?",
+     "deleteBody": "Nó cũng bị xóa trên claude.ai, cùng mọi phiên bản và tệp, và liên kết sẽ không mở được với bất kỳ ai nữa. Không thể hoàn tác.",
+     "checking": "Đang hỏi Claude Code…",
+     "deleting": "Đang xóa…",
+     "deleted": "Đã xóa “{title}”.",
+     "loading": "Chờ chút nhé, đang tải artifact.",
+     "accessTitle": "Ai xem được?",
+     "accessSub": "Bật cho ai đó thì họ sẽ thấy trong thẻ Artifact của Mini App. Thay đổi có hiệu lực ngay."
+    }
    },
    "new": {
     "title": "Phiên mới",

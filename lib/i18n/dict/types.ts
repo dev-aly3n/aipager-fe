@@ -39,6 +39,7 @@ export type Four<T> = [T, T, T, T];
 export type Six<T> = [T, T, T, T, T, T];
 export type Eight<T> = [T, T, T, T, T, T, T, T];
 export type Nine<T> = [T, T, T, T, T, T, T, T, T];
+export type Twelve<T> = [T, T, T, T, T, T, T, T, T, T, T, T];
 export type Thirteen<T> = [T, T, T, T, T, T, T, T, T, T, T, T, T];
 
 export interface Dict {
@@ -99,7 +100,7 @@ export interface Dict {
     eyebrow: string;
     title: string;
     lead: string;
-    items: Nine<Titled>;
+    items: Twelve<Titled>;
     /** the voice note shown under the first one */
     heard: string;
     said: string;
@@ -111,25 +112,18 @@ export interface Dict {
     eyebrow: string;
     title: string;
     lead: string;
-    tabs: { sessions: string; settings: string };
-    summary: { needs: string; working: string; resting: string; spent: string; finished: string };
-    needsYou: string;
-    answerInChat: string;
-    states: { working: string; needs: string; resting: string };
-    settings: {
-      updates: string;
-      upToDate: string;
-      check: string;
-      language: string;
-      languageNote: string;
-      chatPrefs: string;
-      chatPrefsNote: string;
-      /** the fourth row's value is a mode label, so it comes from the catalog, not from here */
-      rows: [{ k: string; v: string }, { k: string; v: string }, { k: string; v: string }, { k: string }];
-    };
-    close: string;
-    facts: Four<Titled>;
+    facts: Six<Titled>;
     link: string;
+    /**
+     * The Artifacts tab's sample: pages Claude published on claude.ai. Their
+     * titles are Claude's words, so they are in the reader's language; the
+     * first is the trip plan from the evening in the hero.
+     */
+    artifacts: {
+      titles: Six<string>;
+      /** the trip plan, as it opens inside the app */
+      page: { title: string; sub: string; rows: Three<{ k: string; v: string }> };
+    };
   };
 
   langs: {
@@ -260,6 +254,9 @@ export interface Dict {
       teamShort: string;
       twoAgents: string;
       interim: string;
+      /** the task Claude gives each background agent, as the busy card names it */
+      agentHotels: string;
+      agentFlights: string;
     };
     /** Claude's own question, with its options */
     question: { verb: string; question: string; options: Three<string>; title: string; body: string };

@@ -172,6 +172,18 @@ export const en: Dict = {
         t: "/status, the whole chat at once",
         b: "Every session as a list you can act on: what each is doing, its model, the context left, what it has cost, what is queued behind it, with Stop, Answer and the rest of the menu on each one.",
       },
+      {
+        t: "Plan limits, before they bite",
+        b: "/usage shows your 5-hour and weekly limits as bars, with when each resets, checked with Claude Code. At 90% the busy card in your private chat says so by itself.",
+      },
+      {
+        t: "Model and effort, per session",
+        b: "/model x1 opus and /effort x1 high switch a running session, and ⋮ → 🧠 Model and effort does it with buttons. Change the defaults and aipager asks whether the running sessions should switch too.",
+      },
+      {
+        t: "Start clean, or bring it back",
+        b: "🧹 Clear conversation in a session's ⋮ starts a fresh conversation in the same session, as /clear does. Move a session into Claude Code's background at the terminal, and your next message brings it back here.",
+      },
     ],
     heard: "Heard:",
     said: "fix the flaky login e2e test",
@@ -182,32 +194,11 @@ export const en: Dict = {
   app: {
     eyebrow: "The Mini App",
     title: "A dashboard, still inside Telegram.",
-    lead: "/app opens every session at once: one tile each, with its context ring, folder, model and what it has spent. The chat is still where you answer, and the app is for the look across all of them, and for the things a chat is clumsy at, like reading a diff or changing a setting.",
-    tabs: { sessions: "Sessions", settings: "Settings" },
-    summary: { needs: "needs you", working: "working", resting: "resting", spent: "spent", finished: "finished" },
-    needsYou: "Needs you",
-    answerInChat: "Answer in chat",
-    states: { working: "working", needs: "needs you", resting: "resting" },
-    settings: {
-      updates: "Updates",
-      upToDate: "Everything is up to date.",
-      check: "Check for updates",
-      language: "App language",
-      languageNote: "Only aipager's own text. Claude's answers don't change.",
-      chatPrefs: "Chat preferences",
-      chatPrefsNote: "These apply to every session in this chat.",
-      rows: [
-        { k: "Message layout", v: "Busy card + result" },
-        { k: "Diff previews", v: "Off" },
-        { k: "Long-turn card updates", v: "On" },
-        { k: "New sessions" },
-      ],
-    },
-    close: "Close",
+    lead: "/app opens every session at once: one tile each, with its context ring, folder, model and what it has spent. The chat is still where you answer, and the app is for the look across all of them, your plan limits, the pages Claude made, and the things a chat is clumsy at, like reading a diff or changing a setting.",
     facts: [
       {
         t: "Every session on one screen",
-        b: "A tile each, with its context ring, whose it is, the model and what it has spent, with a line over them that says how the chat stands: what is working, what is resting, what the day cost, how many have finished. The + starts another: a name, a folder from the ones you already use, a model.",
+        b: "A tile each, with its context ring, its folder, the model and what it has spent, under a line that says how the chat stands: what is working, what is resting, what waits for its agents, what the day cost. The + starts another: a name, a folder from the ones you already use, a model and an effort.",
       },
       {
         t: "Whatever needs you, first",
@@ -215,14 +206,34 @@ export const en: Dict = {
       },
       {
         t: "A page per session",
-        b: "The state line, “Working for 3:12” or “Resting, last active 5m ago”, and one tap to Stop or Resume. Under it the last tool calls, the latest reply, the model control, the files the turn changed as a diff, and that session's own settings.",
+        b: "The state line, “Working for 3:12” or “Resting, last active 5m ago”, and one tap to Stop or Resume. Rename it with ✎, and change its model, effort and mode right on the page, with a warning before a switch that costs a lot of tokens. Under it the context, the files the turn changed as a diff, and ⋮ for the rest: Clear conversation, Restart, Kill.",
+      },
+      {
+        t: "Your plan limits, fresh",
+        b: "The Usage tab asks Claude Code for your plan limits when you open it: the 5-hour window and the week, a bar each that turns amber at 90%, and when each resets. Under them the tokens of the last seven days, as a chart and a table. For the owner and admins.",
+      },
+      {
+        t: "The pages Claude made",
+        b: "When Claude publishes a page on claude.ai, it shows up on the Artifacts tab, and opens full screen inside Telegram, slide decks included, in a sealed frame that cannot reach aipager or your chats. Share one with people in your chats, take it back, or delete it after Claude Code's own permission check asks you.",
       },
       {
         t: "Served by aipager itself",
-        b: "On by default, every request checked against Telegram's own signature, and the page loads nothing from anywhere else: no fonts, no scripts. aipager miniapp disable turns it off.",
+        b: "On by default, every request checked against Telegram's own signature, and the app itself loads nothing from anywhere else: no fonts, no scripts. aipager miniapp disable turns it off.",
       },
     ],
     link: "What the app can do",
+    artifacts: {
+      titles: ["Lisbon, 12–19 March", "Q1 roadmap", "API latency, last 30 days", "Brand colors", "Why the login test was flaky", "Release checklist"],
+      page: {
+        title: "Lisbon, 12–19 March",
+        sub: "Planned for Sara",
+        rows: [
+          { k: "Weather", v: "18°C by day, rain on 2 of the 7" },
+          { k: "Flights", v: "TAP direct from Berlin, €193 return" },
+          { k: "Hotel", v: "Casa Baleal, €142 a night" },
+        ],
+      },
+    },
   },
 
   langs: {
@@ -380,7 +391,7 @@ export const en: Dict = {
       },
       {
         q: "Is there a dashboard?",
-        a: "/app opens a Mini App inside Telegram: a tile per session, a diff viewer for every Write and Edit, the settings, one-tap stop. It is on by default, every request is checked against Telegram's signature, and aipager miniapp disable turns it off.",
+        a: "/app opens a Mini App inside Telegram: a tile per session, a diff viewer for every Write and Edit, your plan limits and tokens, the pages Claude published on claude.ai, the settings, one-tap stop. It is on by default, every request is checked against Telegram's signature, and aipager miniapp disable turns it off.",
       },
       {
         q: "What is dtach?",
@@ -483,6 +494,8 @@ export const en: Dict = {
       teamShort: "18 of 18 login tests pass on staging.",
       twoAgents: "Two agents then: one on beds, one on seats.",
       interim: "Lisbon is on: 18°C, two wet days. Both agents are out looking; I'll come back with the shortlist.",
+      agentHotels: "3 hotels in Lisbon under €180",
+      agentFlights: "flights Berlin to Lisbon, 12–19 March",
       shortlist:
         "Hotels: Casa Baleal €142 a night, Lx Boutique €165, Santa Justa €178, all walkable to Baixa. Flights: TAP direct, €89 out on the 12th and €104 back on the 19th. Say the word and I'll hold both.",
     },

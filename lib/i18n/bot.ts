@@ -91,6 +91,98 @@ export interface AppGroup {
 type Three<T> = { ask: T; auto: T; full: T };
 type Seven = Record<"stop" | "restart" | "compact" | "rename" | "kill" | "resume" | "delete", string>;
 
+type Four = [string, string, string, string];
+
+/**
+ * What the Mini App has grown since 1.3.8 (Artifacts, Usage, the session
+ * page's Settings card, effort, New sessions, the ⋮ menu's confirms), from
+ * sync-bot-strings.py's more(). A `{session}`, `{title}`, `{value}`,
+ * `{model}`, `{level}`, `{tool}` or `{clock}` is left for the page to fill.
+ */
+export interface AppMore {
+  tabs: { artifacts: string; usage: string };
+  state: { background: string; tasks2: string };
+  line: { background: string; tasks2: string; needsQuestion: string };
+  pulse: { background1: string };
+  kind: { permission: string; question: string };
+  wantsTool: string;
+  action: { clear: string; clearqueue: string; bringback: string };
+  done: { clear: string; bringback: string; clearqueue: string; rename: string; modeSent: string; perms: string };
+  cancel: string;
+  close: string;
+  confirm: {
+    clear: string;
+    kill: string;
+    restart: string;
+    delete: string;
+    clearBody: string;
+    killBody: string;
+    restartBody: string;
+    deleteBody: string;
+    full: string;
+    fullBody: string;
+    leaveFull: { ask: string; auto: string };
+    leaveFullBody: string;
+  };
+  detail: { settings: string; info: string; readonly: string };
+  activity: { recent: string; running: string };
+  model: { sheet: string; warnBody: string; warnCheaper: string; now: string };
+  warn: { title: string; body: string; cheaper: string; go3: string };
+  effort: { title: string; default: string; faster: string; smarter: string; switching: string; now: string };
+  ns: {
+    title: string;
+    intro: string;
+    defaultModel: string;
+    offerModel3: string;
+    offerEffort3: string;
+    only: string;
+    also: string;
+    applying: string;
+    report: string;
+    switched: string;
+    already: string;
+    effortNext: string;
+  };
+  usage: {
+    /** the /usage reply's heading in the chat */
+    title: string;
+    plan: string;
+    five: string;
+    week: string;
+    fiveReset: string;
+    weekReset: string;
+    fresh: string;
+    tokens: string;
+    chartNote: string;
+    /** input + output tokens a day, oldest first, ending today */
+    week7: string[];
+    today: string;
+    last7: string;
+    cols: Four;
+    totals: { today: Four; week: Four };
+    adminsOnly: string;
+    near: string;
+  };
+  artifacts: {
+    share: string;
+    shared2: string;
+    shared1: string;
+    onlyYou: string;
+    outside: string;
+    openSite: string;
+    giveAccess: string;
+    delete: string;
+    deleteTitle: string;
+    deleteBody: string;
+    checking: string;
+    deleting: string;
+    deleted: string;
+    loading: string;
+    accessTitle: string;
+    accessSub: string;
+  };
+}
+
 export interface AppStrings {
   tabs: { sessions: string; settings: string };
   uptime: string;
@@ -151,6 +243,7 @@ export interface AppStrings {
     sent: string;
     thanks: string;
   };
+  more: AppMore;
   new: {
     title: string;
     sub: string;

@@ -173,6 +173,18 @@ export const tr: Dict = {
         t: "/status, bütün sohbet bir bakışta",
         b: "Üzerinde işlem yapabileceğin bir liste hâlinde her oturum: hangisi ne yapıyor, modeli, kalan bağlamı, ne kadara mal olduğu, arkasında kuyrukta ne beklediği; her birinde Durdur, Yanıtla ve menünün geri kalanı.",
       },
+      {
+        t: "Plan sınırları, iş işten geçmeden",
+        b: "/usage, 5 saatlik ve haftalık sınırlarını çubuklar hâlinde ve her birinin ne zaman sıfırlanacağıyla birlikte gösterir; değerler Claude Code'a sorularak kontrol edilir. %90'a gelince özel sohbetindeki kart bunu kendiliğinden söyler.",
+      },
+      {
+        t: "Model ve efor, her oturuma ayrı",
+        b: "/model x1 opus ve /effort x1 high çalışan bir oturumu değiştirir, ⋮ → 🧠 Model ve efor da aynısını düğmelerle yapar. Varsayılanları değiştirdiğinde aipager açık oturumların da değişip değişmeyeceğini sorar.",
+      },
+      {
+        t: "Temiz başla ya da geri getir",
+        b: "Bir oturumun ⋮ menüsündeki 🧹 Konuşmayı temizle, /clear gibi aynı oturumda yeni bir konuşma başlatır. Terminalde bir oturumu Claude Code'un arka planına al, bir sonraki mesajın onu buraya geri getirir.",
+      },
     ],
     heard: "Duyulan:",
     said: "flaky login e2e testini düzelt",
@@ -183,32 +195,11 @@ export const tr: Dict = {
   app: {
     eyebrow: "Mini App",
     title: "Bir panel, hâlâ Telegram'ın içinde.",
-    lead: "/app bütün oturumları bir arada açar: her biri için bir kutucuk, içinde bağlam halkası, klasörü, modeli ve ne kadar harcadığı. Yanıt verdiğin yer hâlâ sohbet; uygulama ise hepsine birden bakmak ve bir sohbette hantal kalan işler için: değişiklikleri (diff) okumak, bir ayarı değiştirmek gibi.",
-    tabs: { sessions: "Oturumlar", settings: "Ayarlar" },
-    summary: { needs: "seni bekliyor", working: "çalışıyor", resting: "hazır", spent: "harcandı", finished: "bitti" },
-    needsYou: "Seni bekleyenler",
-    answerInChat: "Sohbette yanıtla",
-    states: { working: "çalışıyor", needs: "seni bekliyor", resting: "hazır" },
-    settings: {
-      updates: "Güncellemeler",
-      upToDate: "Her şey güncel.",
-      check: "Güncellemeleri kontrol et",
-      language: "Uygulama dili",
-      languageNote: "Yalnızca aipager'ın kendi metni. Claude'un yanıtları değişmez.",
-      chatPrefs: "Sohbet tercihleri",
-      chatPrefsNote: "Bunlar bu sohbetteki her oturum için geçerlidir.",
-      rows: [
-        { k: "Yanıt nasıl görünsün", v: "Kart + ayrı yanıt" },
-        { k: "Değişiklik önizlemeleri", v: "Kapalı" },
-        { k: "Uzun görevlerde kart güncellemeleri", v: "Açık" },
-        { k: "Yeni oturumlar" },
-      ],
-    },
-    close: "Kapat",
+    lead: "/app bütün oturumları bir arada açar: her biri için bir kutucuk, içinde bağlam halkası, klasörü, modeli ve ne kadar harcadığı. Yanıt verdiğin yer hâlâ sohbet; uygulama ise hepsine birden bakmak, plan sınırların, Claude'un hazırladığı sayfalar ve bir sohbette hantal kalan işler için: değişiklikleri (diff) okumak, bir ayarı değiştirmek gibi.",
     facts: [
       {
         t: "Her oturum tek ekranda",
-        b: "Her biri için bir kutucuk: bağlam halkası, kimin olduğu, modeli ve ne kadar harcadığı; üstlerinde de sohbetin ne durumda olduğunu söyleyen bir satır: ne çalışıyor, ne hazır, gün ne kadar tuttu, kaç tanesi bitti. + bir yenisini başlatır: bir ad, zaten kullandığın klasörlerden biri, bir model.",
+        b: "Her biri için bir kutucuk: bağlam halkası, klasörü, modeli ve ne kadar harcadığı; üstlerinde de sohbetin ne durumda olduğunu söyleyen bir satır: ne çalışıyor, ne hazır, ne ajanlarını bekliyor, gün ne kadar tuttu. + bir yenisini başlatır: bir ad, zaten kullandığın klasörlerden biri, bir model ve bir efor.",
       },
       {
         t: "Önce seni bekleyen",
@@ -216,14 +207,34 @@ export const tr: Dict = {
       },
       {
         t: "Her oturuma bir sayfa",
-        b: "Durum satırı (“Çalışıyor (3:12)” ya da “Hazır, son etkinlik 5 dk önce”) ve tek dokunuşla Durdur ya da Devam ettir. Altında son kullanılan araçlar, en son yanıt, model seçimi, görevin dosyalarda yaptığı değişiklikler (diff) ve o oturumun kendi ayarları.",
+        b: "Durum satırı (“Çalışıyor (3:12)” ya da “Hazır, son etkinlik 5 dk önce”) ve tek dokunuşla Durdur ya da Devam ettir. ✎ ile yeniden adlandır; modelini, eforunu ve modunu doğrudan sayfada değiştir, çok token harcayan bir geçişten önce de bir uyarı gelir. Altında bağlam, görevin dosyalarda yaptığı değişiklikler (diff) ve geri kalanı için ⋮: Konuşmayı temizle, Yeniden başlat, Sonlandır.",
+      },
+      {
+        t: "Plan sınırların, hep güncel",
+        b: "Kullanım sekmesi, sen açtığında plan sınırlarını Claude Code'a sorar: 5 saatlik pencere ve hafta, her biri için %90'da sarıya dönen bir çubuk ve ne zaman sıfırlanacağı. Altlarında son yedi günün token'ları, grafik ve tablo olarak. Sahip ve yöneticiler için.",
+      },
+      {
+        t: "Claude'un hazırladığı sayfalar",
+        b: "Claude claude.ai'de bir sayfa yayınladığında sayfa Artifact'ler sekmesinde görünür ve Telegram'ın içinde tam ekran açılır, slayt sunumları da dahil, aipager'a da sohbetlerine de ulaşamayan kapalı bir çerçevenin içinde. Birini sohbetlerindeki kişilerle paylaş, paylaşımı geri al ya da Claude Code'un kendi izin kontrolü sana sorduktan sonra sil.",
       },
       {
         t: "aipager'ın kendisi sunar",
-        b: "Varsayılan olarak açık, her istek Telegram'ın kendi imzasıyla denetleniyor ve sayfa başka hiçbir yerden bir şey yüklemiyor: yazı tipi yok, script yok. aipager miniapp disable onu kapatır.",
+        b: "Varsayılan olarak açık, her istek Telegram'ın kendi imzasıyla denetleniyor ve uygulamanın kendisi başka hiçbir yerden bir şey yüklemiyor: yazı tipi yok, script yok. aipager miniapp disable onu kapatır.",
       },
     ],
     link: "Uygulamanın yapabildikleri",
+    artifacts: {
+      titles: ["Lizbon, 12–19 Mart", "Q1 yol haritası", "API gecikmesi, son 30 gün", "Marka renkleri", "Login testi neden kararsızdı", "Sürüm kontrol listesi"],
+      page: {
+        title: "Lizbon, 12–19 Mart",
+        sub: "Sara için planlandı",
+        rows: [
+          { k: "Hava", v: "Gündüz 18°C, 7 günün 2'sinde yağmur" },
+          { k: "Uçuş", v: "Berlin'den TAP direkt, gidiş-dönüş 193 €" },
+          { k: "Otel", v: "Casa Baleal, gecesi 142 €" },
+        ],
+      },
+    },
   },
 
   langs: {
@@ -381,7 +392,7 @@ export const tr: Dict = {
       },
       {
         q: "Panel var mı?",
-        a: "/app, Telegram'ın içinde bir Mini App açar: oturum başına bir kutucuk, her Write ve Edit için değişiklik (diff) görüntüleyici, ayarlar, tek dokunuşla durdurma. Varsayılan olarak açıktır, her istek Telegram'ın imzasıyla denetlenir ve aipager miniapp disable onu kapatır.",
+        a: "/app, Telegram'ın içinde bir Mini App açar: oturum başına bir kutucuk, her Write ve Edit için değişiklik (diff) görüntüleyici, plan sınırların ve token'lar, Claude'un claude.ai'de yayınladığı sayfalar, ayarlar, tek dokunuşla durdurma. Varsayılan olarak açıktır, her istek Telegram'ın imzasıyla denetlenir ve aipager miniapp disable onu kapatır.",
       },
       {
         q: "dtach nedir?",
@@ -484,6 +495,8 @@ export const tr: Dict = {
       teamShort: "Staging'de 18 login testinin 18'i geçiyor.",
       twoAgents: "O zaman iki ajan: biri yataklara, biri koltuklara.",
       interim: "Lizbon tamam: 18°C, iki gün yağmurlu. İki ajan da aramaya çıktı; kısa listeyle döneceğim.",
+      agentHotels: "Lizbon'da 180 € altı 3 otel",
+      agentFlights: "Berlin'den Lizbon'a uçuşlar, 12–19 Mart",
       shortlist:
         "Oteller: Casa Baleal gecesi 142 €, Lx Boutique 165 €, Santa Justa 178 €; üçü de Baixa'ya yürüme mesafesinde. Uçuşlar: TAP direkt, 12'sinde gidiş 89 €, 19'unda dönüş 104 €. Sen bir söyle, ikisini de ayırtayım.",
     },
