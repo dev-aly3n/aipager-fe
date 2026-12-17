@@ -6,7 +6,7 @@ import { Mark } from "@/components/brand";
 import type { Dict } from "@/lib/i18n";
 import { botOf, fill, type AppStrings } from "@/lib/i18n/bot";
 import { comma, digits, dirOf, LANGUAGES, percent, type Locale } from "@/lib/i18n/locales";
-import { AccessPage, ArtifactPage, ARTIFACTS, ArtifactsTab, outside, PEOPLE, type Artifact } from "./miniapp-artifacts";
+import { AccessPage, ArtifactPage, ARTIFACTS, ArtifactsTab, outside, PEOPLE, SharePage, type Artifact } from "./miniapp-artifacts";
 import {
   ACCENT,
   AMBER,
@@ -121,11 +121,13 @@ const shown = (label: string) => SHOWN[label] ?? label;
 const EFFORTS = ["low", "medium", "high", "xhigh", "max"];
 
 const DIRS: [string, string][] = [
-  ["api", "/home/aly/work/api"],
-  ["web", "/home/aly/work/web"],
-  ["docs", "/home/aly/work/docs"],
-  ["aly", "/home/aly"],
+  ["api", "/home/dev/work/api"],
+  ["web", "/home/dev/work/web"],
+  ["docs", "/home/dev/work/docs"],
+  ["dev", "/home/dev"],
 ];
+/** A session's name, as the real app allows: up to 64 of these. */
+const NAME_MAX = 64;
 
 const FILES: [string, "modified" | "added" | "deleted", string][] = [
   ["e2e/login.spec.ts", "modified", "+14 −6"],
@@ -165,7 +167,7 @@ const CONFIRMED: Action[] = ["clear", "kill", "restart", "delete"];
 
 const LIGHT: Record<State, Light> = { busy: "work", tasks: "work", waiting: "need", idle: "rest", background: "rest", gone: "out" };
 
-type Screen = { k: "home" } | { k: "session"; id: string } | { k: "new" } | { k: "report" } | { k: "artifact"; id: string } | { k: "access"; id: string };
+type Screen = { k: "home" } | { k: "session"; id: string } | { k: "new" } | { k: "report" } | { k: "artifact"; id: string } | { k: "access"; id: string } | { k: "share" };
 
 /* ---------------- the app ---------------- */
 
@@ -234,11 +236,14 @@ export function MiniApp({ t, locale, version }: { t: Dict; locale: Locale; versi
   const [offer, setOffer] = useState<{ what: "model" | "effort"; value: string; step: "offer" | "warn" | "applying" | "report" } | null>(null);
   // Artifacts
   const [arts, setArts] = useState<Artifact[]>(ARTIFACTS);
-  const [artMenu, setArtMenu] = useState<Artifact | null>(null);
-  const [outsideOf, setOutsideOf] = useState<Artifact | null>(null);
+  // the ⋯ sheet, and whether it was opened on the artifact's own page,
+  // which has its Open on claude.ai button already
+  const [artMenu, setArtMenu] = useState<{ x: Artifact; onPage: boolean } | null>(null);
   const [del, setDel] = useState<{ x: Artifact; step: "checking" | "ask" | "deleting" } | null>(null);
   const [access, setAccess] = useState<Record<string, boolean[]>>({ trip: [true, false, false], roadmap: [true, true, false] });
   const [loadingArt, setLoadingArt] = useState(false);
+  // what each card says it is shared with: who has access, counted
+  const artList = arts.map((x) => ({ ...x, shared: (access[x.id] ?? []).filter(Boolean).length }));
   const timers = useRef<number[]>([]);
   const later = (ms: number, fn: () => void) => {
     timers.current.push(window.setTimeout(fn, ms));
@@ -557,14 +562,15 @@ export function MiniApp({ t, locale, version }: { t: Dict; locale: Locale; versi
           m={m}
           a={a}
           t={t}
-          list={arts}
+          list={artList}
           onOpen={(x) => {
-            if (outside(x.kind)) return setOutsideOf(x);
+            // a Doc or a Sheet too: its page says where it opens
             setLoadingArt(true);
             later(900, () => setLoadingArt(false));
             push({ k: "artifact", id: x.id });
           }}
-          onMore={setArtMenu}
+          onMore={(x) => setArtMenu({ x, onPage: false })}
+          onShare={() => push({ k: "share" })}
         />
       ) : tab === "usage" ? (
         <UsageTab u={m.usage} lang={lang} />
@@ -632,6 +638,9 @@ export function MiniApp({ t, locale, version }: { t: Dict; locale: Locale; versi
     const ask = (k: Action) => (CONFIRMED.includes(k) ? (setMenu(false), setConfirm({ id: s.id, name: s.name, act: k })) : run(k));
     const [above, below] = MENU[s.state];
     const effortLevel = s.effort === 0 ? m.effort.default : EFFORTS[s.effort - 1];
+    const running = s.state === "busy" || s.state === "tasks";
+    // why the Settings card is greyed out, under it, as the server says it
+    const why = s.state === "gone" ? m.detail.notLive : s.state === "background" ? fill(m.detail.parked, { session: s.name }) : null;
     const modes: Mode[] = ["ask", "auto", "full"];
 
     return (
@@ -660,7 +669,7 @@ export function MiniApp({ t, locale, version }: { t: Dict; locale: Locale; versi
                   defaultValue={s.name}
                   autoFocus
                   dir="ltr"
-                  maxLength={24}
+                  maxLength={NAME_MAX}
                   onChange={(e) => (e.currentTarget.value = e.currentTarget.value.replace(/[^A-Za-z0-9_-]/g, ""))}
                   className="min-w-0 flex-1 rounded-lg border border-[#6ab3f3]/60 bg-[#141c25] px-2.5 py-1.5 text-[17px] font-semibold text-white outline-none"
                 />
@@ -719,7 +728,7 @@ export function MiniApp({ t, locale, version }: { t: Dict; locale: Locale; versi
                         key={k}
                         type="button"
                         onClick={() => ask(k)}
-                        className={`flex w-full items-center gap-3 px-4 py-2.5 text-start text-[14.5px] transition-colors hover:bg-white/[0.05] ${k === "kill" || k === "delete" ? "text-[#f08a83]" : "text-white"}`}
+                        className={`flex w-full items-center gap-3 px-4 py-2.5 text-start text-[14.5px] transition-colors hover:bg-white/[0.05] ${CONFIRMED.includes(k) ? "text-[#f08a83]" : "text-white"}`}
                       >
                         <Icon name={ACTION_ICON[k]} size={16} className="opacity-80" />
                         {label(k)}
@@ -734,19 +743,22 @@ export function MiniApp({ t, locale, version }: { t: Dict; locale: Locale; versi
 
         {s.state === "waiting" && <div className="px-4">{beacon(s)}</div>}
 
-        {(s.state === "busy" || s.state === "tasks") && (
+        {/* the last tool calls as beads, on any session that made some; a
+            working one adds its clock, and the running call its own */}
+        {!gone && (
           <div className="px-4">
             <button type="button" onClick={() => setListOpen("timeline")} className="w-full rounded-2xl bg-[#19222d] px-4 py-3 text-start">
               <div className="flex items-center gap-2">
                 <span className="text-[13.5px] font-medium text-fg-3">{m.activity.recent}</span>
+                {s.state === "busy" && <span className="rounded-full bg-white/[0.06] px-2 py-px text-[12px] tabular-nums text-fg-2">{a.clock.a}</span>}
                 <span className="ms-auto flex gap-1" aria-hidden>
-                  {[1, 1, 1, 1, 0, 1, 1, 2].map((b, i) => (
+                  {(running ? [1, 1, 1, 1, 0, 1, 1, 2] : [1, 1, 1, 0, 1, 1, 1, 1]).map((b, i) => (
                     <span key={i} className={`h-2 w-2 rounded-full ${b === 2 ? "bg-[#5a9fe0] shadow-[0_0_8px_#5a9fe0]" : b ? "bg-[#4fd693]/80" : "bg-[#f08a83]"}`} />
                   ))}
                 </span>
               </div>
               <div dir="ltr" className="mt-1.5 truncate text-start font-mono text-[12.5px] text-[#c9d6e3]">
-                {fill(m.activity.running, { tool: "Bash: pnpm test e2e/login", clock: a.clock.c })}
+                {running ? fill(m.activity.running, { tool: "Bash: pnpm test e2e/login", clock: a.clock.c }) : TOOLS[0][0]}
               </div>
             </button>
           </div>
@@ -843,6 +855,7 @@ export function MiniApp({ t, locale, version }: { t: Dict; locale: Locale; versi
               </p>
             </div>
           </div>
+          {off && why && <p className="mt-1.5 px-1 text-[12.5px] leading-snug text-fg-3">{why}</p>}
         </div>
 
         <div className="px-4">
@@ -859,6 +872,13 @@ export function MiniApp({ t, locale, version }: { t: Dict; locale: Locale; versi
                 <div className="mt-0.5 text-[14.5px] font-medium text-white">{num(s.cost)}</div>
               </div>
             </div>
+            {/* a resting session's state line already says when */}
+            {s.state !== "idle" && (
+              <div className="border-t border-white/[0.06] px-3.5 py-2.5">
+                <div className="text-[12px] text-fg-4">{a.fact.lastActive}</div>
+                <div className="mt-0.5 text-[14.5px] font-medium text-white">{a.age[s.age]}</div>
+              </div>
+            )}
             <div className="border-t border-white/[0.06] px-3.5 py-2.5">
               <div className="text-[12px] text-fg-4">{a.fact.cwd}</div>
               <div dir="ltr" className="mt-0.5 truncate text-start font-mono text-[13px] text-white">
@@ -979,7 +999,7 @@ export function MiniApp({ t, locale, version }: { t: Dict; locale: Locale; versi
             <Step n={num("1")} title={a.new.name}>
               <input
                 value={form.name}
-                onChange={(e) => setForm((f) => ({ ...f, name: e.target.value.replace(/[^A-Za-z0-9_-]/g, "").slice(0, 24) }))}
+                onChange={(e) => setForm((f) => ({ ...f, name: e.target.value.replace(/[^A-Za-z0-9_-]/g, "").slice(0, NAME_MAX) }))}
                 placeholder="frontend"
                 dir="ltr"
                 className="w-full rounded-xl border border-white/[0.06] bg-[#19222d] px-4 py-3 text-[15px] text-white outline-none placeholder:text-fg-4 focus:border-[#6ab3f3]"
@@ -1208,6 +1228,7 @@ export function MiniApp({ t, locale, version }: { t: Dict; locale: Locale; versi
   /* ---- an artifact, and who can see it ---- */
   const artOf = (id: string) => arts.find((x) => x.id === id) ?? ARTIFACTS[0];
   const titleOf = (x: Artifact) => t.app.artifacts.titles[x.title];
+  const sharedLine = (n: number) => (n === 0 ? m.artifacts.onlyYou : m.artifacts.sharedWith[Math.min(n, m.artifacts.sharedWith.length) - 1]);
 
   // a page the reader has left is fresh when they come back to it
   useEffect(() => {
@@ -1232,19 +1253,49 @@ export function MiniApp({ t, locale, version }: { t: Dict; locale: Locale; versi
     ) : screen.k === "report" ? (
       reportView()
     ) : screen.k === "artifact" ? (
-      <ArtifactPage x={artOf(screen.id)} m={m} t={t} loading={loadingArt} onSite={() => say(m.artifacts.openSite)} onMore={() => setArtMenu(artOf(screen.id))} />
+      <ArtifactPage x={artOf(screen.id)} m={m} t={t} loading={loadingArt} onSite={() => say(m.artifacts.openSite)} onMore={() => setArtMenu({ x: artOf(screen.id), onPage: true })} />
+    ) : screen.k === "share" ? (
+      <SharePage
+        m={m}
+        t={t}
+        list={artList}
+        access={access}
+        sep={sep}
+        onShare={(ids, people) =>
+          setAccess((v) => {
+            const next = { ...v };
+            for (const id of ids) {
+              const now = [...(next[id] ?? PEOPLE.map(() => false))];
+              for (const p of people) now[p] = true;
+              next[id] = now;
+            }
+            return next;
+          })
+        }
+        onRemove={(p, ids) =>
+          setAccess((v) => {
+            const next = { ...v };
+            for (const id of ids) {
+              const now = [...(next[id] ?? PEOPLE.map(() => false))];
+              now[p] = false;
+              next[id] = now;
+            }
+            return next;
+          })
+        }
+      />
     ) : (
       <AccessPage
         x={artOf(screen.id)}
         m={m}
         t={t}
+        sep={sep}
         on={access[screen.id] ?? PEOPLE.map(() => false)}
         onFlip={(i) => {
           const id = screen.id;
           setAccess((v) => {
             const now = [...(v[id] ?? PEOPLE.map(() => false))];
             now[i] = !now[i];
-            setArts((as) => as.map((x) => (x.id === id ? { ...x, shared: now.filter(Boolean).length } : x)));
             return { ...v, [id]: now };
           });
           say(a.saved);
@@ -1343,15 +1394,16 @@ export function MiniApp({ t, locale, version }: { t: Dict; locale: Locale; versi
           </Sheet>
         )}
 
-        {/* an artifact's ⋯, the owner's own */}
-        <Sheet open={artMenu !== null} onClose={() => setArtMenu(null)} title={artMenu ? titleOf(artMenu) : ""}>
+        {/* an artifact's ⋯, the owner's own: Give access for one that opens
+            here, Open on claude.ai unless its page is open, and Delete */}
+        <Sheet open={artMenu !== null} onClose={() => setArtMenu(null)} title={artMenu ? titleOf(artMenu.x) : ""}>
           {artMenu && (
             <div className="px-3 pb-1">
-              {!outside(artMenu.kind) && (
+              {!outside(artMenu.x.kind) && (
                 <button
                   type="button"
                   onClick={() => {
-                    const x = artMenu;
+                    const x = artMenu.x;
                     setArtMenu(null);
                     push({ k: "access", id: x.id });
                   }}
@@ -1360,28 +1412,30 @@ export function MiniApp({ t, locale, version }: { t: Dict; locale: Locale; versi
                   <Icon name="people" size={18} className="text-fg-2" />
                   <span className="min-w-0 flex-1">
                     <span className="block text-[15px] text-white">{m.artifacts.giveAccess}</span>
-                    <span className="block text-[12.5px] text-fg-4">{artMenu.shared === 0 ? m.artifacts.onlyYou : artMenu.shared === 1 ? m.artifacts.shared1 : m.artifacts.shared2}</span>
+                    <span className="block text-[12.5px] text-fg-4">{sharedLine(artList.find((y) => y.id === artMenu.x.id)?.shared ?? 0)}</span>
                   </span>
+                </button>
+              )}
+              {!artMenu.onPage && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setArtMenu(null);
+                    say(m.artifacts.openSite);
+                  }}
+                  className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-start text-[15px] text-white hover:bg-white/[0.04]"
+                >
+                  <Icon name="open" size={18} className="text-fg-2" />
+                  {m.artifacts.openSite}
                 </button>
               )}
               <button
                 type="button"
                 onClick={() => {
-                  setArtMenu(null);
-                  say(m.artifacts.openSite);
-                }}
-                className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-start text-[15px] text-white hover:bg-white/[0.04]"
-              >
-                <Icon name="open" size={18} className="text-fg-2" />
-                {m.artifacts.openSite}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  const x = artMenu;
+                  const x = artMenu.x;
                   setArtMenu(null);
                   setDel({ x, step: "checking" });
-                  later(1200, () => setDel((d) => (d ? { ...d, step: "ask" } : d)));
+                  later(1200, () => setDel((d) => (d && d.step === "checking" ? { ...d, step: "ask" } : d)));
                 }}
                 className="mt-1 flex w-full items-center gap-3 rounded-xl bg-[#d4574b]/10 px-3 py-3 text-start text-[15px] text-[#f08a83] hover:bg-[#d4574b]/15"
               >
@@ -1392,21 +1446,19 @@ export function MiniApp({ t, locale, version }: { t: Dict; locale: Locale; versi
           )}
         </Sheet>
 
-        {/* a Doc or a Sheet opens on claude.ai */}
-        <Sheet open={outsideOf !== null} onClose={() => setOutsideOf(null)} title={outsideOf ? titleOf(outsideOf) : ""}>
-          <div className="px-4 pb-2">
-            <p className="text-[13.5px] text-fg-3">{m.artifacts.outside}</p>
-            <DialogButtons go={m.artifacts.openSite} onGo={() => setOutsideOf(null)} />
-          </div>
-        </Sheet>
-
         {/* deleting an artifact goes through Claude Code's own permission check */}
         <Dialog open={del !== null}>
           {del?.step === "checking" ? (
-            <div className="flex items-center gap-3 py-2 text-[14.5px] text-fg-2">
-              <span className="h-5 w-5 shrink-0 animate-spin rounded-full border-[3px] border-white/15 border-t-[#6ab3f3]" />
-              {m.artifacts.checking}
-            </div>
+            <>
+              <div className="flex items-center gap-3 py-2 text-[14.5px] text-fg-2">
+                <span className="h-5 w-5 shrink-0 animate-spin rounded-full border-[3px] border-white/15 border-t-[#6ab3f3]" />
+                {m.artifacts.checking}
+              </div>
+              {/* the question can be called off while Claude Code is asked */}
+              <button type="button" onClick={() => setDel(null)} className="mt-3 w-full rounded-xl bg-white/[0.06] py-2.5 text-[14.5px] font-medium text-white transition hover:bg-white/[0.1]">
+                {m.cancel}
+              </button>
+            </>
           ) : del ? (
             <>
               <div className="text-[16.5px] font-semibold text-[#f08a83]">{fill(m.artifacts.deleteTitle, { title: titleOf(del.x) })}</div>
@@ -1451,7 +1503,8 @@ export function MiniApp({ t, locale, version }: { t: Dict; locale: Locale; versi
                     : m.confirm.leaveFullBody}
               </p>
               <DialogButtons
-                danger={"act" in confirm ? confirm.act === "kill" || confirm.act === "delete" || confirm.act === "clear" : confirm.to === "full"}
+                // every one of these asks in red, as the real app's confirms do
+                danger
                 go={"act" in confirm ? (confirm.act === "clear" ? m.action.clear : a.action[confirm.act === "kill" ? "kill" : confirm.act === "restart" ? "restart" : "delete"]) : a.new.modes[confirm.to]}
                 cancel={m.cancel}
                 onCancel={() => setConfirm(null)}

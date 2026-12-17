@@ -36,7 +36,7 @@ WebFetch, Agent), model names (Sonnet, Opus, Haiku), commands (`/new`,
 `user`, `read_only`), session names (`api`, `web`, `trip`), paths, flags,
 file names, and anything inside backticks or a code span.
 
-Personal names in the demo (Sara, Sam, Leo, Nima, Omid, Jim) stay as they
+Personal names in the demo (Sara, Sam, Leo, Nima, Kian, Jim) stay as they
 are. "Mom" is not a name but a word: use what a person in this language
 calls their mother in a phone contact.
 

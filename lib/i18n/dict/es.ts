@@ -199,7 +199,7 @@ export const es: Dict = {
     facts: [
       {
         t: "Todas las sesiones en una pantalla",
-        b: "Una ficha para cada una, con su anillo de contexto, su carpeta, el modelo y lo que lleva gastado, bajo una línea que dice cómo va el chat: cuáles trabajan, cuáles están listas, cuáles esperan a sus agentes, cuánto costó el día. El + crea otra: un nombre, una carpeta de las que ya usas, un modelo y un esfuerzo.",
+        b: "Una ficha para cada una, con su anillo de contexto, su carpeta, el modelo y lo que lleva gastado, bajo una línea que dice cómo va el chat: cuáles trabajan, cuáles están listas, cuáles están en el segundo plano de Claude Code, cuánto costó el día. El + crea otra: un nombre, una carpeta de las que ya usas, un modelo y un esfuerzo.",
       },
       {
         t: "Lo que te necesita, primero",

@@ -199,7 +199,7 @@ export const tr: Dict = {
     facts: [
       {
         t: "Her oturum tek ekranda",
-        b: "Her biri için bir kutucuk: bağlam halkası, klasörü, modeli ve ne kadar harcadığı; üstlerinde de sohbetin ne durumda olduğunu söyleyen bir satır: ne çalışıyor, ne hazır, ne ajanlarını bekliyor, gün ne kadar tuttu. + bir yenisini başlatır: bir ad, zaten kullandığın klasörlerden biri, bir model ve bir efor.",
+        b: "Her biri için bir kutucuk: bağlam halkası, klasörü, modeli ve ne kadar harcadığı; üstlerinde de sohbetin ne durumda olduğunu söyleyen bir satır: ne çalışıyor, ne hazır, ne Claude Code arka planında, gün ne kadar tuttu. + bir yenisini başlatır: bir ad, zaten kullandığın klasörlerden biri, bir model ve bir efor.",
       },
       {
         t: "Önce seni bekleyen",

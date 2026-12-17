@@ -199,7 +199,7 @@ export const ptBR: Dict = {
     facts: [
       {
         t: "Todas as sessões numa tela",
-        b: "Um bloco para cada, com o anel de contexto, a pasta, o modelo e o quanto já gastou, embaixo de uma linha que diz como está o chat: quantas estão trabalhando, quantas estão prontas, quantas esperam seus agentes, quanto custou o dia. O + cria outra: um nome, uma pasta entre as que você já usa, um modelo e um esforço.",
+        b: "Um bloco para cada, com o anel de contexto, a pasta, o modelo e o quanto já gastou, embaixo de uma linha que diz como está o chat: quantas estão trabalhando, quantas estão prontas, quantas estão no segundo plano do Claude Code, quanto custou o dia. O + cria outra: um nome, uma pasta entre as que você já usa, um modelo e um esforço.",
       },
       {
         t: "O que precisa de você vem primeiro",

@@ -204,7 +204,7 @@ export const PEOPLE: Record<string, { name: string; color: string }> = {
   sam: { name: "Sam", color: "#faa774" },
   leo: { name: "Leo", color: "#7bc862" },
   nima: { name: "Nima", color: "#6ec9cb" },
-  omid: { name: "Omid", color: "#ff7a7a" },
+  kian: { name: "Kian", color: "#ff7a7a" },
   bot: { name: "aipager", color: "#3fa9f5" },
 };
 
@@ -352,7 +352,7 @@ function askWorld(t: Dict, bot: BotStrings): World {
           { id: "d0", kind: "day", text: t.demo.days.today },
           { id: "f1", kind: "text", from: "leo", text: t.demo.seed.friendsPitch, time: "19:12" },
           { id: "f2", kind: "text", from: "nima", text: t.demo.seed.friendsIn, time: "19:20" },
-          { id: "f3", kind: "text", from: "omid", text: t.demo.seed.friendsBall, time: "19:41" },
+          { id: "f3", kind: "text", from: "kian", text: t.demo.seed.friendsBall, time: "19:41" },
         ],
       },
       sara: {

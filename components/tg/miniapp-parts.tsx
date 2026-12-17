@@ -389,7 +389,7 @@ export function DialogButtons({ cancel, go, onCancel, onGo, danger = false, busy
         {go}
       </button>
       {cancel && onCancel && (
-        <button type="button" onClick={onCancel} className="w-full rounded-xl bg-white/[0.06] py-2.5 text-[14.5px] font-medium text-white transition hover:bg-white/[0.1]">
+        <button type="button" disabled={busy} onClick={onCancel} className="w-full rounded-xl bg-white/[0.06] py-2.5 text-[14.5px] font-medium text-white transition enabled:hover:bg-white/[0.1] disabled:opacity-60">
           {cancel}
         </button>
       )}

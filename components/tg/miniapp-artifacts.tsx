@@ -1,16 +1,18 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
 import type { Dict } from "@/lib/i18n";
 import type { AppMore, AppStrings } from "@/lib/i18n/bot";
-import { Icon, type IconName } from "./miniapp-parts";
+import { Chevron, Icon, type IconName } from "./miniapp-parts";
 
 /**
  * The Artifacts tab (aipager 1.10.0): the pages Claude published on
  * claude.ai, as cards with a panel per kind. A page or a slide deck opens
- * inside the app; a Doc or a Sheet carries the arrow badge and opens on
- * claude.ai. The owner's own carry a ⋯ for Give access, Open on claude.ai
- * and Delete.
+ * inside the app; a Doc or a Sheet carries the arrow badge, and its page
+ * says it opens only on claude.ai. The owner's own carry a ⋯ for Give
+ * access, Open on claude.ai and Delete, and Share by the title shares
+ * several with several people at once.
  */
 
 export type Kind = "page" | "deck" | "doc" | "sheet" | "design";
@@ -21,7 +23,7 @@ export interface Artifact {
   /** which of the dictionary's titles */
   title: number;
   age: keyof AppStrings["age"];
-  /** how many people it is shared with */
+  /** how many people it is shared with, counted from who has access */
   shared: number;
 }
 
@@ -45,19 +47,27 @@ const LOOK: Record<Kind, { icon: IconName; color: string }> = {
   design: { icon: "palette", color: "#b39dff" },
 };
 
-export function ArtifactsTab({ m, a, t, list, onOpen, onMore }: {
+export function ArtifactsTab({ m, a, t, list, onOpen, onMore, onShare }: {
   m: AppMore;
   a: AppStrings;
   t: Dict;
   list: Artifact[];
   onOpen: (x: Artifact) => void;
   onMore: (x: Artifact) => void;
+  onShare: () => void;
 }) {
   return (
     <div className="p-4">
-      <div className="flex items-center gap-2.5 px-1 pb-3">
+      <div className="flex items-center gap-2.5 ps-1 pb-3">
         <Icon name="page" size={18} className="text-fg-3" />
-        <span className="text-[17px] font-semibold text-white">{m.tabs.artifacts}</span>
+        <span className="min-w-0 flex-1 text-[17px] font-semibold text-white">{m.tabs.artifacts}</span>
+        {/* the owner's, when one of theirs can be shared */}
+        {list.some((x) => !outside(x.kind)) && (
+          <button type="button" onClick={onShare} className="flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-full bg-[#5288c1] px-4 text-[14px] font-semibold text-white transition hover:brightness-110">
+            <Icon name="people" size={18} />
+            {m.artifacts.share}
+          </button>
+        )}
       </div>
       <div className="grid grid-cols-2 gap-3">
         {list.map((x) => {
@@ -73,7 +83,7 @@ export function ArtifactsTab({ m, a, t, list, onOpen, onMore }: {
                   <span dir="auto" className="line-clamp-2 text-[14px] font-semibold leading-snug text-white">
                     {t.app.artifacts.titles[x.title]}
                   </span>
-                  {x.shared > 0 && <span className="mt-1 block text-[12px] text-[#8fc4f0]">{x.shared === 1 ? m.artifacts.shared1 : m.artifacts.shared2}</span>}
+                  {x.shared > 0 && <span className="mt-1 block text-[12px] text-fg-4">{m.artifacts.sharedWith[Math.min(x.shared, m.artifacts.sharedWith.length) - 1]}</span>}
                   {out && <span className="mt-1 block text-[12px] text-fg-3">{m.artifacts.outside}</span>}
                   <span className="mt-0.5 block text-[12px] text-fg-4">{a.age[x.age]}</span>
                 </span>
@@ -103,7 +113,9 @@ export function ArtifactsTab({ m, a, t, list, onOpen, onMore }: {
 /**
  * An artifact open in the app: a one-line bar over the whole screen, and the
  * page in its sealed frame. The trip plan is the evening's; the deck and the
- * dashboard are drawn as Claude would lay them out.
+ * dashboard are drawn as Claude would lay them out. A Doc or a Sheet gets the
+ * same page with the app's note that it opens only on claude.ai, and the
+ * bar's Open on claude.ai button takes it there.
  */
 export function ArtifactPage({ x, m, t, loading, onSite, onMore }: {
   x: Artifact;
@@ -120,9 +132,12 @@ export function ArtifactPage({ x, m, t, loading, onSite, onMore }: {
         <span dir="auto" className="min-w-0 flex-1 truncate text-[15px] font-bold text-white">
           {t.app.artifacts.titles[x.title]}
         </span>
-        <button type="button" onClick={onSite} className="shrink-0 rounded-full bg-[#2b3846] px-2.5 py-1 text-[12px] font-medium text-white">
-          {m.artifacts.openSite}
-        </button>
+        {/* there once the page has answered, as the real bar does */}
+        {!loading && (
+          <button type="button" onClick={onSite} className="shrink-0 rounded-full bg-[#2b3846] px-2.5 py-1 text-[12px] font-medium text-white">
+            {m.artifacts.openSite}
+          </button>
+        )}
         <button type="button" onClick={onMore} aria-label="⋯" className="grid h-8 w-8 shrink-0 place-items-center rounded-full text-[17px] font-bold text-fg-2 hover:bg-white/[0.06]">
           ⋯
         </button>
@@ -134,6 +149,10 @@ export function ArtifactPage({ x, m, t, loading, onSite, onMore }: {
               <span className="h-7 w-7 animate-spin rounded-full border-[3px] border-white/15 border-t-[#6ab3f3]" />
               {m.artifacts.loading}
             </div>
+          </div>
+        ) : outside(x.kind) ? (
+          <div className="absolute inset-0 grid place-items-center bg-[#212d3b] px-8">
+            <p className="text-center text-[14.5px] leading-snug text-fg-2">{m.artifacts.outsideNote}</p>
           </div>
         ) : x.id === "trip" ? (
           <div dir="auto" className="h-full overflow-y-auto px-5 py-6 text-[#1d2430]">
@@ -200,14 +219,15 @@ export function ArtifactPage({ x, m, t, loading, onSite, onMore }: {
   );
 }
 
-/** Give access: the people in your chats, a switch each, applied at once. */
-export const PEOPLE: [string, string][] = [
-  ["@sara", "backend-team"],
-  ["@jim", "Jim"],
-  ["@omid", "backend-team"],
+/** The people in your chats with aipager: a handle, and the chats they are in. */
+export const PEOPLE: [string, string[]][] = [
+  ["@sara", ["backend-team"]],
+  ["@jim", ["backend-team", "ops"]],
+  ["@leo", ["ops"]],
 ];
 
-export function AccessPage({ x, m, t, on, onFlip }: { x: Artifact; m: AppMore; t: Dict; on: boolean[]; onFlip: (i: number) => void }) {
+/** Give access: the people in your chats, a switch each, applied at once. */
+export function AccessPage({ x, m, t, sep, on, onFlip }: { x: Artifact; m: AppMore; t: Dict; sep: string; on: boolean[]; onFlip: (i: number) => void }) {
   return (
     <div className="space-y-3 px-4 pb-6 pt-2">
       <div>
@@ -219,8 +239,10 @@ export function AccessPage({ x, m, t, on, onFlip }: { x: Artifact; m: AppMore; t
         {PEOPLE.map(([who, where], i) => (
           <button key={who} type="button" onClick={() => onFlip(i)} role="switch" aria-checked={on[i]} className="flex w-full items-center gap-3 px-4 py-3 text-start">
             <span className="min-w-0 flex-1">
-              <bdi dir="ltr" className="block text-[15px] text-white">{who}</bdi>
-              <span className="block text-[12.5px] text-fg-4">{where}</span>
+              <span className="block text-[15px] text-white">
+                <bdi dir="ltr">{who}</bdi>
+              </span>
+              <span className="block text-[12.5px] text-fg-4">{where.join(sep)}</span>
             </span>
             <span className={`relative h-[26px] w-[44px] shrink-0 rounded-full transition-colors ${on[i] ? "bg-[#5288c1]" : "bg-white/15"}`}>
               <span className={`absolute top-[3px] h-5 w-5 rounded-full bg-white shadow transition-[inset-inline-start] duration-200 ${on[i] ? "start-[21px]" : "start-[3px]"}`} />
@@ -228,6 +250,177 @@ export function AccessPage({ x, m, t, on, onFlip }: { x: Artifact; m: AppMore; t
           </button>
         ))}
       </div>
+    </div>
+  );
+}
+
+/**
+ * Share (aipager 1.10.0): what to share and who sees it, each a list with
+ * Select all and a count, then Share; under it, Shared now, a fold per
+ * person with Remove access per artifact and for all of them. Only the
+ * owner's own that open in the app are listed, as the real page does.
+ */
+export function SharePage({ m, t, list, access, sep, onShare, onRemove }: {
+  m: AppMore;
+  t: Dict;
+  list: Artifact[];
+  access: Record<string, boolean[]>;
+  sep: string;
+  onShare: (ids: string[], people: number[]) => void;
+  onRemove: (person: number, ids: string[]) => void;
+}) {
+  const s = m.share;
+  const mine = list.filter((x) => !outside(x.kind));
+  const [what, setWhat] = useState<string[]>([]);
+  const [who, setWho] = useState<number[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(false);
+  const [open, setOpen] = useState<number | null>(null);
+  const timer = useRef(0);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const ready = !busy && what.length > 0 && who.length > 0;
+  const sharedNow = PEOPLE.map((_, p) => mine.filter((x) => access[x.id]?.[p]));
+  return (
+    <div className="space-y-3 px-4 pb-6 pt-2">
+      <div>
+        <h3 className="text-[21px] font-semibold text-white">{s.title}</h3>
+        <p className="mt-0.5 text-[13.5px] leading-snug text-fg-3">{s.sub}</p>
+      </div>
+      <div className="px-1 pt-1 text-[14px] font-semibold text-fg-2">{s.what}</div>
+      <PickList
+        rows={mine.map((x) => ({ id: x.id, title: t.app.artifacts.titles[x.title] }))}
+        chosen={what}
+        setChosen={(v) => {
+          setWhat(v);
+          setDone(false);
+        }}
+        all={s.selectAll}
+        counts={s.selected}
+      />
+      <div className="px-1 pt-1 text-[14px] font-semibold text-fg-2">{s.who}</div>
+      <PickList
+        rows={PEOPLE.map(([handle, chats], i) => ({ id: i, title: handle, sub: chats.join(sep), ltr: true }))}
+        chosen={who}
+        setChosen={(v) => {
+          setWho(v);
+          setDone(false);
+        }}
+        all={s.selectAll}
+        counts={s.selected}
+      />
+      {done && <p className="px-1 text-[13px] leading-snug text-[#7fe0ad]">{s.done}</p>}
+      <button
+        type="button"
+        disabled={!ready}
+        onClick={() => {
+          setBusy(true);
+          timer.current = window.setTimeout(() => {
+            onShare(what, who);
+            setWhat([]);
+            setWho([]);
+            setBusy(false);
+            setDone(true);
+          }, 700);
+        }}
+        className="w-full rounded-xl bg-[#5288c1] py-3 text-[15px] font-semibold text-white transition enabled:hover:brightness-110 disabled:opacity-50"
+      >
+        {m.artifacts.share}
+      </button>
+      {sharedNow.some((xs) => xs.length > 0) && (
+        <>
+          <div className="px-1 pt-2 text-[14px] font-semibold text-fg-2">{s.now}</div>
+          <div className="space-y-2">
+            {PEOPLE.map(([handle], p) => {
+              const xs = sharedNow[p];
+              if (!xs.length) return null;
+              const isOpen = open === p;
+              return (
+                <div key={handle} className="overflow-hidden rounded-2xl border border-white/[0.06] bg-[#19222d]">
+                  <button type="button" onClick={() => setOpen(isOpen ? null : p)} aria-expanded={isOpen} className="flex w-full items-center gap-3 px-4 py-2.5 text-start">
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-[15px] text-white">
+                        <bdi dir="ltr">{handle}</bdi>
+                      </span>
+                      <span className="block text-[13px] text-fg-4">{s.count[Math.min(xs.length, s.count.length) - 1]}</span>
+                    </span>
+                    <Chevron open={isOpen} />
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div initial={{ height: 0 }} animate={{ height: "auto" }} exit={{ height: 0 }} transition={{ duration: 0.22 }} className="overflow-hidden">
+                        <div className="border-t border-white/[0.06] px-4 pb-3">
+                          {xs.map((x) => (
+                            <div key={x.id} className="flex min-h-[44px] items-center gap-2 border-b border-white/[0.06]">
+                              <span dir="auto" className="min-w-0 flex-1 truncate text-[14px] text-white">{t.app.artifacts.titles[x.title]}</span>
+                              <button type="button" onClick={() => { setDone(false); onRemove(p, [x.id]); }} className="min-h-[32px] shrink-0 rounded-full bg-[#d4574b]/15 px-3 text-[12.5px] font-semibold text-[#f08a83]">
+                                {s.stop}
+                              </button>
+                            </div>
+                          ))}
+                          <button type="button" onClick={() => { setDone(false); onRemove(p, xs.map((x) => x.id)); }} className="mt-3 min-h-[32px] rounded-full bg-[#d4574b]/15 px-3 text-[12.5px] font-semibold text-[#f08a83]">
+                            {s.stopAll}
+                          </button>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+/** A checklist in a box of its own: Select all over the rows, and how many are ticked under them. */
+function PickList<K extends string | number>({ rows, chosen, setChosen, all, counts }: {
+  rows: { id: K; title: string; sub?: string; ltr?: boolean }[];
+  chosen: K[];
+  setChosen: (v: K[]) => void;
+  all: string;
+  counts: string[];
+}) {
+  const every = rows.length > 0 && rows.every((r) => chosen.includes(r.id));
+  const some = chosen.length > 0 && !every;
+  const box = "h-5 w-5 shrink-0 accent-[#6ab3f3]";
+  return (
+    <div className="overflow-hidden rounded-2xl bg-[#19222d]">
+      <label className="flex min-h-[52px] cursor-pointer items-center gap-3 border-b border-white/[0.06] px-3.5 py-2">
+        <input
+          type="checkbox"
+          checked={every}
+          ref={(el) => {
+            if (el) el.indeterminate = some;
+          }}
+          onChange={() => setChosen(every ? [] : rows.map((r) => r.id))}
+          className={box}
+        />
+        <span className="text-[15px] text-[#6ab3f3]">{all}</span>
+      </label>
+      {rows.map((r, i) => (
+        <label key={String(r.id)} className={`flex min-h-[52px] cursor-pointer items-center gap-3 px-3.5 py-2 ${i ? "border-t border-white/[0.06]" : ""}`}>
+          <input
+            type="checkbox"
+            checked={chosen.includes(r.id)}
+            onChange={(e) => setChosen(e.currentTarget.checked ? [...chosen, r.id] : chosen.filter((c) => c !== r.id))}
+            className={box}
+          />
+          <span className="min-w-0 flex-1">
+            {/* the row keeps the page's side; the name reads in its own direction */}
+            <span className="block truncate text-[15px] text-white">
+              <bdi dir={r.ltr ? "ltr" : "auto"}>{r.title}</bdi>
+            </span>
+            {r.sub && (
+              <span className="block truncate text-[12.5px] text-fg-4">
+                <bdi dir="auto">{r.sub}</bdi>
+              </span>
+            )}
+          </span>
+        </label>
+      ))}
+      {chosen.length > 0 && <p className="border-t border-white/[0.06] px-3.5 py-2 text-[12.5px] text-fg-4">{counts[Math.min(chosen.length, counts.length) - 1]}</p>}
     </div>
   );
 }

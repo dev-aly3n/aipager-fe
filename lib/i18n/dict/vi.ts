@@ -198,7 +198,7 @@ export const vi: Dict = {
     facts: [
       {
         t: "Mọi phiên trên một màn hình",
-        b: "Mỗi phiên một ô, kèm vòng ngữ cảnh, thư mục, mô hình và số tiền đã tốn, bên dưới một dòng cho biết tình hình chat: phiên nào đang làm việc, phiên nào sẵn sàng, phiên nào đang chờ agent của nó, hôm nay tốn bao nhiêu. Nút + mở thêm một phiên: một cái tên, một thư mục trong những thư mục bạn vẫn dùng, một mô hình và một mức nỗ lực.",
+        b: "Mỗi phiên một ô, kèm vòng ngữ cảnh, thư mục, mô hình và số tiền đã tốn, bên dưới một dòng cho biết tình hình chat: phiên nào đang làm việc, phiên nào sẵn sàng, phiên nào đang ở chế độ chạy nền của Claude Code, hôm nay tốn bao nhiêu. Nút + mở thêm một phiên: một cái tên, một thư mục trong những thư mục bạn vẫn dùng, một mô hình và một mức nỗ lực.",
       },
       {
         t: "Cái gì đang chờ bạn thì lên đầu",

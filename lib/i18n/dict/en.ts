@@ -198,7 +198,7 @@ export const en: Dict = {
     facts: [
       {
         t: "Every session on one screen",
-        b: "A tile each, with its context ring, its folder, the model and what it has spent, under a line that says how the chat stands: what is working, what is resting, what waits for its agents, what the day cost. The + starts another: a name, a folder from the ones you already use, a model and an effort.",
+        b: "A tile each, with its context ring, its folder, the model and what it has spent, under a line that says how the chat stands: what is working, what is resting, what is in Claude Code's background, what the day cost. The + starts another: a name, a folder from the ones you already use, a model and an effort.",
       },
       {
         t: "Whatever needs you, first",

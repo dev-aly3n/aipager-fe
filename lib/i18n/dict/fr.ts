@@ -199,7 +199,7 @@ export const fr: Dict = {
     facts: [
       {
         t: "Toutes les sessions sur un écran",
-        b: "Une tuile chacune, avec son anneau de contexte, son dossier, le modèle et ce qu'elle a dépensé, sous une ligne qui dit où en est la discussion : celles qui travaillent, celles qui sont prêtes, celles qui attendent leurs agents, ce que la journée a coûté. Le + en lance une autre : un nom, un dossier parmi ceux que vous utilisez déjà, un modèle et un niveau d'effort.",
+        b: "Une tuile chacune, avec son anneau de contexte, son dossier, le modèle et ce qu'elle a dépensé, sous une ligne qui dit où en est la discussion : celles qui travaillent, celles qui sont prêtes, celles qui sont à l'arrière-plan de Claude Code, ce que la journée a coûté. Le + en lance une autre : un nom, un dossier parmi ceux que vous utilisez déjà, un modèle et un niveau d'effort.",
       },
       {
         t: "Ce qui a besoin de vous, en premier",

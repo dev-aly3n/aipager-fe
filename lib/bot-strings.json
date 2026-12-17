@@ -550,7 +550,9 @@
     "detail": {
      "settings": "Settings",
      "info": "Info",
-     "readonly": "Only someone who can prompt this session can change these."
+     "readonly": "Only someone who can prompt this session can change these.",
+     "notLive": "Session isn't running.",
+     "parked": "Bring {session} back from Claude Code's background first."
     },
     "activity": {
      "recent": "Recent activity",
@@ -631,6 +633,90 @@
        "1.9M"
       ]
      },
+     "daysTitle": "By day",
+     "days": [
+      "Today",
+      "Yesterday",
+      "2 days ago",
+      "3 days ago",
+      "4 days ago",
+      "5 days ago",
+      "6 days ago"
+     ],
+     "dayRows": [
+      [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      [
+       "15.5k",
+       "23.2k",
+       "2.6M",
+       "178k"
+      ],
+      [
+       "25.6k",
+       "38.4k",
+       "4.2M",
+       "291k"
+      ],
+      [
+       "38.4k",
+       "57.7k",
+       "6.3M",
+       "436k"
+      ],
+      [
+       "9.5k",
+       "14.4k",
+       "1.6M",
+       "109k"
+      ],
+      [
+       "28.6k",
+       "42.9k",
+       "4.9M",
+       "325k"
+      ],
+      [
+       "19.2k",
+       "29.0k",
+       "3.7M",
+       "249k"
+      ]
+     ],
+     "modelsTitle": "By model, last 7 days",
+     "models": [
+      [
+       "claude-sonnet-5-5",
+       [
+        "98.4k",
+        "151k",
+        "16M",
+        "1.1M"
+       ]
+      ],
+      [
+       "claude-opus-5-5",
+       [
+        "55.1k",
+        "92.6k",
+        "10M",
+        "690k"
+       ]
+      ],
+      [
+       "claude-haiku-5-5",
+       [
+        "14.5k",
+        "13.2k",
+        "1.1M",
+        "90.0k"
+       ]
+      ]
+     ],
      "adminsOnly": "Only the owner and admins of this chat can see usage.",
      "near": "⚠️ Weekly limit almost reached: 91% used"
     },
@@ -638,8 +724,14 @@
      "share": "Share",
      "shared2": "Shared with 2 people",
      "shared1": "Shared with 1 person",
+     "sharedWith": [
+      "Shared with 1 person",
+      "Shared with 2 people",
+      "Shared with 3 people"
+     ],
      "onlyYou": "Only you can see it",
      "outside": "Opens on claude.ai",
+     "outsideNote": "This artifact opens only on claude.ai.",
      "openSite": "Open on claude.ai",
      "giveAccess": "Give access to…",
      "delete": "Delete",
@@ -651,6 +743,33 @@
      "loading": "Sit tight, we're loading the artifact.",
      "accessTitle": "Who can see it?",
      "accessSub": "Switch someone on and they see it on the Artifacts tab of their Mini App. Changes apply right away."
+    },
+    "share": {
+     "title": "Share artifacts",
+     "sub": "Only you can see your artifacts until you share them.",
+     "what": "What do you want to share?",
+     "who": "Who can see them?",
+     "selectAll": "Select all",
+     "selected": [
+      "1 selected",
+      "2 selected",
+      "3 selected",
+      "4 selected",
+      "5 selected",
+      "6 selected"
+     ],
+     "done": "Shared. They can see them in their Mini App now.",
+     "now": "Shared now",
+     "count": [
+      "1 artifact",
+      "2 artifacts",
+      "3 artifacts",
+      "4 artifacts",
+      "5 artifacts",
+      "6 artifacts"
+     ],
+     "stop": "Remove access",
+     "stopAll": "Remove all access"
     }
    },
    "new": {
@@ -1249,7 +1368,9 @@
     "detail": {
      "settings": "Ajustes",
      "info": "Información",
-     "readonly": "Solo quien puede enviar mensajes a esta sesión puede cambiar esto."
+     "readonly": "Solo quien puede enviar mensajes a esta sesión puede cambiar esto.",
+     "notLive": "La sesión no está en marcha.",
+     "parked": "Primero trae {session} de vuelta del segundo plano de Claude Code."
     },
     "activity": {
      "recent": "Actividad reciente",
@@ -1330,6 +1451,90 @@
        "1.9M"
       ]
      },
+     "daysTitle": "Por día",
+     "days": [
+      "Hoy",
+      "Ayer",
+      "hace 2 días",
+      "hace 3 días",
+      "hace 4 días",
+      "hace 5 días",
+      "hace 6 días"
+     ],
+     "dayRows": [
+      [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      [
+       "15.5k",
+       "23.2k",
+       "2.6M",
+       "178k"
+      ],
+      [
+       "25.6k",
+       "38.4k",
+       "4.2M",
+       "291k"
+      ],
+      [
+       "38.4k",
+       "57.7k",
+       "6.3M",
+       "436k"
+      ],
+      [
+       "9.5k",
+       "14.4k",
+       "1.6M",
+       "109k"
+      ],
+      [
+       "28.6k",
+       "42.9k",
+       "4.9M",
+       "325k"
+      ],
+      [
+       "19.2k",
+       "29.0k",
+       "3.7M",
+       "249k"
+      ]
+     ],
+     "modelsTitle": "Por modelo, últimos 7 días",
+     "models": [
+      [
+       "claude-sonnet-5-5",
+       [
+        "98.4k",
+        "151k",
+        "16M",
+        "1.1M"
+       ]
+      ],
+      [
+       "claude-opus-5-5",
+       [
+        "55.1k",
+        "92.6k",
+        "10M",
+        "690k"
+       ]
+      ],
+      [
+       "claude-haiku-5-5",
+       [
+        "14.5k",
+        "13.2k",
+        "1.1M",
+        "90.0k"
+       ]
+      ]
+     ],
      "adminsOnly": "Solo el propietario y los admins de este chat pueden ver el uso.",
      "near": "⚠️ Límite semanal casi agotado: 91% usado"
     },
@@ -1337,8 +1542,14 @@
      "share": "Compartir",
      "shared2": "Compartido con 2 personas",
      "shared1": "Compartido con 1 persona",
+     "sharedWith": [
+      "Compartido con 1 persona",
+      "Compartido con 2 personas",
+      "Compartido con 3 personas"
+     ],
      "onlyYou": "Solo tú puedes verlo",
      "outside": "Se abre en claude.ai",
+     "outsideNote": "Este artefacto solo se abre en claude.ai.",
      "openSite": "Abrir en claude.ai",
      "giveAccess": "Dar acceso a…",
      "delete": "Eliminar",
@@ -1350,6 +1561,33 @@
      "loading": "Espera un momento, estamos cargando el artefacto.",
      "accessTitle": "¿Quién puede verlo?",
      "accessSub": "Activa a alguien y lo verá en la pestaña Artefactos de su Mini App. Los cambios se aplican al momento."
+    },
+    "share": {
+     "title": "Compartir artefactos",
+     "sub": "Solo tú ves tus artefactos hasta que los compartas.",
+     "what": "¿Qué quieres compartir?",
+     "who": "¿Quién puede verlos?",
+     "selectAll": "Seleccionar todo",
+     "selected": [
+      "1 seleccionado",
+      "2 seleccionados",
+      "3 seleccionados",
+      "4 seleccionados",
+      "5 seleccionados",
+      "6 seleccionados"
+     ],
+     "done": "Compartido. Ya pueden verlos en su Mini App.",
+     "now": "Compartido ahora",
+     "count": [
+      "1 artefacto",
+      "2 artefactos",
+      "3 artefactos",
+      "4 artefactos",
+      "5 artefactos",
+      "6 artefactos"
+     ],
+     "stop": "Quitar acceso",
+     "stopAll": "Quitar todo el acceso"
     }
    },
    "new": {
@@ -1948,7 +2186,9 @@
     "detail": {
      "settings": "Настройки",
      "info": "Информация",
-     "readonly": "Менять их может только тот, кто может отправлять этой сессии сообщения."
+     "readonly": "Менять их может только тот, кто может отправлять этой сессии сообщения.",
+     "notLive": "Сессия не запущена.",
+     "parked": "Сначала верни {session} из фонового режима Claude Code."
     },
     "activity": {
      "recent": "Недавняя активность",
@@ -2029,6 +2269,90 @@
        "1.9M"
       ]
      },
+     "daysTitle": "По дням",
+     "days": [
+      "Сегодня",
+      "Вчера",
+      "2 дня назад",
+      "3 дня назад",
+      "4 дня назад",
+      "5 дней назад",
+      "6 дней назад"
+     ],
+     "dayRows": [
+      [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      [
+       "15.5k",
+       "23.2k",
+       "2.6M",
+       "178k"
+      ],
+      [
+       "25.6k",
+       "38.4k",
+       "4.2M",
+       "291k"
+      ],
+      [
+       "38.4k",
+       "57.7k",
+       "6.3M",
+       "436k"
+      ],
+      [
+       "9.5k",
+       "14.4k",
+       "1.6M",
+       "109k"
+      ],
+      [
+       "28.6k",
+       "42.9k",
+       "4.9M",
+       "325k"
+      ],
+      [
+       "19.2k",
+       "29.0k",
+       "3.7M",
+       "249k"
+      ]
+     ],
+     "modelsTitle": "По моделям, за 7 дней",
+     "models": [
+      [
+       "claude-sonnet-5-5",
+       [
+        "98.4k",
+        "151k",
+        "16M",
+        "1.1M"
+       ]
+      ],
+      [
+       "claude-opus-5-5",
+       [
+        "55.1k",
+        "92.6k",
+        "10M",
+        "690k"
+       ]
+      ],
+      [
+       "claude-haiku-5-5",
+       [
+        "14.5k",
+        "13.2k",
+        "1.1M",
+        "90.0k"
+       ]
+      ]
+     ],
      "adminsOnly": "Использование могут смотреть только владелец и админы этого чата.",
      "near": "⚠️ Недельный лимит почти исчерпан: использовано 91%"
     },
@@ -2036,8 +2360,14 @@
      "share": "Поделиться",
      "shared2": "Доступ у 2 человек",
      "shared1": "Доступ у 1 человека",
+     "sharedWith": [
+      "Доступ у 1 человека",
+      "Доступ у 2 человек",
+      "Доступ у 3 человек"
+     ],
      "onlyYou": "Видишь только ты",
      "outside": "Открывается на claude.ai",
+     "outsideNote": "Этот артефакт открывается только на claude.ai.",
      "openSite": "Открыть на claude.ai",
      "giveAccess": "Открыть доступ…",
      "delete": "Удалить",
@@ -2049,6 +2379,33 @@
      "loading": "Подожди немного, загружаем артефакт.",
      "accessTitle": "Кто может видеть?",
      "accessSub": "Включи человека, и он увидит это во вкладке «Артефакты» своего Mini App. Изменения применяются сразу."
+    },
+    "share": {
+     "title": "Поделиться артефактами",
+     "sub": "Пока ты не поделишься артефактами, их видишь только ты.",
+     "what": "Чем ты хочешь поделиться?",
+     "who": "Кто сможет их видеть?",
+     "selectAll": "Выбрать все",
+     "selected": [
+      "Выбран 1",
+      "Выбрано 2",
+      "Выбрано 3",
+      "Выбрано 4",
+      "Выбрано 5",
+      "Выбрано 6"
+     ],
+     "done": "Готово. Теперь они видят это в своём Mini App.",
+     "now": "Сейчас есть доступ",
+     "count": [
+      "1 артефакт",
+      "2 артефакта",
+      "3 артефакта",
+      "4 артефакта",
+      "5 артефактов",
+      "6 артефактов"
+     ],
+     "stop": "Закрыть доступ",
+     "stopAll": "Закрыть доступ ко всем"
     }
    },
    "new": {
@@ -2647,7 +3004,9 @@
     "detail": {
      "settings": "Configurações",
      "info": "Informações",
-     "readonly": "Só quem pode enviar mensagens para esta sessão pode mudar isto."
+     "readonly": "Só quem pode enviar mensagens para esta sessão pode mudar isto.",
+     "notLive": "A sessão não está rodando.",
+     "parked": "Primeiro traga {session} de volta do segundo plano do Claude Code."
     },
     "activity": {
      "recent": "Atividade recente",
@@ -2728,6 +3087,90 @@
        "1.9M"
       ]
      },
+     "daysTitle": "Por dia",
+     "days": [
+      "Hoje",
+      "Ontem",
+      "há 2 dias",
+      "há 3 dias",
+      "há 4 dias",
+      "há 5 dias",
+      "há 6 dias"
+     ],
+     "dayRows": [
+      [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      [
+       "15.5k",
+       "23.2k",
+       "2.6M",
+       "178k"
+      ],
+      [
+       "25.6k",
+       "38.4k",
+       "4.2M",
+       "291k"
+      ],
+      [
+       "38.4k",
+       "57.7k",
+       "6.3M",
+       "436k"
+      ],
+      [
+       "9.5k",
+       "14.4k",
+       "1.6M",
+       "109k"
+      ],
+      [
+       "28.6k",
+       "42.9k",
+       "4.9M",
+       "325k"
+      ],
+      [
+       "19.2k",
+       "29.0k",
+       "3.7M",
+       "249k"
+      ]
+     ],
+     "modelsTitle": "Por modelo, últimos 7 dias",
+     "models": [
+      [
+       "claude-sonnet-5-5",
+       [
+        "98.4k",
+        "151k",
+        "16M",
+        "1.1M"
+       ]
+      ],
+      [
+       "claude-opus-5-5",
+       [
+        "55.1k",
+        "92.6k",
+        "10M",
+        "690k"
+       ]
+      ],
+      [
+       "claude-haiku-5-5",
+       [
+        "14.5k",
+        "13.2k",
+        "1.1M",
+        "90.0k"
+       ]
+      ]
+     ],
      "adminsOnly": "Só o dono e os admins deste chat podem ver o uso.",
      "near": "⚠️ Limite semanal quase atingido: 91% usado"
     },
@@ -2735,8 +3178,14 @@
      "share": "Compartilhar",
      "shared2": "Compartilhado com 2 pessoas",
      "shared1": "Compartilhado com 1 pessoa",
+     "sharedWith": [
+      "Compartilhado com 1 pessoa",
+      "Compartilhado com 2 pessoas",
+      "Compartilhado com 3 pessoas"
+     ],
      "onlyYou": "Só você pode ver",
      "outside": "Abre no claude.ai",
+     "outsideNote": "Este artefato só abre no claude.ai.",
      "openSite": "Abrir no claude.ai",
      "giveAccess": "Dar acesso a…",
      "delete": "Excluir",
@@ -2748,6 +3197,33 @@
      "loading": "Só um instante, estamos carregando o artefato.",
      "accessTitle": "Quem pode ver?",
      "accessSub": "Ative alguém e a pessoa vê na aba Artefatos do Mini App dela. As mudanças valem na hora."
+    },
+    "share": {
+     "title": "Compartilhar artefatos",
+     "sub": "Só você vê seus artefatos até compartilhá-los.",
+     "what": "O que você quer compartilhar?",
+     "who": "Quem pode ver?",
+     "selectAll": "Selecionar tudo",
+     "selected": [
+      "1 selecionado",
+      "2 selecionados",
+      "3 selecionados",
+      "4 selecionados",
+      "5 selecionados",
+      "6 selecionados"
+     ],
+     "done": "Compartilhado. Agora elas veem no Mini App delas.",
+     "now": "Compartilhado agora",
+     "count": [
+      "1 artefato",
+      "2 artefatos",
+      "3 artefatos",
+      "4 artefatos",
+      "5 artefatos",
+      "6 artefatos"
+     ],
+     "stop": "Remover acesso",
+     "stopAll": "Remover todo o acesso"
     }
    },
    "new": {
@@ -3346,7 +3822,9 @@
     "detail": {
      "settings": "设置",
      "info": "信息",
-     "readonly": "只有能给这个会话发消息的人才能更改这些设置。"
+     "readonly": "只有能给这个会话发消息的人才能更改这些设置。",
+     "notLive": "这个会话现在没有运行。",
+     "parked": "请先把 {session} 从 Claude Code 后台带回来。"
     },
     "activity": {
      "recent": "最近活动",
@@ -3427,6 +3905,90 @@
        "1.9M"
       ]
      },
+     "daysTitle": "按天",
+     "days": [
+      "今天",
+      "昨天",
+      "2 天前",
+      "3 天前",
+      "4 天前",
+      "5 天前",
+      "6 天前"
+     ],
+     "dayRows": [
+      [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      [
+       "15.5k",
+       "23.2k",
+       "2.6M",
+       "178k"
+      ],
+      [
+       "25.6k",
+       "38.4k",
+       "4.2M",
+       "291k"
+      ],
+      [
+       "38.4k",
+       "57.7k",
+       "6.3M",
+       "436k"
+      ],
+      [
+       "9.5k",
+       "14.4k",
+       "1.6M",
+       "109k"
+      ],
+      [
+       "28.6k",
+       "42.9k",
+       "4.9M",
+       "325k"
+      ],
+      [
+       "19.2k",
+       "29.0k",
+       "3.7M",
+       "249k"
+      ]
+     ],
+     "modelsTitle": "按模型，最近 7 天",
+     "models": [
+      [
+       "claude-sonnet-5-5",
+       [
+        "98.4k",
+        "151k",
+        "16M",
+        "1.1M"
+       ]
+      ],
+      [
+       "claude-opus-5-5",
+       [
+        "55.1k",
+        "92.6k",
+        "10M",
+        "690k"
+       ]
+      ],
+      [
+       "claude-haiku-5-5",
+       [
+        "14.5k",
+        "13.2k",
+        "1.1M",
+        "90.0k"
+       ]
+      ]
+     ],
      "adminsOnly": "只有这个聊天的所有者和管理员可以查看用量。",
      "near": "⚠️ 每周额度即将用完：已用 91%"
     },
@@ -3434,8 +3996,14 @@
      "share": "分享",
      "shared2": "已分享给 2 人",
      "shared1": "已分享给 1 人",
+     "sharedWith": [
+      "已分享给 1 人",
+      "已分享给 2 人",
+      "已分享给 3 人"
+     ],
      "onlyYou": "只有你能看到",
      "outside": "在 claude.ai 打开",
+     "outsideNote": "这个工件只能在 claude.ai 打开。",
      "openSite": "在 claude.ai 打开",
      "giveAccess": "授予访问权限…",
      "delete": "删除",
@@ -3447,6 +4015,33 @@
      "loading": "请稍等，正在加载工件。",
      "accessTitle": "谁可以查看？",
      "accessSub": "打开某人的开关，对方就能在自己 Mini App 的“工件”标签页看到它。更改立即生效。"
+    },
+    "share": {
+     "title": "分享工件",
+     "sub": "在你分享之前，只有你能看到自己的工件。",
+     "what": "你想分享什么？",
+     "who": "谁可以看？",
+     "selectAll": "全选",
+     "selected": [
+      "已选 1 项",
+      "已选 2 项",
+      "已选 3 项",
+      "已选 4 项",
+      "已选 5 项",
+      "已选 6 项"
+     ],
+     "done": "已分享。他们现在可以在自己的 Mini App 里看到。",
+     "now": "当前分享",
+     "count": [
+      "1 个工件",
+      "2 个工件",
+      "3 个工件",
+      "4 个工件",
+      "5 个工件",
+      "6 个工件"
+     ],
+     "stop": "移除访问权限",
+     "stopAll": "移除全部访问权限"
     }
    },
    "new": {
@@ -4045,7 +4640,9 @@
     "detail": {
      "settings": "Paramètres",
      "info": "Infos",
-     "readonly": "Seule une personne qui peut envoyer des messages à cette session peut changer ces réglages."
+     "readonly": "Seule une personne qui peut envoyer des messages à cette session peut changer ces réglages.",
+     "notLive": "La session ne tourne pas.",
+     "parked": "Ramenez d'abord {session} de l'arrière-plan de Claude Code."
     },
     "activity": {
      "recent": "Activité récente",
@@ -4126,6 +4723,90 @@
        "1.9M"
       ]
      },
+     "daysTitle": "Par jour",
+     "days": [
+      "Aujourd'hui",
+      "Hier",
+      "il y a 2 jours",
+      "il y a 3 jours",
+      "il y a 4 jours",
+      "il y a 5 jours",
+      "il y a 6 jours"
+     ],
+     "dayRows": [
+      [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      [
+       "15.5k",
+       "23.2k",
+       "2.6M",
+       "178k"
+      ],
+      [
+       "25.6k",
+       "38.4k",
+       "4.2M",
+       "291k"
+      ],
+      [
+       "38.4k",
+       "57.7k",
+       "6.3M",
+       "436k"
+      ],
+      [
+       "9.5k",
+       "14.4k",
+       "1.6M",
+       "109k"
+      ],
+      [
+       "28.6k",
+       "42.9k",
+       "4.9M",
+       "325k"
+      ],
+      [
+       "19.2k",
+       "29.0k",
+       "3.7M",
+       "249k"
+      ]
+     ],
+     "modelsTitle": "Par modèle, 7 derniers jours",
+     "models": [
+      [
+       "claude-sonnet-5-5",
+       [
+        "98.4k",
+        "151k",
+        "16M",
+        "1.1M"
+       ]
+      ],
+      [
+       "claude-opus-5-5",
+       [
+        "55.1k",
+        "92.6k",
+        "10M",
+        "690k"
+       ]
+      ],
+      [
+       "claude-haiku-5-5",
+       [
+        "14.5k",
+        "13.2k",
+        "1.1M",
+        "90.0k"
+       ]
+      ]
+     ],
      "adminsOnly": "Seuls le propriétaire et les admins de cette discussion peuvent voir l'utilisation.",
      "near": "⚠️ Limite hebdomadaire presque atteinte : 91% utilisé"
     },
@@ -4133,8 +4814,14 @@
      "share": "Partager",
      "shared2": "Partagé avec 2 personnes",
      "shared1": "Partagé avec 1 personne",
+     "sharedWith": [
+      "Partagé avec 1 personne",
+      "Partagé avec 2 personnes",
+      "Partagé avec 3 personnes"
+     ],
      "onlyYou": "Vous seul pouvez le voir",
      "outside": "S'ouvre sur claude.ai",
+     "outsideNote": "Cet artefact ne s'ouvre que sur claude.ai.",
      "openSite": "Ouvrir sur claude.ai",
      "giveAccess": "Donner l'accès à…",
      "delete": "Supprimer",
@@ -4146,6 +4833,33 @@
      "loading": "Un instant, nous chargeons l'artefact.",
      "accessTitle": "Qui peut le voir ?",
      "accessSub": "Activez une personne et elle le verra dans l'onglet Artefacts de sa Mini App. Les changements s'appliquent tout de suite."
+    },
+    "share": {
+     "title": "Partager des artefacts",
+     "sub": "Personne d'autre ne voit vos artefacts tant que vous ne les partagez pas.",
+     "what": "Que voulez-vous partager ?",
+     "who": "Qui peut les voir ?",
+     "selectAll": "Tout sélectionner",
+     "selected": [
+      "1 sélectionné",
+      "2 sélectionnés",
+      "3 sélectionnés",
+      "4 sélectionnés",
+      "5 sélectionnés",
+      "6 sélectionnés"
+     ],
+     "done": "Partagé. Ces personnes les voient maintenant dans leur Mini App.",
+     "now": "Partagé actuellement",
+     "count": [
+      "1 artefact",
+      "2 artefacts",
+      "3 artefacts",
+      "4 artefacts",
+      "5 artefacts",
+      "6 artefacts"
+     ],
+     "stop": "Retirer l'accès",
+     "stopAll": "Retirer tout l'accès"
     }
    },
    "new": {
@@ -4744,7 +5458,9 @@
     "detail": {
      "settings": "Einstellungen",
      "info": "Infos",
-     "readonly": "Nur wer dieser Sitzung Nachrichten senden darf, kann das ändern."
+     "readonly": "Nur wer dieser Sitzung Nachrichten senden darf, kann das ändern.",
+     "notLive": "Die Sitzung läuft nicht.",
+     "parked": "Hol {session} zuerst aus dem Hintergrund von Claude Code zurück."
     },
     "activity": {
      "recent": "Letzte Aktivität",
@@ -4825,6 +5541,90 @@
        "1.9M"
       ]
      },
+     "daysTitle": "Nach Tag",
+     "days": [
+      "Heute",
+      "Gestern",
+      "vor 2 Tagen",
+      "vor 3 Tagen",
+      "vor 4 Tagen",
+      "vor 5 Tagen",
+      "vor 6 Tagen"
+     ],
+     "dayRows": [
+      [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      [
+       "15.5k",
+       "23.2k",
+       "2.6M",
+       "178k"
+      ],
+      [
+       "25.6k",
+       "38.4k",
+       "4.2M",
+       "291k"
+      ],
+      [
+       "38.4k",
+       "57.7k",
+       "6.3M",
+       "436k"
+      ],
+      [
+       "9.5k",
+       "14.4k",
+       "1.6M",
+       "109k"
+      ],
+      [
+       "28.6k",
+       "42.9k",
+       "4.9M",
+       "325k"
+      ],
+      [
+       "19.2k",
+       "29.0k",
+       "3.7M",
+       "249k"
+      ]
+     ],
+     "modelsTitle": "Nach Modell, letzte 7 Tage",
+     "models": [
+      [
+       "claude-sonnet-5-5",
+       [
+        "98.4k",
+        "151k",
+        "16M",
+        "1.1M"
+       ]
+      ],
+      [
+       "claude-opus-5-5",
+       [
+        "55.1k",
+        "92.6k",
+        "10M",
+        "690k"
+       ]
+      ],
+      [
+       "claude-haiku-5-5",
+       [
+        "14.5k",
+        "13.2k",
+        "1.1M",
+        "90.0k"
+       ]
+      ]
+     ],
      "adminsOnly": "Nur der Besitzer und die Admins dieses Chats können die Nutzung sehen.",
      "near": "⚠️ Wochenlimit fast erreicht: 91% verbraucht"
     },
@@ -4832,8 +5632,14 @@
      "share": "Teilen",
      "shared2": "Mit 2 Personen geteilt",
      "shared1": "Mit 1 Person geteilt",
+     "sharedWith": [
+      "Mit 1 Person geteilt",
+      "Mit 2 Personen geteilt",
+      "Mit 3 Personen geteilt"
+     ],
      "onlyYou": "Nur du kannst es sehen",
      "outside": "Öffnet sich auf claude.ai",
+     "outsideNote": "Dieses Artefakt öffnet sich nur auf claude.ai.",
      "openSite": "Auf claude.ai öffnen",
      "giveAccess": "Zugriff geben…",
      "delete": "Löschen",
@@ -4845,6 +5651,33 @@
      "loading": "Einen Moment, das Artefakt wird geladen.",
      "accessTitle": "Wer kann es sehen?",
      "accessSub": "Schalte jemanden ein, dann sieht die Person es im Tab Artefakte ihrer Mini App. Änderungen gelten sofort."
+    },
+    "share": {
+     "title": "Artefakte teilen",
+     "sub": "Nur du siehst deine Artefakte, bis du sie teilst.",
+     "what": "Was möchtest du teilen?",
+     "who": "Wer darf sie sehen?",
+     "selectAll": "Alle auswählen",
+     "selected": [
+      "1 ausgewählt",
+      "2 ausgewählt",
+      "3 ausgewählt",
+      "4 ausgewählt",
+      "5 ausgewählt",
+      "6 ausgewählt"
+     ],
+     "done": "Geteilt. Sie sehen sie jetzt in ihrer Mini App.",
+     "now": "Aktuell geteilt",
+     "count": [
+      "1 Artefakt",
+      "2 Artefakte",
+      "3 Artefakte",
+      "4 Artefakte",
+      "5 Artefakte",
+      "6 Artefakte"
+     ],
+     "stop": "Zugriff entfernen",
+     "stopAll": "Alle Zugriffe entfernen"
     }
    },
    "new": {
@@ -5443,7 +6276,9 @@
     "detail": {
      "settings": "설정",
      "info": "정보",
-     "readonly": "이 세션에 메시지를 보낼 수 있는 사람만 이 설정을 바꿀 수 있어요."
+     "readonly": "이 세션에 메시지를 보낼 수 있는 사람만 이 설정을 바꿀 수 있어요.",
+     "notLive": "이 세션은 지금 실행 중이 아니에요.",
+     "parked": "먼저 {session} 세션을 Claude Code 백그라운드에서 다시 가져오세요."
     },
     "activity": {
      "recent": "최근 활동",
@@ -5524,6 +6359,90 @@
        "1.9M"
       ]
      },
+     "daysTitle": "날짜별",
+     "days": [
+      "오늘",
+      "어제",
+      "2일 전",
+      "3일 전",
+      "4일 전",
+      "5일 전",
+      "6일 전"
+     ],
+     "dayRows": [
+      [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      [
+       "15.5k",
+       "23.2k",
+       "2.6M",
+       "178k"
+      ],
+      [
+       "25.6k",
+       "38.4k",
+       "4.2M",
+       "291k"
+      ],
+      [
+       "38.4k",
+       "57.7k",
+       "6.3M",
+       "436k"
+      ],
+      [
+       "9.5k",
+       "14.4k",
+       "1.6M",
+       "109k"
+      ],
+      [
+       "28.6k",
+       "42.9k",
+       "4.9M",
+       "325k"
+      ],
+      [
+       "19.2k",
+       "29.0k",
+       "3.7M",
+       "249k"
+      ]
+     ],
+     "modelsTitle": "모델별, 최근 7일",
+     "models": [
+      [
+       "claude-sonnet-5-5",
+       [
+        "98.4k",
+        "151k",
+        "16M",
+        "1.1M"
+       ]
+      ],
+      [
+       "claude-opus-5-5",
+       [
+        "55.1k",
+        "92.6k",
+        "10M",
+        "690k"
+       ]
+      ],
+      [
+       "claude-haiku-5-5",
+       [
+        "14.5k",
+        "13.2k",
+        "1.1M",
+        "90.0k"
+       ]
+      ]
+     ],
      "adminsOnly": "이 채팅의 소유자와 관리자만 사용량을 볼 수 있어요.",
      "near": "⚠️ 주간 한도에 거의 도달: 91% 사용"
     },
@@ -5531,8 +6450,14 @@
      "share": "공유",
      "shared2": "2명에게 공유됨",
      "shared1": "1명에게 공유됨",
+     "sharedWith": [
+      "1명에게 공유됨",
+      "2명에게 공유됨",
+      "3명에게 공유됨"
+     ],
      "onlyYou": "나만 볼 수 있어요",
      "outside": "claude.ai에서 열려요",
+     "outsideNote": "이 아티팩트는 claude.ai에서만 열 수 있어요.",
      "openSite": "claude.ai에서 열기",
      "giveAccess": "접근 권한 주기…",
      "delete": "삭제",
@@ -5544,6 +6469,33 @@
      "loading": "잠시만 기다려 주세요. 아티팩트를 불러오는 중이에요.",
      "accessTitle": "누가 볼 수 있나요?",
      "accessSub": "켜면 그 사람의 Mini App 아티팩트 탭에 보여요. 바꾸면 바로 적용돼요."
+    },
+    "share": {
+     "title": "아티팩트 공유",
+     "sub": "공유하기 전까지는 내 아티팩트를 나만 볼 수 있어요.",
+     "what": "무엇을 공유할까요?",
+     "who": "누가 볼 수 있나요?",
+     "selectAll": "모두 선택",
+     "selected": [
+      "1개 선택됨",
+      "2개 선택됨",
+      "3개 선택됨",
+      "4개 선택됨",
+      "5개 선택됨",
+      "6개 선택됨"
+     ],
+     "done": "공유했어요. 이제 각자의 Mini App에서 볼 수 있어요.",
+     "now": "현재 공유 중",
+     "count": [
+      "아티팩트 1개",
+      "아티팩트 2개",
+      "아티팩트 3개",
+      "아티팩트 4개",
+      "아티팩트 5개",
+      "아티팩트 6개"
+     ],
+     "stop": "접근 권한 삭제",
+     "stopAll": "모든 접근 권한 삭제"
     }
    },
    "new": {
@@ -6142,7 +7094,9 @@
     "detail": {
      "settings": "‏الإعدادات‏",
      "info": "‏معلومات‏",
-     "readonly": "‏لا يغيّر هذه الإعدادات إلا من يمكنه إرسال رسالة إلى هذه الجلسة.‏"
+     "readonly": "‏لا يغيّر هذه الإعدادات إلا من يمكنه إرسال رسالة إلى هذه الجلسة.‏",
+     "notLive": "‏هذه الجلسة لا تعمل الآن.‏",
+     "parked": "‏يجب أولًا إعادة ⁨{session}⁩ من خلفية Claude Code.‏"
     },
     "activity": {
      "recent": "‏النشاط الأخير‏",
@@ -6223,6 +7177,90 @@
        "١٫٩M"
       ]
      },
+     "daysTitle": "‏حسب اليوم‏",
+     "days": [
+      "‏اليوم‏",
+      "‏أمس‏",
+      "‏قبل يومين‏",
+      "‏قبل ٣ أيام‏",
+      "‏قبل ٤ أيام‏",
+      "‏قبل ٥ أيام‏",
+      "‏قبل ٦ أيام‏"
+     ],
+     "dayRows": [
+      [
+       "٣١٫٢k",
+       "٥١٫٢k",
+       "٤٫١M",
+       "٣١٢k"
+      ],
+      [
+       "١٥٫٥k",
+       "٢٣٫٢k",
+       "٢٫٦M",
+       "١٧٨k"
+      ],
+      [
+       "٢٥٫٦k",
+       "٣٨٫٤k",
+       "٤٫٢M",
+       "٢٩١k"
+      ],
+      [
+       "٣٨٫٤k",
+       "٥٧٫٧k",
+       "٦٫٣M",
+       "٤٣٦k"
+      ],
+      [
+       "٩٫٥k",
+       "١٤٫٤k",
+       "١٫٦M",
+       "١٠٩k"
+      ],
+      [
+       "٢٨٫٦k",
+       "٤٢٫٩k",
+       "٤٫٩M",
+       "٣٢٥k"
+      ],
+      [
+       "١٩٫٢k",
+       "٢٩٫٠k",
+       "٣٫٧M",
+       "٢٤٩k"
+      ]
+     ],
+     "modelsTitle": "‏حسب النموذج، آخر ٧ أيام‏",
+     "models": [
+      [
+       "claude-sonnet-5-5",
+       [
+        "٩٨٫٤k",
+        "١٥١k",
+        "١٦M",
+        "١٫١M"
+       ]
+      ],
+      [
+       "claude-opus-5-5",
+       [
+        "٥٥٫١k",
+        "٩٢٫٦k",
+        "١٠M",
+        "٦٩٠k"
+       ]
+      ],
+      [
+       "claude-haiku-5-5",
+       [
+        "١٤٫٥k",
+        "١٣٫٢k",
+        "١٫١M",
+        "٩٠٫٠k"
+       ]
+      ]
+     ],
      "adminsOnly": "‏لا يرى الاستخدام إلا مالك هذه الدردشة ومشرفوها.‏",
      "near": "‏⚠️ الحد الأسبوعي على وشك النفاد: استُخدم ⁨٩١٪؜⁩‏"
     },
@@ -6230,8 +7268,14 @@
      "share": "‏مشاركة‏",
      "shared2": "‏مشاركة مع ٢ شخصين‏",
      "shared1": "‏مشاركة مع ١ شخص‏",
+     "sharedWith": [
+      "‏مشاركة مع ١ شخص‏",
+      "‏مشاركة مع ٢ شخصين‏",
+      "‏مشاركة مع ٣ أشخاص‏"
+     ],
      "onlyYou": "‏أنت فقط من يمكنه رؤيتها‏",
      "outside": "‏يُفتح في claude.ai‏",
+     "outsideNote": "‏هذه الصفحة تُفتح في claude.ai فقط.‏",
      "openSite": "‏فتح في claude.ai‏",
      "giveAccess": "‏منح الوصول إلى…‏",
      "delete": "‏حذف‏",
@@ -6243,6 +7287,33 @@
      "loading": "‏لحظة من فضلك، نحمّل الصفحة الآن.‏",
      "accessTitle": "‏من يمكنه رؤيتها؟‏",
      "accessSub": "‏فعّل شخصًا وسيراها في تبويب صفحات Claude في Mini App الخاص به. تُطبَّق التغييرات فورًا.‏"
+    },
+    "share": {
+     "title": "‏مشاركة الصفحات‏",
+     "sub": "‏لا يرى صفحاتك أحد غيرك حتى تشاركها.‏",
+     "what": "‏ماذا تريد أن تشارك؟‏",
+     "who": "‏من يمكنه رؤيتها؟‏",
+     "selectAll": "‏تحديد الكل‏",
+     "selected": [
+      "‏١ محدد‏",
+      "‏٢ محددان‏",
+      "‏٣ محددة‏",
+      "‏٤ محددة‏",
+      "‏٥ محددة‏",
+      "‏٦ محددة‏"
+     ],
+     "done": "‏تمت المشاركة. يمكنهم الآن رؤيتها في Mini App الخاص بهم.‏",
+     "now": "‏المشاركة الحالية‏",
+     "count": [
+      "‏١ صفحة‏",
+      "‏٢ صفحتان‏",
+      "‏٣ صفحات‏",
+      "‏٤ صفحات‏",
+      "‏٥ صفحات‏",
+      "‏٦ صفحات‏"
+     ],
+     "stop": "‏إزالة الوصول‏",
+     "stopAll": "‏إزالة كل الوصول‏"
     }
    },
    "new": {
@@ -6841,7 +7912,9 @@
     "detail": {
      "settings": "Pengaturan",
      "info": "Info",
-     "readonly": "Hanya orang yang bisa mengirim pesan ke sesi ini yang bisa mengubahnya."
+     "readonly": "Hanya orang yang bisa mengirim pesan ke sesi ini yang bisa mengubahnya.",
+     "notLive": "Sesi ini sedang tidak berjalan.",
+     "parked": "Kembalikan dulu {session} dari latar belakang Claude Code."
     },
     "activity": {
      "recent": "Aktivitas terbaru",
@@ -6922,6 +7995,90 @@
        "1.9M"
       ]
      },
+     "daysTitle": "Per hari",
+     "days": [
+      "Hari ini",
+      "Kemarin",
+      "2 hari lalu",
+      "3 hari lalu",
+      "4 hari lalu",
+      "5 hari lalu",
+      "6 hari lalu"
+     ],
+     "dayRows": [
+      [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      [
+       "15.5k",
+       "23.2k",
+       "2.6M",
+       "178k"
+      ],
+      [
+       "25.6k",
+       "38.4k",
+       "4.2M",
+       "291k"
+      ],
+      [
+       "38.4k",
+       "57.7k",
+       "6.3M",
+       "436k"
+      ],
+      [
+       "9.5k",
+       "14.4k",
+       "1.6M",
+       "109k"
+      ],
+      [
+       "28.6k",
+       "42.9k",
+       "4.9M",
+       "325k"
+      ],
+      [
+       "19.2k",
+       "29.0k",
+       "3.7M",
+       "249k"
+      ]
+     ],
+     "modelsTitle": "Per model, 7 hari terakhir",
+     "models": [
+      [
+       "claude-sonnet-5-5",
+       [
+        "98.4k",
+        "151k",
+        "16M",
+        "1.1M"
+       ]
+      ],
+      [
+       "claude-opus-5-5",
+       [
+        "55.1k",
+        "92.6k",
+        "10M",
+        "690k"
+       ]
+      ],
+      [
+       "claude-haiku-5-5",
+       [
+        "14.5k",
+        "13.2k",
+        "1.1M",
+        "90.0k"
+       ]
+      ]
+     ],
      "adminsOnly": "Hanya pemilik dan admin chat ini yang bisa melihat pemakaian.",
      "near": "⚠️ Batas mingguan hampir habis: 91% terpakai"
     },
@@ -6929,8 +8086,14 @@
      "share": "Bagikan",
      "shared2": "Dibagikan ke 2 orang",
      "shared1": "Dibagikan ke 1 orang",
+     "sharedWith": [
+      "Dibagikan ke 1 orang",
+      "Dibagikan ke 2 orang",
+      "Dibagikan ke 3 orang"
+     ],
      "onlyYou": "Hanya kamu yang bisa melihatnya",
      "outside": "Dibuka di claude.ai",
+     "outsideNote": "Artifact ini hanya bisa dibuka di claude.ai.",
      "openSite": "Buka di claude.ai",
      "giveAccess": "Beri akses ke…",
      "delete": "Hapus",
@@ -6942,6 +8105,33 @@
      "loading": "Tunggu sebentar, artifact sedang dimuat.",
      "accessTitle": "Siapa yang bisa melihatnya?",
      "accessSub": "Nyalakan seseorang, dan dia akan melihatnya di tab Artifact di Mini App-nya. Perubahan langsung berlaku."
+    },
+    "share": {
+     "title": "Bagikan artifact",
+     "sub": "Hanya kamu yang bisa melihat artifact-mu sampai kamu membagikannya.",
+     "what": "Apa yang ingin kamu bagikan?",
+     "who": "Siapa yang boleh melihatnya?",
+     "selectAll": "Pilih semua",
+     "selected": [
+      "1 dipilih",
+      "2 dipilih",
+      "3 dipilih",
+      "4 dipilih",
+      "5 dipilih",
+      "6 dipilih"
+     ],
+     "done": "Sudah dibagikan. Sekarang mereka bisa melihatnya di Mini App mereka.",
+     "now": "Dibagikan sekarang",
+     "count": [
+      "1 artifact",
+      "2 artifact",
+      "3 artifact",
+      "4 artifact",
+      "5 artifact",
+      "6 artifact"
+     ],
+     "stop": "Hapus akses",
+     "stopAll": "Hapus semua akses"
     }
    },
    "new": {
@@ -7540,7 +8730,9 @@
     "detail": {
      "settings": "Налаштування",
      "info": "Інформація",
-     "readonly": "Змінювати їх може лише той, хто може надсилати цій сесії повідомлення."
+     "readonly": "Змінювати їх може лише той, хто може надсилати цій сесії повідомлення.",
+     "notLive": "Сесія не запущена.",
+     "parked": "Спочатку поверни {session} з фонового режиму Claude Code."
     },
     "activity": {
      "recent": "Нещодавня активність",
@@ -7621,6 +8813,90 @@
        "1.9M"
       ]
      },
+     "daysTitle": "По днях",
+     "days": [
+      "Сьогодні",
+      "Учора",
+      "2 дні тому",
+      "3 дні тому",
+      "4 дні тому",
+      "5 днів тому",
+      "6 днів тому"
+     ],
+     "dayRows": [
+      [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      [
+       "15.5k",
+       "23.2k",
+       "2.6M",
+       "178k"
+      ],
+      [
+       "25.6k",
+       "38.4k",
+       "4.2M",
+       "291k"
+      ],
+      [
+       "38.4k",
+       "57.7k",
+       "6.3M",
+       "436k"
+      ],
+      [
+       "9.5k",
+       "14.4k",
+       "1.6M",
+       "109k"
+      ],
+      [
+       "28.6k",
+       "42.9k",
+       "4.9M",
+       "325k"
+      ],
+      [
+       "19.2k",
+       "29.0k",
+       "3.7M",
+       "249k"
+      ]
+     ],
+     "modelsTitle": "За моделями, за 7 днів",
+     "models": [
+      [
+       "claude-sonnet-5-5",
+       [
+        "98.4k",
+        "151k",
+        "16M",
+        "1.1M"
+       ]
+      ],
+      [
+       "claude-opus-5-5",
+       [
+        "55.1k",
+        "92.6k",
+        "10M",
+        "690k"
+       ]
+      ],
+      [
+       "claude-haiku-5-5",
+       [
+        "14.5k",
+        "13.2k",
+        "1.1M",
+        "90.0k"
+       ]
+      ]
+     ],
      "adminsOnly": "Використання можуть переглядати лише власник і адміни цього чату.",
      "near": "⚠️ Тижневий ліміт майже вичерпано: використано 91%"
     },
@@ -7628,8 +8904,14 @@
      "share": "Поділитися",
      "shared2": "Доступ у 2 людей",
      "shared1": "Доступ у 1 людини",
+     "sharedWith": [
+      "Доступ у 1 людини",
+      "Доступ у 2 людей",
+      "Доступ у 3 людей"
+     ],
      "onlyYou": "Бачиш лише ти",
      "outside": "Відкривається на claude.ai",
+     "outsideNote": "Цей артефакт відкривається лише на claude.ai.",
      "openSite": "Відкрити на claude.ai",
      "giveAccess": "Надати доступ…",
      "delete": "Видалити",
@@ -7641,6 +8923,33 @@
      "loading": "Зачекай трохи, завантажуємо артефакт.",
      "accessTitle": "Хто може бачити?",
      "accessSub": "Увімкни людину, і вона побачить це у вкладці «Артефакти» свого Mini App. Зміни діють одразу."
+    },
+    "share": {
+     "title": "Поділитися артефактами",
+     "sub": "Поки ти не поділишся артефактами, їх бачиш лише ти.",
+     "what": "Чим ти хочеш поділитися?",
+     "who": "Хто зможе їх бачити?",
+     "selectAll": "Вибрати все",
+     "selected": [
+      "Вибрано 1",
+      "Вибрано 2",
+      "Вибрано 3",
+      "Вибрано 4",
+      "Вибрано 5",
+      "Вибрано 6"
+     ],
+     "done": "Готово. Тепер вони бачать це у своєму Mini App.",
+     "now": "Зараз є доступ",
+     "count": [
+      "1 артефакт",
+      "2 артефакти",
+      "3 артефакти",
+      "4 артефакти",
+      "5 артефактів",
+      "6 артефактів"
+     ],
+     "stop": "Закрити доступ",
+     "stopAll": "Закрити доступ до всіх"
     }
    },
    "new": {
@@ -8239,7 +9548,9 @@
     "detail": {
      "settings": "Impostazioni",
      "info": "Info",
-     "readonly": "Solo chi può inviare messaggi a questa sessione può cambiarle."
+     "readonly": "Solo chi può inviare messaggi a questa sessione può cambiarle.",
+     "notLive": "La sessione non è in esecuzione.",
+     "parked": "Prima riporta qui {session} dal background di Claude Code."
     },
     "activity": {
      "recent": "Attività recente",
@@ -8320,6 +9631,90 @@
        "1.9M"
       ]
      },
+     "daysTitle": "Per giorno",
+     "days": [
+      "Oggi",
+      "Ieri",
+      "2 giorni fa",
+      "3 giorni fa",
+      "4 giorni fa",
+      "5 giorni fa",
+      "6 giorni fa"
+     ],
+     "dayRows": [
+      [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      [
+       "15.5k",
+       "23.2k",
+       "2.6M",
+       "178k"
+      ],
+      [
+       "25.6k",
+       "38.4k",
+       "4.2M",
+       "291k"
+      ],
+      [
+       "38.4k",
+       "57.7k",
+       "6.3M",
+       "436k"
+      ],
+      [
+       "9.5k",
+       "14.4k",
+       "1.6M",
+       "109k"
+      ],
+      [
+       "28.6k",
+       "42.9k",
+       "4.9M",
+       "325k"
+      ],
+      [
+       "19.2k",
+       "29.0k",
+       "3.7M",
+       "249k"
+      ]
+     ],
+     "modelsTitle": "Per modello, ultimi 7 giorni",
+     "models": [
+      [
+       "claude-sonnet-5-5",
+       [
+        "98.4k",
+        "151k",
+        "16M",
+        "1.1M"
+       ]
+      ],
+      [
+       "claude-opus-5-5",
+       [
+        "55.1k",
+        "92.6k",
+        "10M",
+        "690k"
+       ]
+      ],
+      [
+       "claude-haiku-5-5",
+       [
+        "14.5k",
+        "13.2k",
+        "1.1M",
+        "90.0k"
+       ]
+      ]
+     ],
      "adminsOnly": "Solo il proprietario e gli admin di questa chat possono vedere l'utilizzo.",
      "near": "⚠️ Limite settimanale quasi raggiunto: 91% usato"
     },
@@ -8327,8 +9722,14 @@
      "share": "Condividi",
      "shared2": "Condiviso con 2 persone",
      "shared1": "Condiviso con 1 persona",
+     "sharedWith": [
+      "Condiviso con 1 persona",
+      "Condiviso con 2 persone",
+      "Condiviso con 3 persone"
+     ],
      "onlyYou": "Solo tu puoi vederlo",
      "outside": "Si apre su claude.ai",
+     "outsideNote": "Questo artefatto si apre solo su claude.ai.",
      "openSite": "Apri su claude.ai",
      "giveAccess": "Dai accesso a…",
      "delete": "Elimina",
@@ -8340,6 +9741,33 @@
      "loading": "Un attimo, stiamo caricando l'artefatto.",
      "accessTitle": "Chi può vederlo?",
      "accessSub": "Attiva qualcuno e lo vedrà nella scheda Artefatti della sua Mini App. Le modifiche valgono subito."
+    },
+    "share": {
+     "title": "Condividi artefatti",
+     "sub": "Finché non li condividi, i tuoi artefatti li vedi solo tu.",
+     "what": "Cosa vuoi condividere?",
+     "who": "Chi può vederli?",
+     "selectAll": "Seleziona tutto",
+     "selected": [
+      "1 selezionato",
+      "2 selezionati",
+      "3 selezionati",
+      "4 selezionati",
+      "5 selezionati",
+      "6 selezionati"
+     ],
+     "done": "Condiviso. Ora li vedono nella loro Mini App.",
+     "now": "Condiviso ora",
+     "count": [
+      "1 artefatto",
+      "2 artefatti",
+      "3 artefatti",
+      "4 artefatti",
+      "5 artefatti",
+      "6 artefatti"
+     ],
+     "stop": "Rimuovi accesso",
+     "stopAll": "Rimuovi tutto l'accesso"
     }
    },
    "new": {
@@ -8938,7 +10366,9 @@
     "detail": {
      "settings": "Ayarlar",
      "info": "Bilgi",
-     "readonly": "Bunları yalnızca bu oturuma mesaj gönderebilen biri değiştirebilir."
+     "readonly": "Bunları yalnızca bu oturuma mesaj gönderebilen biri değiştirebilir.",
+     "notLive": "Oturum çalışmıyor.",
+     "parked": "Önce {session} oturumunu Claude Code arka planından geri getir."
     },
     "activity": {
      "recent": "Son etkinlik",
@@ -9019,6 +10449,90 @@
        "1.9M"
       ]
      },
+     "daysTitle": "Güne göre",
+     "days": [
+      "Bugün",
+      "Dün",
+      "2 gün önce",
+      "3 gün önce",
+      "4 gün önce",
+      "5 gün önce",
+      "6 gün önce"
+     ],
+     "dayRows": [
+      [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      [
+       "15.5k",
+       "23.2k",
+       "2.6M",
+       "178k"
+      ],
+      [
+       "25.6k",
+       "38.4k",
+       "4.2M",
+       "291k"
+      ],
+      [
+       "38.4k",
+       "57.7k",
+       "6.3M",
+       "436k"
+      ],
+      [
+       "9.5k",
+       "14.4k",
+       "1.6M",
+       "109k"
+      ],
+      [
+       "28.6k",
+       "42.9k",
+       "4.9M",
+       "325k"
+      ],
+      [
+       "19.2k",
+       "29.0k",
+       "3.7M",
+       "249k"
+      ]
+     ],
+     "modelsTitle": "Modele göre, son 7 gün",
+     "models": [
+      [
+       "claude-sonnet-5-5",
+       [
+        "98.4k",
+        "151k",
+        "16M",
+        "1.1M"
+       ]
+      ],
+      [
+       "claude-opus-5-5",
+       [
+        "55.1k",
+        "92.6k",
+        "10M",
+        "690k"
+       ]
+      ],
+      [
+       "claude-haiku-5-5",
+       [
+        "14.5k",
+        "13.2k",
+        "1.1M",
+        "90.0k"
+       ]
+      ]
+     ],
      "adminsOnly": "Kullanımı yalnızca bu sohbetin sahibi ve yöneticileri görebilir.",
      "near": "⚠️ Haftalık sınıra az kaldı: 91% kullanıldı"
     },
@@ -9026,8 +10540,14 @@
      "share": "Paylaş",
      "shared2": "2 kişiyle paylaşıldı",
      "shared1": "1 kişiyle paylaşıldı",
+     "sharedWith": [
+      "1 kişiyle paylaşıldı",
+      "2 kişiyle paylaşıldı",
+      "3 kişiyle paylaşıldı"
+     ],
      "onlyYou": "Sadece sen görebilirsin",
      "outside": "claude.ai'de açılır",
+     "outsideNote": "Bu artifact sadece claude.ai'de açılır.",
      "openSite": "claude.ai'de aç",
      "giveAccess": "Erişim ver…",
      "delete": "Sil",
@@ -9039,6 +10559,33 @@
      "loading": "Biraz bekle, artifact yükleniyor.",
      "accessTitle": "Kimler görebilir?",
      "accessSub": "Birini açarsan, kendi Mini App'indeki Artifact'ler sekmesinde görür. Değişiklikler hemen uygulanır."
+    },
+    "share": {
+     "title": "Artifact paylaş",
+     "sub": "Paylaşana kadar artifact'lerini yalnızca sen görürsün.",
+     "what": "Neyi paylaşmak istiyorsun?",
+     "who": "Kimler görebilsin?",
+     "selectAll": "Tümünü seç",
+     "selected": [
+      "1 seçili",
+      "2 seçili",
+      "3 seçili",
+      "4 seçili",
+      "5 seçili",
+      "6 seçili"
+     ],
+     "done": "Paylaşıldı. Artık kendi Mini App'lerinde görebilirler.",
+     "now": "Şu an paylaşılanlar",
+     "count": [
+      "1 artifact",
+      "2 artifact",
+      "3 artifact",
+      "4 artifact",
+      "5 artifact",
+      "6 artifact"
+     ],
+     "stop": "Erişimi kaldır",
+     "stopAll": "Tüm erişimi kaldır"
     }
    },
    "new": {
@@ -9637,7 +11184,9 @@
     "detail": {
      "settings": "‏تنظیمات‏",
      "info": "‏اطلاعات‏",
-     "readonly": "‏فقط کسی که می‌تواند به این سشن پیام بدهد، این‌ها را عوض می‌کند.‏"
+     "readonly": "‏فقط کسی که می‌تواند به این سشن پیام بدهد، این‌ها را عوض می‌کند.‏",
+     "notLive": "‏این سشن الان اجرا نمی‌شود.‏",
+     "parked": "‏اول ⁨{session}⁩ را از پس‌زمینه Claude Code برگردانید.‏"
     },
     "activity": {
      "recent": "‏فعالیت اخیر‏",
@@ -9718,6 +11267,90 @@
        "۱٫۹M"
       ]
      },
+     "daysTitle": "‏روزبه‌روز‏",
+     "days": [
+      "‏امروز‏",
+      "‏دیروز‏",
+      "‏۲ روز پیش‏",
+      "‏۳ روز پیش‏",
+      "‏۴ روز پیش‏",
+      "‏۵ روز پیش‏",
+      "‏۶ روز پیش‏"
+     ],
+     "dayRows": [
+      [
+       "۳۱٫۲k",
+       "۵۱٫۲k",
+       "۴٫۱M",
+       "۳۱۲k"
+      ],
+      [
+       "۱۵٫۵k",
+       "۲۳٫۲k",
+       "۲٫۶M",
+       "۱۷۸k"
+      ],
+      [
+       "۲۵٫۶k",
+       "۳۸٫۴k",
+       "۴٫۲M",
+       "۲۹۱k"
+      ],
+      [
+       "۳۸٫۴k",
+       "۵۷٫۷k",
+       "۶٫۳M",
+       "۴۳۶k"
+      ],
+      [
+       "۹٫۵k",
+       "۱۴٫۴k",
+       "۱٫۶M",
+       "۱۰۹k"
+      ],
+      [
+       "۲۸٫۶k",
+       "۴۲٫۹k",
+       "۴٫۹M",
+       "۳۲۵k"
+      ],
+      [
+       "۱۹٫۲k",
+       "۲۹٫۰k",
+       "۳٫۷M",
+       "۲۴۹k"
+      ]
+     ],
+     "modelsTitle": "‏به تفکیک مدل، ۷ روز اخیر‏",
+     "models": [
+      [
+       "claude-sonnet-5-5",
+       [
+        "۹۸٫۴k",
+        "۱۵۱k",
+        "۱۶M",
+        "۱٫۱M"
+       ]
+      ],
+      [
+       "claude-opus-5-5",
+       [
+        "۵۵٫۱k",
+        "۹۲٫۶k",
+        "۱۰M",
+        "۶۹۰k"
+       ]
+      ],
+      [
+       "claude-haiku-5-5",
+       [
+        "۱۴٫۵k",
+        "۱۳٫۲k",
+        "۱٫۱M",
+        "۹۰٫۰k"
+       ]
+      ]
+     ],
      "adminsOnly": "‏فقط مالک و ادمین‌های این چت می‌توانند مصرف را ببینند.‏",
      "near": "‏⚠️ محدودیت هفتگی تقریباً پر شده: ⁨۹۱٪⁩ مصرف شده‏"
     },
@@ -9725,8 +11358,14 @@
      "share": "‏اشتراک‌گذاری‏",
      "shared2": "‏با ۲ نفر به اشتراک گذاشته شده‏",
      "shared1": "‏با ۱ نفر به اشتراک گذاشته شده‏",
+     "sharedWith": [
+      "‏با ۱ نفر به اشتراک گذاشته شده‏",
+      "‏با ۲ نفر به اشتراک گذاشته شده‏",
+      "‏با ۳ نفر به اشتراک گذاشته شده‏"
+     ],
      "onlyYou": "‏فقط خودتان می‌بینید‏",
      "outside": "‏در claude.ai باز می‌شود‏",
+     "outsideNote": "‏این آرتیفکت فقط در claude.ai باز می‌شود.‏",
      "openSite": "‏باز کردن در claude.ai‏",
      "giveAccess": "‏دادن دسترسی به…‏",
      "delete": "‏حذف‏",
@@ -9738,6 +11377,33 @@
      "loading": "‏چند لحظه صبر کنید، داریم آرتیفکت را لود می‌کنیم.‏",
      "accessTitle": "‏چه کسانی ببینند؟‏",
      "accessSub": "‏کسی را روشن کنید تا آن را در زبانه آرتیفکت‌ها در Mini App خودش ببیند. تغییرها همان لحظه اعمال می‌شوند.‏"
+    },
+    "share": {
+     "title": "‏اشتراک‌گذاری آرتیفکت‌ها‏",
+     "sub": "‏تا وقتی آرتیفکت‌هایتان را به اشتراک نگذارید، فقط خودتان آن‌ها را می‌بینید.‏",
+     "what": "‏چه چیزی را می‌خواهید به اشتراک بگذارید؟‏",
+     "who": "‏چه کسانی آن‌ها را ببینند؟‏",
+     "selectAll": "‏انتخاب همه‏",
+     "selected": [
+      "‏۱ انتخاب‌شده‏",
+      "‏۲ انتخاب‌شده‏",
+      "‏۳ انتخاب‌شده‏",
+      "‏۴ انتخاب‌شده‏",
+      "‏۵ انتخاب‌شده‏",
+      "‏۶ انتخاب‌شده‏"
+     ],
+     "done": "‏به اشتراک گذاشته شد. حالا می‌توانند آن‌ها را در Mini App خودشان ببینند.‏",
+     "now": "‏به اشتراک گذاشته‌شده‏",
+     "count": [
+      "‏۱ آرتیفکت‏",
+      "‏۲ آرتیفکت‏",
+      "‏۳ آرتیفکت‏",
+      "‏۴ آرتیفکت‏",
+      "‏۵ آرتیفکت‏",
+      "‏۶ آرتیفکت‏"
+     ],
+     "stop": "‏لغو دسترسی‏",
+     "stopAll": "‏لغو همه دسترسی‌ها‏"
     }
    },
    "new": {
@@ -10336,7 +12002,9 @@
     "detail": {
      "settings": "Cài đặt",
      "info": "Thông tin",
-     "readonly": "Chỉ người có thể gửi tin nhắn cho phiên này mới đổi được các mục này."
+     "readonly": "Chỉ người có thể gửi tin nhắn cho phiên này mới đổi được các mục này.",
+     "notLive": "Phiên này hiện không chạy.",
+     "parked": "Đưa {session} về lại từ chế độ chạy nền của Claude Code trước."
     },
     "activity": {
      "recent": "Hoạt động gần đây",
@@ -10417,6 +12085,90 @@
        "1.9M"
       ]
      },
+     "daysTitle": "Theo ngày",
+     "days": [
+      "Hôm nay",
+      "Hôm qua",
+      "2 ngày trước",
+      "3 ngày trước",
+      "4 ngày trước",
+      "5 ngày trước",
+      "6 ngày trước"
+     ],
+     "dayRows": [
+      [
+       "31.2k",
+       "51.2k",
+       "4.1M",
+       "312k"
+      ],
+      [
+       "15.5k",
+       "23.2k",
+       "2.6M",
+       "178k"
+      ],
+      [
+       "25.6k",
+       "38.4k",
+       "4.2M",
+       "291k"
+      ],
+      [
+       "38.4k",
+       "57.7k",
+       "6.3M",
+       "436k"
+      ],
+      [
+       "9.5k",
+       "14.4k",
+       "1.6M",
+       "109k"
+      ],
+      [
+       "28.6k",
+       "42.9k",
+       "4.9M",
+       "325k"
+      ],
+      [
+       "19.2k",
+       "29.0k",
+       "3.7M",
+       "249k"
+      ]
+     ],
+     "modelsTitle": "Theo mô hình, 7 ngày qua",
+     "models": [
+      [
+       "claude-sonnet-5-5",
+       [
+        "98.4k",
+        "151k",
+        "16M",
+        "1.1M"
+       ]
+      ],
+      [
+       "claude-opus-5-5",
+       [
+        "55.1k",
+        "92.6k",
+        "10M",
+        "690k"
+       ]
+      ],
+      [
+       "claude-haiku-5-5",
+       [
+        "14.5k",
+        "13.2k",
+        "1.1M",
+        "90.0k"
+       ]
+      ]
+     ],
      "adminsOnly": "Chỉ chủ sở hữu và quản trị viên của chat này mới xem được mức dùng.",
      "near": "⚠️ Sắp hết giới hạn tuần: đã dùng 91%"
     },
@@ -10424,8 +12176,14 @@
      "share": "Chia sẻ",
      "shared2": "Đã chia sẻ với 2 người",
      "shared1": "Đã chia sẻ với 1 người",
+     "sharedWith": [
+      "Đã chia sẻ với 1 người",
+      "Đã chia sẻ với 2 người",
+      "Đã chia sẻ với 3 người"
+     ],
      "onlyYou": "Chỉ bạn xem được",
      "outside": "Mở trên claude.ai",
+     "outsideNote": "Artifact này chỉ mở được trên claude.ai.",
      "openSite": "Mở trên claude.ai",
      "giveAccess": "Cho quyền xem…",
      "delete": "Xóa",
@@ -10437,6 +12195,33 @@
      "loading": "Chờ chút nhé, đang tải artifact.",
      "accessTitle": "Ai xem được?",
      "accessSub": "Bật cho ai đó thì họ sẽ thấy trong thẻ Artifact của Mini App. Thay đổi có hiệu lực ngay."
+    },
+    "share": {
+     "title": "Chia sẻ artifact",
+     "sub": "Chỉ bạn thấy artifact của mình cho đến khi bạn chia sẻ.",
+     "what": "Bạn muốn chia sẻ gì?",
+     "who": "Ai được xem?",
+     "selectAll": "Chọn tất cả",
+     "selected": [
+      "Đã chọn 1",
+      "Đã chọn 2",
+      "Đã chọn 3",
+      "Đã chọn 4",
+      "Đã chọn 5",
+      "Đã chọn 6"
+     ],
+     "done": "Đã chia sẻ. Giờ họ có thể xem trong Mini App của họ.",
+     "now": "Đang chia sẻ",
+     "count": [
+      "1 artifact",
+      "2 artifact",
+      "3 artifact",
+      "4 artifact",
+      "5 artifact",
+      "6 artifact"
+     ],
+     "stop": "Gỡ quyền xem",
+     "stopAll": "Gỡ tất cả quyền xem"
     }
    },
    "new": {

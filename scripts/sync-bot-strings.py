@@ -213,6 +213,22 @@ def app(code: str) -> dict:
 WEEK = [48_200, 71_500, 23_900, 96_100, 64_000, 38_700, 82_400]
 # In, Out, Cache read, Cache write for Today and for the last 7 days.
 TOTALS = {"today": (31_200, 51_200, 4_100_000, 312_000), "week": (168_000, 257_000, 27_400_000, 1_900_000)}
+# The By day table, today first (In + Out of each is that day's bar above),
+# and By model over the same week; each adds up to the week's totals.
+DAY_ROWS = [
+    (31_200, 51_200, 4_100_000, 312_000),
+    (15_500, 23_200, 2_600_000, 178_000),
+    (25_600, 38_400, 4_200_000, 291_000),
+    (38_400, 57_700, 6_300_000, 436_000),
+    (9_500, 14_400, 1_600_000, 109_000),
+    (28_600, 42_900, 4_900_000, 325_000),
+    (19_200, 29_000, 3_700_000, 249_000),
+]
+MODEL_ROWS = [
+    ("claude-sonnet-5-5", (98_400, 151_000, 16_100_000, 1_120_000)),
+    ("claude-opus-5-5", (55_100, 92_600, 10_200_000, 690_000)),
+    ("claude-haiku-5-5", (14_500, 13_200, 1_100_000, 90_000)),
+]
 
 
 def more(tr) -> dict:
@@ -261,6 +277,9 @@ def more(tr) -> dict:
             "settings": t(m("ui.detail.settings")),
             "info": t(m("ui.detail.info")),
             "readonly": t(m("ui.detail.settings_readonly")),
+            # why the Settings card is greyed out, the server's own reasons
+            "notLive": t(m("app.reason.model_not_live")),
+            "parked": t(m("bg.toast_refused_parked"), session=S),
         },
         "activity": {"recent": t(m("ui.activity.recent")), "running": t(m("ui.activity.running_for"), tool="{tool}", clock="{clock}")},
         "model": {
@@ -312,6 +331,15 @@ def more(tr) -> dict:
             "last7": t(m("usage.row.week")),
             "cols": [t(m(f"usage.col.{k}")) for k in ("input", "output", "cache_read", "cache_write")],
             "totals": {k: [fmt_tokens(v, tr) for v in vals] for k, vals in TOTALS.items()},
+            "daysTitle": t(m("usage.days.title")),
+            "days": [
+                t(m("usage.row.today")),
+                t(m("usage.row.yesterday")),
+                *(n(m("usage.row.days_ago"), k, kind="text") for k in range(2, 7)),
+            ],
+            "dayRows": [[fmt_tokens(v, tr) for v in row] for row in DAY_ROWS],
+            "modelsTitle": t(m("usage.models.title")),
+            "models": [[model, [fmt_tokens(v, tr) for v in row]] for model, row in MODEL_ROWS],
             "adminsOnly": t(m("ui.usage.admins_only")),
             # the busy card's own line at 90%, in the owner's private chat
             "near": t(m("usage.note.seven_day_near"), pct=pct_text(91, tr)),
@@ -320,8 +348,11 @@ def more(tr) -> dict:
             "share": t(m("ui.artifacts.share")),
             "shared2": n(m("ui.artifacts.shared_with"), 2, kind="text"),
             "shared1": n(m("ui.artifacts.shared_with"), 1, kind="text"),
+            # "Shared with {n} people" for 1 to 3, the demo's three people
+            "sharedWith": [n(m("ui.artifacts.shared_with"), k, kind="text") for k in range(1, 4)],
             "onlyYou": t(m("ui.artifacts.only_you")),
             "outside": t(m("ui.artifacts.opens_outside")),
+            "outsideNote": t(m("ui.artifacts.opens_outside_note")),
             "openSite": t(m("ui.artifacts.open_site")),
             "giveAccess": t(m("ui.artifacts.give_access")),
             "delete": t(m("ui.artifacts.delete")),
@@ -333,6 +364,22 @@ def more(tr) -> dict:
             "loading": t(m("ui.artifacts.loading")),
             "accessTitle": t(m("ui.access.title")),
             "accessSub": t(m("ui.access.sub")),
+        },
+        # the Share page, from the Artifacts tab's Share button
+        "share": {
+            "title": t(m("ui.share.title")),
+            "sub": t(m("ui.share.sub")),
+            "what": t(m("ui.share.what")),
+            "who": t(m("ui.share.who")),
+            "selectAll": t(m("ui.share.select_all")),
+            # "{n} selected" for 1 to 6, as the count under a list says it
+            "selected": [n(m("ui.share.selected"), k, kind="text") for k in range(1, 7)],
+            "done": t(m("ui.share.done")),
+            "now": t(m("ui.share.now")),
+            # "{n} artifacts" for 1 to 6, beside each person under Shared now
+            "count": [n(m("ui.share.count"), k, kind="text") for k in range(1, 7)],
+            "stop": t(m("ui.share.stop")),
+            "stopAll": t(m("ui.share.stop_all")),
         },
     }
 

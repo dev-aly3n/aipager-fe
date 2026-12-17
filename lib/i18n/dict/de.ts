@@ -199,7 +199,7 @@ export const de: Dict = {
     facts: [
       {
         t: "Alle Sitzungen auf einem Bildschirm",
-        b: "Eine Kachel pro Sitzung, mit Kontext-Ring, Ordner, Modell und Kosten, unter einer Zeile, die sagt, wie es im Chat steht: was arbeitet, was bereit ist, was auf seine Agenten wartet, was der Tag gekostet hat. Mit dem + startest du eine weitere: ein Name, einer der Ordner, die du schon nutzt, ein Modell und ein Denkaufwand.",
+        b: "Eine Kachel pro Sitzung, mit Kontext-Ring, Ordner, Modell und Kosten, unter einer Zeile, die sagt, wie es im Chat steht: was arbeitet, was bereit ist, was im Hintergrund von Claude Code liegt, was der Tag gekostet hat. Mit dem + startest du eine weitere: ein Name, einer der Ordner, die du schon nutzt, ein Modell und ein Denkaufwand.",
       },
       {
         t: "Was auf dich wartet, steht oben",

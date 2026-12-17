@@ -199,7 +199,7 @@ export const it: Dict = {
     facts: [
       {
         t: "Tutte le sessioni su uno schermo",
-        b: "Un riquadro per ognuna, con l'anello del contesto, la cartella, il modello e quanto ha speso, sotto una riga che dice come va la chat: quali sono al lavoro, quali sono pronte, quali aspettano i loro agenti, quanto è costata la giornata. Il + ne avvia un'altra: un nome, una cartella fra quelle che usi già, un modello e un livello di impegno.",
+        b: "Un riquadro per ognuna, con l'anello del contesto, la cartella, il modello e quanto ha speso, sotto una riga che dice come va la chat: quali sono al lavoro, quali sono pronte, quali sono nel background di Claude Code, quanto è costata la giornata. Il + ne avvia un'altra: un nome, una cartella fra quelle che usi già, un modello e un livello di impegno.",
       },
       {
         t: "Prima quello che ha bisogno di te",

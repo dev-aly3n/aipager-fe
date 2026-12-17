@@ -3,13 +3,14 @@
 import { motion } from "framer-motion";
 import type { AppMore } from "@/lib/i18n/bot";
 import type { Locale } from "@/lib/i18n/locales";
-import { AMBER, Bar } from "./miniapp-parts";
+import { Bar } from "./miniapp-parts";
 
 /**
  * The Usage tab (aipager 1.6.0, reworked through 1.10.0): the plan limits
  * Claude Code reports, a bar per window that turns amber at 90%, when each
- * resets, and the tokens of the last seven days as a bar chart and a table.
- * There is no money on it, on purpose, as in the real app.
+ * resets, and the tokens of the last seven days as a bar chart and three
+ * tables: today and the week, by day, by model. There is no money on it, on
+ * purpose, as in the real app.
  */
 
 /** The week the chart draws, ending today: Tuesday 15 December, as the hero's Telegram says. */
@@ -32,9 +33,8 @@ export function UsageTab({ u, lang }: { u: AppMore["usage"]; lang: Locale }) {
           <div key={i} className={i ? "mt-3.5" : ""}>
             <div className="text-[14.5px] text-white">{w.line}</div>
             <Bar pct={w.pct} className="mt-2" />
-            <div className="mt-1.5 text-[12.5px]" style={{ color: w.pct >= 90 ? AMBER : undefined }}>
-              <span className={w.pct >= 90 ? "" : "text-fg-3"}>{w.reset}</span>
-            </div>
+            {/* only the bar turns amber near the limit; the line under it stays grey */}
+            <div className="mt-1.5 text-[12.5px] text-fg-3">{w.reset}</div>
           </div>
         ))}
         <p className="mt-3.5 text-[12.5px] italic text-fg-4">{u.fresh}</p>
@@ -70,35 +70,46 @@ export function UsageTab({ u, lang }: { u: AppMore["usage"]; lang: Locale }) {
         <p className="mt-2.5 px-1 text-[12px] leading-snug text-fg-4">{u.chartNote}</p>
       </div>
 
-      <div className="overflow-hidden rounded-[20px] bg-[#19222d]">
-        <table className="w-full text-[12.5px] tabular-nums">
-          <thead>
-            <tr className="text-fg-4">
-              <th className="px-3 py-2 text-start font-normal" />
-              {u.cols.map((c) => (
-                <th key={c} className="px-1.5 py-2 text-end font-normal last:pe-3">
+      <Table cols={u.cols} rows={[[u.today, u.totals.today], [u.last7, u.totals.week]]} />
+      <div className="px-1 pt-1 text-[16px] font-semibold text-white">{u.daysTitle}</div>
+      <Table cols={u.cols} rows={u.days.map((d, i) => [d, u.dayRows[i]])} />
+      <div className="px-1 pt-1 text-[16px] font-semibold text-white">{u.modelsTitle}</div>
+      {/* a model id reads left to right in every language */}
+      <Table cols={u.cols} rows={u.models} ltr />
+    </div>
+  );
+}
+
+/** A table of token counts: a label, then In, Out, Cache read, Cache write. */
+function Table({ cols, rows, ltr }: { cols: string[]; rows: [string, string[]][]; ltr?: boolean }) {
+  return (
+    <div className="overflow-hidden rounded-[20px] bg-[#19222d]">
+      <table className="w-full text-[12.5px] tabular-nums">
+        <thead>
+          <tr className="text-fg-4">
+            <th className="px-3 py-2 text-start font-normal" />
+            {cols.map((c) => (
+              <th key={c} className="px-1.5 py-2 text-end font-normal last:pe-3">
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([label, cells]) => (
+            <tr key={label} className="border-t border-white/[0.06] text-white">
+              <td dir={ltr ? "ltr" : undefined} className={`whitespace-nowrap px-3 py-2 text-fg-2 ${ltr ? "text-start font-mono text-[11.5px]" : ""}`}>
+                {label}
+              </td>
+              {cells.map((c, i) => (
+                <td key={i} className="px-1.5 py-2 text-end last:pe-3">
                   {c}
-                </th>
+                </td>
               ))}
             </tr>
-          </thead>
-          <tbody>
-            {([
-              [u.today, u.totals.today],
-              [u.last7, u.totals.week],
-            ] as const).map(([label, cells]) => (
-              <tr key={label} className="border-t border-white/[0.06] text-white">
-                <td className="whitespace-nowrap px-3 py-2 text-fg-2">{label}</td>
-                {cells.map((c, i) => (
-                  <td key={i} className="px-1.5 py-2 text-end last:pe-3">
-                    {c}
-                  </td>
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+          ))}
+        </tbody>
+      </table>
     </div>
   );
 }

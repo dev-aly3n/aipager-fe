@@ -199,7 +199,7 @@ export const id: Dict = {
     facts: [
       {
         t: "Semua sesi dalam satu layar",
-        b: "Satu kotak untuk tiap sesi, lengkap dengan cincin konteks, foldernya, modelnya dan biaya yang terpakai, di bawah satu baris yang menunjukkan keadaan chat ini: mana yang sedang bekerja, mana yang siap, mana yang menunggu agennya, berapa biaya hari ini. Tombol + memulai sesi lain: nama, folder dari yang sudah kamu pakai, model, dan effort.",
+        b: "Satu kotak untuk tiap sesi, lengkap dengan cincin konteks, foldernya, modelnya dan biaya yang terpakai, di bawah satu baris yang menunjukkan keadaan chat ini: mana yang sedang bekerja, mana yang siap, mana yang ada di latar belakang Claude Code, berapa biaya hari ini. Tombol + memulai sesi lain: nama, folder dari yang sudah kamu pakai, model, dan effort.",
       },
       {
         t: "Yang menunggu jawabanmu, paling atas",

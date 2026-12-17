@@ -124,7 +124,8 @@ export interface AppMore {
     leaveFull: { ask: string; auto: string };
     leaveFullBody: string;
   };
-  detail: { settings: string; info: string; readonly: string };
+  /** the Settings card's notes: a viewer who cannot prompt, a session not running, one in the background ({session}) */
+  detail: { settings: string; info: string; readonly: string; notLive: string; parked: string };
   activity: { recent: string; running: string };
   model: { sheet: string; warnBody: string; warnCheaper: string; now: string };
   warn: { title: string; body: string; cheaper: string; go3: string };
@@ -160,6 +161,14 @@ export interface AppMore {
     last7: string;
     cols: Four;
     totals: { today: Four; week: Four };
+    daysTitle: string;
+    /** Today, Yesterday, then 2 to 6 days ago */
+    days: string[];
+    /** the By day table's cells, in the same order as days */
+    dayRows: Four[];
+    modelsTitle: string;
+    /** a model id as Claude Code records it, and its cells */
+    models: [string, Four][];
     adminsOnly: string;
     near: string;
   };
@@ -167,8 +176,11 @@ export interface AppMore {
     share: string;
     shared2: string;
     shared1: string;
+    /** "Shared with {n} people" for 1 to 3 */
+    sharedWith: string[];
     onlyYou: string;
     outside: string;
+    outsideNote: string;
     openSite: string;
     giveAccess: string;
     delete: string;
@@ -180,6 +192,21 @@ export interface AppMore {
     loading: string;
     accessTitle: string;
     accessSub: string;
+  };
+  share: {
+    title: string;
+    sub: string;
+    what: string;
+    who: string;
+    selectAll: string;
+    /** "{n} selected" for 1 to 6 */
+    selected: string[];
+    done: string;
+    now: string;
+    /** "{n} artifacts" for 1 to 6 */
+    count: string[];
+    stop: string;
+    stopAll: string;
   };
 }
 
