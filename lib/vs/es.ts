@@ -39,7 +39,7 @@ export const es: VsCopy = {
       { t: "Un contratista en un sandbox.", b: "Quien tiene el rol user trabaja dentro de su propia carpeta raíz: sin shell, sin ~/.ssh, ~/.aws ni otros archivos de credenciales, sin la carpeta de ningún otro miembro." },
       { t: "Quitar a alguien es un comando.", b: "Sus mensajes en espera se descartan y un turno que haya empezado se restringe al momento. Sin reiniciar.", code: "aipager setup group --chat-id <group> --remove-member <id>" },
     ],
-    caveat: "Añadir a alguien le permite ejecutar código en tu computadora a través de Claude, así que trata la lista de miembros como un acceso SSH. Los admins conservan Bash, así que los límites de un admin se aplican en la medida de lo posible, sin garantía.",
+    caveat: "Añadir a alguien le permite ejecutar código en tu computadora a través de Claude, así que trata la lista de miembros como un acceso SSH. Los admins conservan Bash, así que los límites de un admin se aplican en la medida de lo posible, sin garantía. Para un equipo, usa una clave de API o un proveedor en la nube, no el plan personal de alguien: los Consumer Terms de Anthropic (Free, Pro, Max y Ultra) no permiten poner tu cuenta a disposición de otras personas.",
     link: "El modo equipo, en detalle",
   },
   signin: {

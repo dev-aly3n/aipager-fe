@@ -39,7 +39,7 @@ export const id: VsCopy = {
       { t: "Kontraktor di dalam sandbox.", b: "User bekerja di dalam folder utamanya sendiri: tanpa shell, tanpa ~/.ssh, ~/.aws atau file kredensial lain, tanpa folder anggota lain." },
       { t: "Offboarding cukup satu perintah.", b: "Pesan mereka yang masih menunggu dibuang, dan tugas yang mereka mulai langsung dibatasi. Tanpa mulai ulang.", code: "aipager setup group --chat-id <group> --remove-member <id>" },
     ],
-    caveat: "Menambahkan seseorang berarti dia bisa menjalankan kode di komputermu lewat Claude, jadi perlakukan daftar anggota seperti akses SSH. Admin tetap punya Bash, jadi batasan untuk admin hanya sebatas upaya terbaik (best effort).",
+    caveat: "Menambahkan seseorang berarti dia bisa menjalankan kode di komputermu lewat Claude, jadi perlakukan daftar anggota seperti akses SSH. Admin tetap punya Bash, jadi batasan untuk admin hanya sebatas upaya terbaik (best effort). Untuk tim, pakai API key atau penyedia cloud, bukan paket pribadi seseorang: Consumer Terms Anthropic (Free, Pro, Max, dan Ultra) tidak mengizinkan akunmu dipakai orang lain.",
     link: "Mode tim, selengkapnya",
   },
   signin: {

@@ -39,7 +39,7 @@ export const fr: VsCopy = {
       { t: "Un prestataire dans un bac à sable.", b: "Un user travaille dans son propre dossier racine : pas de shell, pas de ~/.ssh, de ~/.aws ni d'autres fichiers d'identifiants, pas de dossier d'un autre membre." },
       { t: "Un départ, une seule commande.", b: "Les messages en attente de la personne sont abandonnés, et une tâche qu'elle a lancée est aussitôt restreinte. Aucun redémarrage.", code: "aipager setup group --chat-id <group> --remove-member <id>" },
     ],
-    caveat: "Ajouter quelqu'un lui permet d'exécuter du code sur votre ordinateur via Claude : traitez la liste des membres comme un accès SSH. Les admins gardent Bash, donc les limites posées à un admin s'appliquent au mieux, sans garantie.",
+    caveat: "Ajouter quelqu'un lui permet d'exécuter du code sur votre ordinateur via Claude : traitez la liste des membres comme un accès SSH. Les admins gardent Bash, donc les limites posées à un admin s'appliquent au mieux, sans garantie. Pour une équipe, utilisez une clé API ou un fournisseur cloud, pas le forfait personnel de quelqu'un : les Consumer Terms d'Anthropic (Free, Pro, Max et Ultra) interdisent de mettre votre compte à la disposition d'autres personnes.",
     link: "Le mode équipe, en détail",
   },
   signin: {

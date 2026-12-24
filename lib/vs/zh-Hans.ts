@@ -39,7 +39,7 @@ export const zhHans: VsCopy = {
       { t: "沙盒里的外包。", b: "user 在自己的根文件夹里工作：没有 shell，碰不到 ~/.ssh、~/.aws 或其他凭证文件，也碰不到其他成员的文件夹。" },
       { t: "移除一个人，一条命令。", b: "这个人还在等待的消息会被丢弃，由这个人发起的那一轮会立刻收紧权限。不用重启。", code: "aipager setup group --chat-id <group> --remove-member <id>" },
     ],
-    caveat: "加一个人，就等于允许对方通过 Claude 在你的电脑上运行代码，所以对待成员名单要像对待 SSH 访问权限一样。管理员保留 Bash，所以对管理员的限制只是尽力而为。",
+    caveat: "加一个人，就等于允许对方通过 Claude 在你的电脑上运行代码，所以对待成员名单要像对待 SSH 访问权限一样。管理员保留 Bash，所以对管理员的限制只是尽力而为。团队使用时，请用 API key 或云服务商，不要用某个人的个人套餐：Anthropic 的 Consumer Terms（适用于 Free、Pro、Max 和 Ultra）不允许把自己的账号提供给他人使用。",
     link: "完整的团队模式说明",
   },
   signin: {

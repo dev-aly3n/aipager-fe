@@ -39,7 +39,7 @@ export const it: VsCopy = {
       { t: "Un consulente in una sandbox.", b: "Chi ha il ruolo user lavora dentro la sua cartella radice: niente shell, niente ~/.ssh, ~/.aws o altri file di credenziali, niente cartelle degli altri membri." },
       { t: "Togliere qualcuno è un comando.", b: "I suoi messaggi in attesa vengono scartati e un turno che ha avviato viene ristretto subito. Nessun riavvio.", code: "aipager setup group --chat-id <group> --remove-member <id>" },
     ],
-    caveat: "Aggiungere qualcuno gli permette di eseguire codice sul tuo computer tramite Claude, quindi tratta la lista dei membri come un accesso SSH. Gli admin tengono Bash, quindi i limiti su un admin sono best effort, senza garanzie.",
+    caveat: "Aggiungere qualcuno gli permette di eseguire codice sul tuo computer tramite Claude, quindi tratta la lista dei membri come un accesso SSH. Gli admin tengono Bash, quindi i limiti su un admin sono best effort, senza garanzie. Per un team usa una chiave API o un provider cloud, non il piano personale di qualcuno: i Consumer Terms di Anthropic (Free, Pro, Max e Ultra) non permettono di mettere il tuo account a disposizione di altri.",
     link: "L'uso in team, per intero",
   },
   signin: {

@@ -39,7 +39,7 @@ export const tr: VsCopy = {
       { t: "Sandbox'ta bir dış çalışan.", b: "user rolündeki biri kendi kök klasöründe çalışır: shell yok; ~/.ssh, ~/.aws ya da başka kimlik bilgisi dosyaları yok; başka bir üyenin klasörü yok." },
       { t: "Ekipten çıkarmak tek komut.", b: "Bekleyen mesajları atılır ve başlattığı görevin yetkileri anında daraltılır. Yeniden başlatma yok.", code: "aipager setup group --chat-id <group> --remove-member <id>" },
     ],
-    caveat: "Birini eklemek, onun Claude aracılığıyla senin bilgisayarında kod çalıştırabilmesi demek; üye listesine SSH erişimi gibi davran. Yöneticilerde Bash kalır, bu yüzden bir yöneticiye konan sınırlar yalnızca en iyi çaba düzeyindedir (best effort).",
+    caveat: "Birini eklemek, onun Claude aracılığıyla senin bilgisayarında kod çalıştırabilmesi demek; üye listesine SSH erişimi gibi davran. Yöneticilerde Bash kalır, bu yüzden bir yöneticiye konan sınırlar yalnızca en iyi çaba düzeyindedir (best effort). Ekip için birinin kişisel planını değil, bir API anahtarı ya da bulut sağlayıcısı kullan: Anthropic'in Consumer Terms koşulları (Free, Pro, Max ve Ultra) hesabını başkalarının kullanımına açmana izin vermiyor.",
     link: "Ekip modu, ayrıntılarıyla",
   },
   signin: {

@@ -99,7 +99,7 @@ export function TeamChat({ c, locale }: { c: VsCopy["team"]["chat"]; locale: Loc
             <Pin n={1} locale={locale} />
             <div className="flex flex-col gap-2 ps-4">
               <Person who="bob">
-                <span dir="ltr">@aipagerbot /api </span>
+                <span dir="ltr">@aipagerbot /api</span>{" "}
                 {c.bobAsks}
               </Person>
               <Bot>
@@ -111,7 +111,7 @@ export function TeamChat({ c, locale }: { c: VsCopy["team"]["chat"]; locale: Loc
             <Pin n={2} locale={locale} />
             <div className="flex flex-col gap-2 ps-4">
               <Person who="sara">
-                <span dir="ltr">@aipagerbot /deploy </span>
+                <span dir="ltr">@aipagerbot /deploy</span>{" "}
                 {c.saraAsks}
               </Person>
               <Bot>

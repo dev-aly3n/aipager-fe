@@ -39,7 +39,7 @@ export const ptBR: VsCopy = {
       { t: "Um freelancer numa sandbox.", b: "Quem tem a função user trabalha dentro da própria pasta raiz: sem shell, sem ~/.ssh, ~/.aws ou outros arquivos de credenciais, sem a pasta de nenhum outro membro." },
       { t: "Tirar alguém é um comando só.", b: "As mensagens que a pessoa deixou esperando são descartadas, e uma tarefa que ela começou é restringida na hora. Sem reiniciar.", code: "aipager setup group --chat-id <group> --remove-member <id>" },
     ],
-    caveat: "Adicionar alguém permite que essa pessoa rode código no seu computador pelo Claude, então trate a lista de membros como acesso SSH. Admins continuam com Bash, então os limites de um admin são de melhor esforço, sem garantia.",
+    caveat: "Adicionar alguém permite que essa pessoa rode código no seu computador pelo Claude, então trate a lista de membros como acesso SSH. Admins continuam com Bash, então os limites de um admin são de melhor esforço, sem garantia. Para uma equipe, use uma chave de API ou um provedor de nuvem, não o plano pessoal de alguém: os Consumer Terms da Anthropic (Free, Pro, Max e Ultra) não permitem disponibilizar sua conta para outras pessoas.",
     link: "O modo equipe, por completo",
   },
   signin: {

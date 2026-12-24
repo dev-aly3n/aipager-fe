@@ -39,7 +39,7 @@ export const vi: VsCopy = {
       { t: "Cộng tác viên bên ngoài, trong sandbox.", b: "Một user làm việc trong thư mục gốc của riêng mình: không shell, không ~/.ssh, ~/.aws hay file thông tin đăng nhập nào khác, không thư mục của thành viên khác." },
       { t: "Cho một người rời team chỉ bằng một lệnh.", b: "Các tin nhắn đang chờ của họ bị bỏ, và việc họ đã bắt đầu bị giới hạn lại ngay lập tức. Không cần khởi động lại.", code: "aipager setup group --chat-id <group> --remove-member <id>" },
     ],
-    caveat: "Thêm ai đó nghĩa là họ có thể chạy code trên máy tính của bạn thông qua Claude, nên hãy coi danh sách thành viên như quyền truy cập SSH. Admin vẫn có Bash, nên giới hạn đặt cho admin chỉ ở mức cố gắng tối đa (best effort).",
+    caveat: "Thêm ai đó nghĩa là họ có thể chạy code trên máy tính của bạn thông qua Claude, nên hãy coi danh sách thành viên như quyền truy cập SSH. Admin vẫn có Bash, nên giới hạn đặt cho admin chỉ ở mức cố gắng tối đa (best effort). Với cả nhóm, hãy dùng API key hoặc nhà cung cấp đám mây, đừng dùng gói cá nhân của ai đó: Consumer Terms của Anthropic (Free, Pro, Max và Ultra) không cho phép bạn để người khác dùng tài khoản của mình.",
     link: "Đọc đầy đủ về chế độ làm việc nhóm",
   },
   signin: {

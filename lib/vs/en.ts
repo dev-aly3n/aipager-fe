@@ -39,7 +39,7 @@ export const en: VsCopy = {
       { t: "A contractor in a sandbox.", b: "A user works inside their own root folder: no shell, no ~/.ssh, ~/.aws or other credential files, no other member's folder." },
       { t: "Offboarding is one command.", b: "Their waiting messages are dropped and a turn they started is narrowed at once. No restart.", code: "aipager setup group --chat-id <group> --remove-member <id>" },
     ],
-    caveat: "Adding someone lets them run code on your computer through Claude, so treat the member list like SSH access. Admins keep Bash, so the limits on an admin are best effort.",
+    caveat: "Adding someone lets them run code on your computer through Claude, so treat the member list like SSH access. Admins keep Bash, so the limits on an admin are best effort. Run a team on an API key or a cloud provider, not on someone's personal plan: Anthropic's Consumer Terms (Free, Pro, Max and Ultra) don't let you make your account available to anyone else.",
     link: "Team mode, in full",
   },
   signin: {

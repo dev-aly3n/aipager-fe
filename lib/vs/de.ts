@@ -39,7 +39,7 @@ export const de: VsCopy = {
       { t: "Externe in der Sandbox.", b: "Ein user arbeitet im eigenen Stammordner: keine Shell, kein ~/.ssh, ~/.aws oder andere Dateien mit Zugangsdaten, kein Ordner eines anderen Mitglieds." },
       { t: "Offboarding mit einem Befehl.", b: "Wartende Nachrichten der Person werden verworfen, und eine Aufgabe, die sie gestartet hat, wird sofort eingeschränkt. Kein Neustart.", code: "aipager setup group --chat-id <group> --remove-member <id>" },
     ],
-    caveat: "Wer hinzugefügt wird, kann mit Claudes Hilfe Code auf deinem Computer ausführen, also behandle die Mitgliederliste wie SSH-Zugang. Admins behalten Bash, deshalb gelten die Grenzen für einen Admin nur nach bestem Bemühen (Best Effort).",
+    caveat: "Wer hinzugefügt wird, kann mit Claudes Hilfe Code auf deinem Computer ausführen, also behandle die Mitgliederliste wie SSH-Zugang. Admins behalten Bash, deshalb gelten die Grenzen für einen Admin nur nach bestem Bemühen (Best Effort). Für ein Team nimm einen API-Schlüssel oder einen Cloud-Anbieter, nicht den persönlichen Plan von jemandem: Die Consumer Terms von Anthropic (Free, Pro, Max und Ultra) erlauben nicht, dein Konto anderen zur Verfügung zu stellen.",
     link: "Teambetrieb im Detail",
   },
   signin: {
