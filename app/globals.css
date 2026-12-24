@@ -792,6 +792,10 @@ html[lang="tr"] .code-bar .lang {
 .docs ol {
   list-style: decimal;
 }
+/* Persian text counts in Persian digits */
+.docs ol:lang(fa) {
+  list-style-type: persian;
+}
 .docs li::marker {
   color: var(--fg-4);
 }
