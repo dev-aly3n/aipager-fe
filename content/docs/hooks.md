@@ -62,7 +62,24 @@ one `--settings` of aipager's, which Claude Code applies over both:
   folder, where the hook lets them write. Without members only your own
   turns run in the session, and those already pass the safety checks.
   Who counts is read when a session starts: a member added later changes
-  a running session's pins at its next start.
+  a running session's pins at its next start;
+- when the install has members and Claude Code is 2.1.295 or newer,
+  aipager's own `PreToolUse` and `UserPromptSubmit` hooks once more, with
+  `"onFailure": "block"`. When a hook cannot start, dies or times out,
+  Claude Code goes on without it: the tool call runs unchecked, or the
+  message runs with the rights of the person who wrote before. With this
+  it refuses the tool call or the message: send the message again. What
+  Claude Code sends itself (a background task's report, a scheduled
+  prompt, another session's message) is refused the same way and is not
+  repeated. Each hook still runs once, and a project's settings cannot
+  weaken this. aipager never writes this setting to your own settings
+  file, so it does not reach your other Claude sessions. When a session
+  shows `blocking because onFailure is "block"`, or `can't open file
+  '.../aipager-hook'` (Python is there, the hook's file is not, which
+  Claude Code refuses in every session on the machine), aipager's hook is
+  missing, broken or too slow: `aipager doctor` names a missing one, and
+  `aipager uninstall` takes the hooks out. If aipager moved to another
+  folder, restart the session (`/restart`) once the new one runs.
 
 A `--settings` you pass yourself (`aipager session api -- --settings
 file.json`, inline JSON or a file) is folded into aipager's, since Claude
@@ -144,11 +161,20 @@ it sees the move, see [architecture](architecture.md#file-and-socket-layout)),
 or else in Claude Code's session list together with the daemon's pid
 map. Such a job's events go to the daemon as that session's, with
 `bg_job` set, so its answer, card and prompts reach the session's chat.
-Any other background process is foreign: its hook writes nothing, sends
+Any other background process is foreign, and so is a Claude started inside
+a session (`claude -p` in a script or a tool call): its hook writes nothing, sends
 nothing and prints nothing, except that `PreToolUse` still checks its
 tool calls against the session's rules it inherited and prints a deny
 (it never allows more than that session would). A background process of
-a session aipager did not start is left alone, as that session is. The daemon drops a
+a session aipager did not start is left alone, as that session is.
+A Claude started inside a session is recognised on Linux from the
+environment it was started with, and on every system when it runs in
+print mode (`claude -p`, the Agent SDK). Its tool calls follow the rules
+of the turn the session runs at that moment. Its permission questions stay
+with it (print mode refuses such a call), and it cannot send files to the
+chat. A refused call does not halt it, as it halts the session's own turn, and
+where writing is limited to the working folder, that is the folder it was
+started in. The daemon drops a
 `bg_job` event it cannot match to a parked session, and creates nothing
 for it.
 
