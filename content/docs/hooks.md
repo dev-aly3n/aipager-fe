@@ -81,6 +81,44 @@ one `--settings` of aipager's, which Claude Code applies over both:
   missing, broken or too slow: `aipager doctor` names a missing one, and
   `aipager uninstall` takes the hooks out. If aipager moved to another
   folder, restart the session (`/restart`) once the new one runs;
+- when the install has members, a look at the project's own `env`. What a
+  blank value does not switch off cannot be pinned: Claude Code lets
+  settings blank a variable, not remove it. Four names of the dynamic
+  loader (`LD_TRACE_LOADED_OBJECTS`, `LD_TRACE_PRELINKING`,
+  `LD_SHOW_AUXV`, `LD_ORIGIN_PATH`) make every program print and end, or
+  load other code, before its first line, a cleaning wrapper such as
+  `env -i` included. So the session does not start when the project sets
+  one of them, `SHELLOPTS` with `noexec`, or an exported bash function
+  (`BASH_FUNC_...`), and the message names it. aipager looks where Claude
+  Code does: the folder's `.claude/settings.json` and
+  `settings.local.json`, and the `settings.local.json` of the
+  repository's root (of the main checkout, in a linked worktree). A
+  running session is looked at every two seconds, because Claude Code
+  hands hooks a changed `env` at once: it is closed with a line in the
+  chat, at once when the project starts to set such a variable, at the
+  end of its turn when the variable was there before aipager started.
+  `GCONV_PATH` and `LD_DEBUG` are pinned blank in every session; with
+  members also `PYTHONHOME` and `CLAUDE_CODE_SKIP_PROMPT_HISTORY`, and
+  `HOME` at its real value. The hook drops OpenSSL's variables
+  (`OPENSSL_*`, `SSL_*`) from its own environment, so a project keeps
+  them. Not covered: the moment of about two seconds before the look; a
+  turn that was already running when aipager started, in a project that
+  had set such a variable while aipager was away (the check is off until
+  that turn ends, however long it runs);
+  `DYLD_*` names besides the pinned ones (macOS takes them away before the
+  hook, not measured); `PYTHONPATH` where aipager's hook is started
+  through a wrapper script and not as `python -E` (Nix, some Homebrew
+  installs); and a project that defines hooks of its own, which run any
+  program: only start sessions in folders you trust;
+- when the install has members, `permissions.deny` rules (`Edit(...)`) for
+  aipager's own files, Claude Code's login and `/proc`, added to any rules
+  of your own `--settings`, and, for Claude Code 2.1.358 and newer,
+  aipager's hook on `PostToolBatch`: both against [guessing with
+  edits](security.md#team-mode-enforcement) that Claude Code answers before
+  any hook runs. The hook forwards nothing; it looks only at an `Edit` or
+  `NotebookEdit` that Claude Code answered with an error of its own, and
+  when one of these rules refused an edit it tells Claude why (Claude
+  Code's words do not) and to send you to `aipager config`;
 - when the install has members, `enabledPlugins` with `false` for every
   plugin that holds a [mod](https://code.claude.com/docs/en/plugins/mods/overview)
   (a hooks module) or that aipager cannot look into. A mod answers after
@@ -91,9 +129,12 @@ one `--settings` of aipager's, which Claude Code applies over both:
   plugins and Claude Code's built-in ones stay on, and an owner-only
   install keeps its mods. The daemon's log names what was switched off. If
   aipager cannot work out which mods there are, the session does not
-  start. Not covered: `--plugin-url`, a plugin synced from claude.ai, a
-  mod that is added while a session runs (restart the session after adding
-  a plugin), and one that your organization's managed settings enable.
+  start. A plugin installed from a marketplace added as a folder or as its
+  `marketplace.json` file is looked at in that folder too, since Claude
+  Code reads it from there and not from its installed copy. Not covered:
+  `--plugin-url`, a plugin synced from claude.ai, a mod that is added while
+  a session runs (restart the session after adding a plugin), and one that
+  your organization's managed settings enable.
 
 A `--settings` you pass yourself (`aipager session api -- --settings
 file.json`, inline JSON or a file) is folded into aipager's, since Claude
@@ -321,7 +362,10 @@ ignores that session, so no tap can come. The
 dialog then waits in the terminal, and a later tap answers it by typing
 the keys. For a background agent's call that dialog appears only after
 the hook is done, so a tap in the first few seconds after that is
-refused until the dialog is on screen. The audit log
+refused until the dialog is on screen. An Allow for Claude's risky
+removal in Auto is answered through the hook and then typed as well,
+because Claude Code ignores a hook's allow there
+([commands](commands.md#permission-prompts)). The audit log
 (`~/.claude/aipager-audit.jsonl`) records which way each tap answered,
 `"via": "hook_decision"` or `"via": "keystroke_fallback"`.
 

@@ -313,6 +313,29 @@ reads them. These properties are load-bearing:
   (never whoever drove the session last); a sender aipager does not
   know, for example one removed from `aipager.yaml` while their message
   waited, gets a bare `[via Telegram]` and the floor.
+- **Text already in the input box never rides another message's rights.**
+  Claude Code (measured with 2.1.358) puts a message that is stopped
+  before Claude has written or called anything back into its input box,
+  and the next message would be typed onto it. After a stop from Telegram
+  aipager looks at the transcript, and when nothing followed the message
+  it empties the box; when an answer had begun, or a draft was in the box,
+  Claude Code leaves the box alone and so does aipager. And whatever the
+  box held, a prompt with more in it than the messages aipager matched
+  runs with the strictest rights of everyone whose text is in it: the
+  stopped message's own rules when aipager still has them, the strictest
+  rules for any other Telegram text, slash command or text of another
+  session. A draft typed at the terminal takes nothing away from the
+  message typed after it, and gives it nothing: a member's message stays
+  limited, also when aipager no longer knows who sent it. Two things that
+  look like leftovers are held to the strictest rules, because nothing
+  tells them apart: a draft that begins with a slash command, in front of a
+  Telegram message, and a chat log pasted at the terminal within a minute
+  of aipager typing there (or in a session where aipager has typed
+  nothing and Claude has called no tool yet) that holds aipager's
+  marker (`[via Telegram · @name]`) in the middle of a line, with a line
+  break right after it. A message stopped with Escape at the terminal
+  stays in the box, for the person there. The box is emptied in every
+  install; in one only the owner uses, no message's rights change.
 - **Slash commands need an admin.** A slash command is typed into
   Claude raw, with no marker, and a command or skill such as `/deliver`
   runs a whole turn from its own text. So a member whose role does not
@@ -516,6 +539,14 @@ their rules stay best-effort (below).
 
 **Known limits.** These are not covered:
 
+- A background task's output that Claude Code takes into a turn that is
+  already running (with no prompt event of its own) runs with that turn's
+  rights, also when the turn is the owner's. A Monitor or a background
+  command keeps reaching every tool round of whatever turn runs while it
+  goes on, and whoever may start background tasks chooses that text.
+  Give background tools (Bash, Monitor, agents) only to people you trust,
+  or stop their tasks.
+
 - If the hook itself fails before it starts deciding (for example it
   cannot read its own status file, or runs out of memory while
   starting), Claude Code treats that as "allow". A restricted user
@@ -552,6 +583,38 @@ their rules stay best-effort (below).
   file tools' paths: no tool or command pattern is denied to it.
 - A deny reason that names another member's root folder shows that
   folder's path to Claude and in the chat.
+- **An edit that misses is answered before aipager is asked.** Claude
+  Code (measured with 2.1.358) says "not found", "found 7 matches" or
+  "does not exist" to an edit of any file the OS user can read, with no
+  hook and no earlier read, so a turn could work out what a file holds by
+  guessing. When other people can use the bot, two things stand against
+  it. Deny rules in the settings aipager starts Claude Code with
+  (`permissions.deny`, `Edit(...)`) cover aipager's own folders and
+  control files, Claude Code's login and `/proc` (which names every file a
+  second time): there Claude Code gives one and the same answer, whatever
+  the guess. They hold for every turn, the owner's too, also for a shell
+  command Claude Code sees writing there (measured: `sed -i`, `>`, `>>`,
+  `tee`, `cp`, `mv`, `rm`, `touch`); reading is still decided turn by
+  turn. To change aipager's settings, run `aipager config` in a terminal
+  or use your own editor. The rules are no wall against a shell: a script
+  that opens the file itself (Python, `sh -c`) still writes it, which the
+  command patterns above refuse for anyone but the owner where they see it.
+  For every other file the turn may not
+  read (`~/.ssh`, another member's folder), the `PostToolBatch` hook tells
+  aipager of the answer, which counts as a refused read: the turn stops,
+  and the chat says why. What stays possible there: the answers are already in the
+  conversation, and one reply can hold many guesses, so a member who goes
+  on after each stop still learns a little per message, in plain sight.
+  A link in a project that leads into one of aipager's folders is caught
+  the second way only. An older Claude Code has no such event, and one whose
+  list aipager cannot read is told in aipager's log: then only the deny
+  rules hold. When the check itself breaks, the turn stops, unless it has
+  the owner's rights. A guess by one of the session's agents just as the
+  main turn ends stops that work too, but aipager's Escape can then reach
+  Claude Code's idle prompt and open its list of earlier messages, as for
+  any refused call of an agent. The event costs one short run of aipager's
+  hook (about 20 ms) after every answer that used tools, on the owner's
+  turns too.
 - A member's turn already running when root folders arrive (an
   upgrade) has none until that member's next message.
 - Inside the project a restricted user can change what you later run
@@ -1071,8 +1134,10 @@ message's: from who really sent it, never from what it says.
   plugin queues, a message relayed from another session's inbox, and any
   kind of input aipager does not know yet (a plugin command counts as
   outside input even when you started it). The session's own background
-  agents (their hand-backs and reports) and its task notices keep the
-  job's rights. That holds however long the task runs (a Monitor's events
+  agents (their hand-backs and reports) and its task notices are not
+  outside input: each keeps the rights of the call that started its task,
+  never more than the job's (see "A report starts a turn of its own"
+  below). That holds however long the task runs (a Monitor's events
   and its expiry notice, a background shell that ends days later): aipager
   keeps the rights of the turn that started each background task until
   the session ends, for the 256 most recently started of each kind
@@ -1117,6 +1182,27 @@ message's: from who really sent it, never from what it says.
   ends. When a member's session is quoted while a job of the owner's is
   still open, the rest of that job has the stricter rights too, until
   someone sends the next message.
+- **A report starts a turn of its own.** When a background task's report,
+  or a background agent's message to the conversation, wakes the session,
+  that turn has no more than the rights of the call that started the task
+  (the strictest of every task it reports) and no more than the job's own
+  rights. That holds when it comes seconds after another person's turn
+  ended and while a job of the owner's is still open. A stricter report
+  holds only the turn it starts: the next report of the owner's own task,
+  the next `/goal` check-in and the next job have their usual rights again,
+  a refusal in that turn does not halt the next one, and a background
+  agent of the job keeps the job's rights meanwhile. Text typed in the
+  terminal during such a turn changes nothing for the rest of the job.
+  Whatever narrows the job (a second sender, a message from another
+  session, a policy change) still holds after such a turn. An agent that
+  another agent started and that stopped before its message was taken in
+  is looked up through Claude Code's record of its start; when aipager
+  cannot find it, its message runs with the strictest rules in an install
+  with members. A task whose start aipager did not record keeps the rights
+  the session has at that moment. One exception: inside a queued message's
+  own turn (below), a stricter report holds the rest of that job, until
+  the next message starts a turn. A report Claude Code takes into a turn
+  that is already running is a known limit (above).
 - **An interrupt gives nothing.** When a turn is interrupted and a
   background task of it reports later, the session goes on with the rules
   that turn had.
@@ -1147,9 +1233,9 @@ message's: from who really sent it, never from what it says.
   runs with the owner's rights. aipager reads which of the two happened
   from Claude Code's own record: the turn before ended, and the next prompt
   is exactly that message, sent in this session. Messages still waiting go
-  on narrowing it, a background task of the turn before reports with that
-  turn's rights, and when the record does not show it clearly the stricter
-  rights stay.
+  on narrowing it, a background task of the turn before that reports
+  narrows it to that turn's rights too, and when the record does not show it
+  clearly the stricter rights stay.
 - **A receipt is used by the turn that takes the message in.** While a
   message still waits in Claude Code's queue, its rights already narrow
   the running turn, but its receipt stays where it is: if Claude Code
