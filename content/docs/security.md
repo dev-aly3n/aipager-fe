@@ -233,8 +233,17 @@ person's tap. Three things let calls run with no prompt to a person:
   commands, which is why members without `can_manage` can never write
   those files (unless `policy.yaml` gives their role a shell back).
   Claude Code applies a folder's trust to the folders under it that are
-  not inside a git repository; a repository still gets its own
-  question. The home folder is marked when a session starts there,
+  not inside a git repository; a repository gets its own question ("Trust
+  this repository?", seen since Claude Code 2.1.355), also when the
+  session starts in a subfolder or in a linked worktree of it, and then for
+  its main checkout. A session that starts in the repository's own folder
+  is answered like any folder. For a part of a repository aipager does not
+  answer by itself, because a yes gives more than that part: the hooks of
+  the root's `settings.local.json` run in the session, and every folder
+  of the repository is trusted from then on. The session is not started,
+  and an admin gets the question in the chat; after a yes, start the
+  session again. A repository that holds the home folder is only
+  trusted in a terminal. The home folder is marked when a session starts there,
   since Claude Code keeps a yes given in the home folder for that one
   session only. After that, Claude Code asks nothing in a folder under
   your home folder that is not inside a git repository, in the
@@ -982,6 +991,77 @@ Inbound:
   refuses. Files left by a daemon that stopped are deleted at the next
   start once older than 5 minutes. Restricted turns' file tools are kept
   off the folder, as off the `/tmp/claude-*` control files.
+- Restricted turns' file tools cannot write the socket itself, nor what
+  else aipager keeps beside it for a moment: the marks that keep typing and
+  tool calls apart (`aipager-gate-<session>`), the note that a model switch
+  is aipager's own (`aipager-modelswitch-<session>.json`) and the files that
+  say which chats Telegram slows down (`aipager-flood-*.json`). Those last
+  ones name other chats, so they cannot be read either.
+
+**Another user of the same machine.** Without an instance folder,
+aipager's per-session files lie in `/tmp` under names other users of the
+machine can know: the notes, the rules and what lies beside them, the
+status-line and reply files, the job links and the session sockets. What is
+read there counts only when it is a file of this user's own with no second
+name (a hard link) that no one else can write; links are never followed.
+Content is written under a new random name and then put in place; empty
+marks and the lock are opened in place, with the same check.
+
+- A file or folder another user made first under such a name is neither
+  read nor written. Its session is held to the strictest rules (every
+  session, when it is the file with the safety floor), and aipager's log
+  names the place once.
+- In an install with chat roles a message for that session is not sent:
+  the chat says which file or folder is in the way. Remove it as its owner
+  or as root, or start a session with another name. In an install without
+  roles the message goes out, since no rules hang on those files. A turn
+  typed in the terminal is not announced like this; the log has the line.
+- A second name can be given to a file of yours by another user on macOS
+  and on a Linux with `fs.protected_hardlinks=0`. Which of the two names is
+  the right one cannot be told from the file, so aipager neither removes it
+  nor writes it anew with the same content. It is not trusted: the session
+  is held to the strictest rules, and with chat roles a message for it is
+  not sent, and the chat names the file. Remove the file with that name
+  (it is yours), best while the session is idle, and send the message
+  again; no restart is needed. If rights are taken from someone meanwhile,
+  the strictest rules take the file's place.
+- Sessions of another user's aipager on the same machine are not listed
+  as yours, and their session names are refused with a sentence.
+  `aipager uninstall` removes only your own files.
+- When the daemon starts, it closes files and folders of your own that an
+  older aipager left open to others (`0600`, `0700`). From an update of the
+  program until that restart such a file is not used. That makes rules
+  stricter, with one exception: after a background job that ended without
+  Claude Code reporting a stop, a turn the session starts by itself gets
+  the rules of that job instead of those of the last message. The same
+  happens in the first ten seconds after every turn, at any time.
+
+**A damaged file with a sender's rights.** Every message leaves a small
+file (a note) with its text and its sender's rights until Claude Code takes
+the message. A note that cannot be read (a full disk, a power cut, not your
+own file) counts as the strictest rules: a message that matches no readable
+note gets them, and so does a slash command, which names no sender, even
+when somebody else sent the same one. A message that matches its own note
+keeps its sender's rights. The damaged note goes a few seconds after the
+turn's end, with the session, or after a day. Until then the worst an owner
+sees is one turn that is refused things it may normally do: a slash command,
+also one typed at the terminal, or a turn from Telegram that something else
+was typed into. When a note cannot be written at all, the message is not
+sent and the chat says so. None of this applies when nobody but the owner
+can use aipager.
+
+What this does not cover:
+
+- **The control socket in `/tmp`.** Without `XDG_RUNTIME_DIR` (macOS, some
+  containers) another user can take the socket's name before the daemon
+  does and then gets every hook event, prompts and tool inputs included, or
+  send events of their own to it (see above). `XDG_RUNTIME_DIR` (set on
+  most Linux systems with systemd) keeps the socket and what lies beside it
+  in a folder of your own; elsewhere set `AIPAGER_SOCKET_PATH` to a path in
+  a folder only you can open.
+- The names themselves: that a session exists can be seen in `/tmp`.
+- Another user can still take a name first, which stops that session until
+  the file is gone.
 
 This means: the daemon is not a remote attack surface. A network-
 level attacker cannot reach it without a foothold on the host.
