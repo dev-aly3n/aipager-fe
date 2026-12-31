@@ -2,16 +2,18 @@
 title: "Claude Code in Telegram: Anthropic's Channels, the community bots and aipager compared"
 description: Three ways to run Claude Code from a Telegram chat, checked against their docs and source. Where each one is the better choice, and what aipager adds.
 date: 2026-12-13
-updated: 2026-12-13
+updated: 2026-12-25
 slug: claude-code-in-telegram-compared
 cover: /blog/covers/claude-code-in-telegram-compared.en.png
 coverTitle: "Claude Code in Telegram: three ways, compared"
 tags: [claude-code, telegram, aipager, comparison]
 ---
 
-**TL;DR:** There are three kinds of way to put Claude Code in Telegram. **Anthropic's Channels** plugin is official and the quickest to try, but it is a research preview: it sends approval buttons only to direct messages, it has no roles, and it stops when the session closes. **Community bots** like claude-code-telegram run Claude through the Agent SDK, mostly with tools approved in advance, and add scheduled jobs and webhooks. **aipager** drives the same `claude` you run by hand. It has an Allow and Deny button for every risky step, team roles in groups, sessions that outlive the terminal, any sign-in Claude Code supports, and a Mini App dashboard inside Telegram. None of the three costs anything on top of Claude itself.
+**TL;DR:** There are three kinds of way to put Claude Code in Telegram. **Anthropic's Channels** plugin is official and the quickest to try, but it is a research preview: it sends approval buttons only to direct messages, it has no roles, and it stops when the session closes. **Community bots** differ a lot. This post looks closely at claude-code-telegram, which runs Claude through the Agent SDK, leaves approval buttons off by default, and adds scheduled jobs and webhooks. **aipager** drives the same `claude` you run by hand. It has an Allow and Deny button for every risky step, team roles in groups, sessions that outlive the terminal, any sign-in Claude Code supports, and a Mini App dashboard inside Telegram. None of the three costs anything on top of Claude itself.
 
 *Checked on December 13, 2026, against the [Channels docs](https://code.claude.com/docs/en/channels), the source of Anthropic's [Telegram plugin](https://github.com/anthropics/claude-plugins-official/tree/main/external_plugins/telegram) (0.0.7), the [claude-code-telegram README](https://github.com/overwirehq/claude-code-telegram) and aipager 1.8.2. All three change fast. If something here is out of date, [tell me](https://github.com/dev-aly3n/aipager/issues) and I will fix it.*
+
+*Corrected on December 25, 2026: an earlier version called claude-code-telegram the most starred community bot. That is cc-connect. It also read as if only aipager had roles, a Mini App and the real `claude`. Other bots have some of these too, and they are in [the wider comparison](/en/blog/best-ways-to-control-claude-code-from-your-phone).*
 
 ## Which one should I use?
 
@@ -48,11 +50,11 @@ Voice notes, audio and documents reach Claude as a Telegram file ID that it can 
 
 ## What do community bots like claude-code-telegram do?
 
-They wrap Claude in a bot of their own. The most starred one, [claude-code-telegram](https://github.com/overwirehq/claude-code-telegram) (about 2,800 stars, MIT according to its README), runs Claude through the Agent SDK, with the CLI as a fallback, and keeps a session per user and project.
+Many wrap Claude in a bot of their own. The most starred one made only for Telegram, [claude-code-telegram](https://github.com/overwirehq/claude-code-telegram) (about 2,800 stars, MIT according to its README), runs Claude through the Agent SDK, with the CLI as a fallback, and keeps a session per user and project.
 
-By default it does not ask you before each action. It allows a list of tools and checks that file paths and shell commands stay inside one approved folder. You can turn on an Allow and Deny prompt (`INTERACTIVE_TOOL_APPROVAL`, off by default) for the tools you name, `Bash`, `Write` and `Edit` unless you change them, and a prompt nobody answers within 60 seconds is denied. Access is a list of Telegram user IDs, with a spending limit for each person ($10 unless you change it). It does a lot that aipager does not: jobs on a cron schedule, a webhook server for GitHub events, and, in its classic mode, exporting a session as Markdown, HTML or JSON. Voice notes are transcribed with Mistral Voxtral, OpenAI Whisper or a local whisper.cpp.
+By default it does not ask you before each action. It checks that file paths and shell commands stay inside one approved folder. You can turn on an Allow and Deny prompt (`INTERACTIVE_TOOL_APPROVAL`, off by default) for the tools you name, `Bash`, `Write` and `Edit` unless you change them, and a prompt nobody answers within 60 seconds is denied. Access is a list of Telegram user IDs, with a spending limit for each person ($10 unless you change it). It does a lot that aipager does not: jobs on a cron schedule, a webhook server for GitHub events, and, in its classic mode, exporting a session as Markdown, HTML or JSON. Voice notes are transcribed with Mistral Voxtral, OpenAI Whisper or a local whisper.cpp.
 
-There are dozens more, some for one person's assistant and some that also drive other coding agents. Most share the same shape: the bot runs Claude for you, and you decide up front what it may do.
+There are dozens more, and they do not all work this way. cc-connect has far more stars and covers 13 or more chat apps. TeleCoder drives the real `claude` in Telegram and has roles. ccgram works on top of tmux and has a Mini App of its own. I compare them in [The best ways to control Claude Code from your phone](/en/blog/best-ways-to-control-claude-code-from-your-phone).
 
 ## How is aipager different?
 

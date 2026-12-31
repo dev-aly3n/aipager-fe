@@ -28,7 +28,7 @@ export type VsLocale = Locale;
 export const isVsLocale = isLocale;
 
 export const VS_PATH = "/vs/claude-code-remote-control";
-export const CHECKED = "2026-12-09";
+export const CHECKED = "2026-12-25";
 /** The day the page first went up; a later fact check moves CHECKED, not this. */
 export const PUBLISHED = "2026-12-09";
 export const RC_DOCS = "https://code.claude.com/docs/en/remote-control";
